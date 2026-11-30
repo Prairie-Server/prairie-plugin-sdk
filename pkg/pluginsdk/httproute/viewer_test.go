@@ -30,7 +30,7 @@ func TestViewerOf(t *testing.T) {
 		{
 			// A proxy or test client may change the case of header names.
 			name:    "user without a profile, lowercase names",
-			headers: map[string]string{"x-silo-user-id": " 12 ", "x-silo-user-role": "user"},
+			headers: map[string]string{"x-prairie-user-id": " 12 ", "x-prairie-user-role": "user"},
 			want:    httproute.Viewer{UserID: 12},
 			wantOK:  true,
 		},
