@@ -49,6 +49,8 @@ type serveManifestOptions struct {
 	configurationChecks          pluginv1.ConfigurationChecksServer
 	notificationChannel          pluginv1.NotificationChannelServer
 	watchSyncCustomLists         pluginv1.WatchSyncCustomListServiceServer
+	issueTracker                 pluginv1.IssueTrackerServer
+	episodeOrders                pluginv1.EpisodeOrdersServer
 	configure                    ConfigureFunc
 }
 
@@ -120,6 +122,25 @@ func WithNotificationChannel(server pluginv1.NotificationChannelServer) ServeMan
 	}
 }
 
+// WithIssueTracker registers the IssueTracker service for a plugin that
+// declares issue_tracker.v1 capabilities. One server answers for every such
+// capability in the manifest; each request names its capability_id.
+func WithIssueTracker(server pluginv1.IssueTrackerServer) ServeManifestOption {
+	return func(options *serveManifestOptions) {
+		options.issueTracker = server
+	}
+}
+
+// WithEpisodeOrders registers the EpisodeOrders service (v0.37.0), which lists
+// the episode orders a metadata provider can serve for a series. Declare it with
+// the metadata key "episode_orders": true on the metadata_provider.v1
+// capability; the host does not call the service otherwise.
+func WithEpisodeOrders(server pluginv1.EpisodeOrdersServer) ServeManifestOption {
+	return func(options *serveManifestOptions) {
+		options.episodeOrders = server
+	}
+}
+
 // WithConfigure delivers Runtime.Configure entries to fn, so a plugin served by
 // ServeManifestWithOptions can read its settings without writing its own
 // Runtime server. See ConfigureFunc for what fn may reject.
@@ -163,8 +184,10 @@ func ServeManifest(manifestBytes []byte, version string, servers CapabilityServe
 // or no AuthProviderChecks server would be registered, and when the manifest
 // declares "configuration_check": true without WithConfigurationChecks. It
 // also panics when a watch_sync_provider.v1 capability sets
-// provides_custom_lists without WithWatchSyncCustomLists, or when
-// WithWatchSyncCustomLists passes a server but no capability sets the flag.
+// provides_custom_lists without WithWatchSyncCustomLists, when
+// WithWatchSyncCustomLists passes a server but no capability sets the flag,
+// and when a metadata_provider.v1 capability declares "episode_orders": true
+// without WithEpisodeOrders.
 func ServeManifestWithOptions(
 	manifestBytes []byte,
 	version string,
@@ -231,6 +254,17 @@ func manifestServeConfig(
 		return ServeConfig{}, fmt.Errorf("plugin manifest declares %q but no ConfigurationChecks server is registered; pass runtime.WithConfigurationChecks",
 			manifest.ConfigurationCheckKey)
 	}
+	if isNilServer(resolved.episodeOrders) {
+		resolved.episodeOrders = nil
+	}
+	if resolved.episodeOrders == nil {
+		for _, descriptor := range m.GetCapabilities() {
+			if manifest.MetadataProviderSupportsEpisodeOrders(descriptor) {
+				return ServeConfig{}, fmt.Errorf("plugin capability %q declares %q but no EpisodeOrders server is registered; pass runtime.WithEpisodeOrders",
+					descriptor.GetId(), manifest.EpisodeOrdersKey)
+			}
+		}
+	}
 	if isNilServer(resolved.notificationChannel) {
 		resolved.notificationChannel = nil
 	}
@@ -248,6 +282,17 @@ func manifestServeConfig(
 	if err := checkWatchSyncCustomLists(m, resolved.watchSyncCustomLists != nil); err != nil {
 		return ServeConfig{}, err
 	}
+	if isNilServer(resolved.issueTracker) {
+		resolved.issueTracker = nil
+	}
+	if resolved.issueTracker == nil {
+		for _, descriptor := range m.GetCapabilities() {
+			if descriptor.GetType() == capability.IssueTracker {
+				return ServeConfig{}, fmt.Errorf("plugin capability %q is %s but no IssueTracker server is registered; pass runtime.WithIssueTracker",
+					descriptor.GetId(), capability.IssueTracker)
+			}
+		}
+	}
 	servers.Runtime = &manifestRuntime{manifest: m, configure: resolved.configure}
 	return ServeConfig{
 		Servers: servers,
@@ -258,6 +303,8 @@ func manifestServeConfig(
 			configurationChecks:          resolved.configurationChecks,
 			notificationChannel:          resolved.notificationChannel,
 			watchSyncCustomLists:         resolved.watchSyncCustomLists,
+			issueTracker:                 resolved.issueTracker,
+			episodeOrders:                resolved.episodeOrders,
 		}),
 	}, nil
 }

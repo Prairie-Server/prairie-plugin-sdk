@@ -998,6 +998,10 @@ type CapabilityDescriptor struct {
 	// refuse to install or start a plugin that sets it (see
 	// docs/scheduled-task.md).
 	ScheduledTask *ScheduledTaskDescriptor `protobuf:"bytes,14,opt,name=scheduled_task,json=scheduledTask,proto3" json:"scheduled_task,omitempty"`
+	// Typed issue-tracker contract metadata. Optional, and only meaningful on
+	// capabilities of type "issue_tracker.v1". An absent descriptor declares no
+	// optional issue-tracker features.
+	IssueTracker  *IssueTrackerDescriptor `protobuf:"bytes,15,opt,name=issue_tracker,json=issueTracker,proto3" json:"issue_tracker,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1126,6 +1130,13 @@ func (x *CapabilityDescriptor) GetNotificationChannel() *NotificationChannelDesc
 func (x *CapabilityDescriptor) GetScheduledTask() *ScheduledTaskDescriptor {
 	if x != nil {
 		return x.ScheduledTask
+	}
+	return nil
+}
+
+func (x *CapabilityDescriptor) GetIssueTracker() *IssueTrackerDescriptor {
+	if x != nil {
+		return x.IssueTracker
 	}
 	return nil
 }
@@ -1853,40 +1864,40 @@ var File_prairie_plugin_v1_common_proto protoreflect.FileDescriptor
 
 const file_prairie_plugin_v1_common_proto_rawDesc = "" +
 	"\n" +
-	"\x1eprairie/plugin/v1/common.proto\x12\x11prairie.plugin.v1\x1a\x1cgoogle/protobuf/struct.proto\x1a/prairie/plugin/v1/network_access_provider.proto\x1a&prairie/plugin/v1/request_router.proto\x1a+prairie/plugin/v1/watch_sync_provider.proto\"7\n" +
+	"\x1bprairie/plugin/v1/common.proto\x12\x0eprairie.plugin.v1\x1a\x1cgoogle/protobuf/struct.proto\x1a\"prairie/plugin/v1/issue_tracker.proto\x1a,prairie/plugin/v1/network_access_provider.proto\x1a#prairie/plugin/v1/request_router.proto\x1a(prairie/plugin/v1/watch_sync_provider.proto\"7\n" +
 	"\x11SupportedPlatform\x12\x0e\n" +
 	"\x02os\x18\x01 \x01(\tR\x02os\x12\x12\n" +
-	"\x04arch\x18\x02 \x01(\tR\x04arch\"\xdc\x01\n" +
+	"\x04arch\x18\x02 \x01(\tR\x04arch\"\xd9\x01\n" +
 	"\fConfigSchema\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05title\x18\x02 \x01(\tR\x05title\x12 \n" +
 	"\vdescription\x18\x03 \x01(\tR\vdescription\x12\x1f\n" +
 	"\vjson_schema\x18\x04 \x01(\tR\n" +
 	"jsonSchema\x12\x1a\n" +
-	"\brequired\x18\x05 \x01(\bR\brequired\x12E\n" +
+	"\brequired\x18\x05 \x01(\bR\brequired\x12B\n" +
 	"\n" +
-	"admin_form\x18\x06 \x01(\v2&.prairie.plugin.v1.AdminFormDescriptorR\tadminForm\"_\n" +
+	"admin_form\x18\x06 \x01(\v2#.prairie.plugin.v1.AdminFormDescriptorR\tadminForm\"_\n" +
 	"\x0fAdminFormOption\x12\x14\n" +
 	"\x05value\x18\x01 \x01(\tR\x05value\x12\x14\n" +
 	"\x05label\x18\x02 \x01(\tR\x05label\x12 \n" +
-	"\vdescription\x18\x03 \x01(\tR\vdescription\"\x85\x05\n" +
+	"\vdescription\x18\x03 \x01(\tR\vdescription\"\xf9\x04\n" +
 	"\x0eAdminFormField\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05label\x18\x02 \x01(\tR\x05label\x12 \n" +
-	"\vdescription\x18\x03 \x01(\tR\vdescription\x12=\n" +
-	"\acontrol\x18\x04 \x01(\x0e2#.prairie.plugin.v1.AdminFormControlR\acontrol\x12 \n" +
+	"\vdescription\x18\x03 \x01(\tR\vdescription\x12:\n" +
+	"\acontrol\x18\x04 \x01(\x0e2 .prairie.plugin.v1.AdminFormControlR\acontrol\x12 \n" +
 	"\vplaceholder\x18\x05 \x01(\tR\vplaceholder\x12\x1a\n" +
 	"\brequired\x18\x06 \x01(\bR\brequired\x12\x16\n" +
 	"\x06secret\x18\a \x01(\bR\x06secret\x12\x1c\n" +
 	"\tmultiline\x18\b \x01(\bR\tmultiline\x12;\n" +
-	"\rdefault_value\x18\t \x01(\v2\x16.google.protobuf.ValueR\fdefaultValue\x12<\n" +
+	"\rdefault_value\x18\t \x01(\v2\x16.google.protobuf.ValueR\fdefaultValue\x129\n" +
 	"\aoptions\x18\n" +
-	" \x03(\v2\".prairie.plugin.v1.AdminFormOptionR\aoptions\x12\x12\n" +
+	" \x03(\v2\x1f.prairie.plugin.v1.AdminFormOptionR\aoptions\x12\x12\n" +
 	"\x04rows\x18\v \x01(\x05R\x04rows\x12'\n" +
-	"\x0fdynamic_options\x18\f \x01(\bR\x0edynamicOptions\x12B\n" +
-	"\tshow_when\x18\r \x03(\v2%.prairie.plugin.v1.AdminFormConditionR\bshowWhen\x12F\n" +
+	"\x0fdynamic_options\x18\f \x01(\bR\x0edynamicOptions\x12?\n" +
+	"\tshow_when\x18\r \x03(\v2\".prairie.plugin.v1.AdminFormConditionR\bshowWhen\x12C\n" +
 	"\n" +
-	"validation\x18\x0e \x01(\v2&.prairie.plugin.v1.AdminFormValidationR\n" +
+	"validation\x18\x0e \x01(\v2#.prairie.plugin.v1.AdminFormValidationR\n" +
 	"validation\x122\n" +
 	"\x15exclusive_group_field\x18\x0f \x01(\tR\x13exclusiveGroupField\"B\n" +
 	"\x12AdminFormCondition\x12\x14\n" +
@@ -1901,7 +1912,7 @@ const file_prairie_plugin_v1_common_proto_rawDesc = "" +
 	"\n" +
 	"min_length\x18\x06 \x01(\x05R\tminLength\x12\x1d\n" +
 	"\n" +
-	"max_length\x18\a \x01(\x05R\tmaxLength\"\x8e\x02\n" +
+	"max_length\x18\a \x01(\x05R\tmaxLength\"\x8b\x02\n" +
 	"\x10AdminFormSection\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05title\x18\x02 \x01(\tR\x05title\x12 \n" +
@@ -1909,12 +1920,12 @@ const file_prairie_plugin_v1_common_proto_rawDesc = "" +
 	"\vcollapsible\x18\x04 \x01(\bR\vcollapsible\x12+\n" +
 	"\x11collapsed_default\x18\x05 \x01(\bR\x10collapsedDefault\x12\x1d\n" +
 	"\n" +
-	"field_keys\x18\x06 \x03(\tR\tfieldKeys\x12B\n" +
-	"\tshow_when\x18\a \x03(\v2%.prairie.plugin.v1.AdminFormConditionR\bshowWhen\"\xb4\x01\n" +
-	"\x13AdminFormDescriptor\x129\n" +
-	"\x06fields\x18\x01 \x03(\v2!.prairie.plugin.v1.AdminFormFieldR\x06fields\x12!\n" +
-	"\fsubmit_label\x18\x02 \x01(\tR\vsubmitLabel\x12?\n" +
-	"\bsections\x18\x03 \x03(\v2#.prairie.plugin.v1.AdminFormSectionR\bsections\"N\n" +
+	"field_keys\x18\x06 \x03(\tR\tfieldKeys\x12?\n" +
+	"\tshow_when\x18\a \x03(\v2\".prairie.plugin.v1.AdminFormConditionR\bshowWhen\"\xae\x01\n" +
+	"\x13AdminFormDescriptor\x126\n" +
+	"\x06fields\x18\x01 \x03(\v2\x1e.prairie.plugin.v1.AdminFormFieldR\x06fields\x12!\n" +
+	"\fsubmit_label\x18\x02 \x01(\tR\vsubmitLabel\x12<\n" +
+	"\bsections\x18\x03 \x03(\v2 .prairie.plugin.v1.AdminFormSectionR\bsections\"N\n" +
 	"\vConfigEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12-\n" +
 	"\x05value\x18\x02 \x01(\v2\x17.google.protobuf.StructR\x05value\"\xfe\x01\n" +
@@ -1930,30 +1941,31 @@ const file_prairie_plugin_v1_common_proto_rawDesc = "" +
 	"\rPackagedAsset\x12\x12\n" +
 	"\x04path\x18\x01 \x01(\tR\x04path\x12!\n" +
 	"\fcontent_type\x18\x02 \x01(\tR\vcontentType\x12\x1c\n" +
-	"\tintegrity\x18\x03 \x01(\tR\tintegrity\"\xb1\x06\n" +
+	"\tintegrity\x18\x03 \x01(\tR\tintegrity\"\xec\x06\n" +
 	"\x14CapabilityDescriptor\x12\x12\n" +
 	"\x04type\x18\x01 \x01(\tR\x04type\x12\x0e\n" +
 	"\x02id\x18\x02 \x01(\tR\x02id\x12!\n" +
 	"\fdisplay_name\x18\x03 \x01(\tR\vdisplayName\x12 \n" +
 	"\vdescription\x18\x04 \x01(\tR\vdescription\x12$\n" +
-	"\rsubscriptions\x18\x05 \x03(\tR\rsubscriptions\x12D\n" +
-	"\rconfig_schema\x18\x06 \x03(\v2\x1f.prairie.plugin.v1.ConfigSchemaR\fconfigSchema\x123\n" +
+	"\rsubscriptions\x18\x05 \x03(\tR\rsubscriptions\x12A\n" +
+	"\rconfig_schema\x18\x06 \x03(\v2\x1c.prairie.plugin.v1.ConfigSchemaR\fconfigSchema\x123\n" +
 	"\bmetadata\x18\a \x01(\v2\x17.google.protobuf.StructR\bmetadata\x12\x1d\n" +
 	"\n" +
 	"auth_modes\x18\b \x03(\tR\tauthModes\x12\x19\n" +
-	"\bicon_url\x18\t \x01(\tR\aiconUrl\x12^\n" +
+	"\bicon_url\x18\t \x01(\tR\aiconUrl\x12[\n" +
 	"\x13watch_sync_provider\x18\n" +
-	" \x01(\v2..prairie.plugin.v1.WatchSyncProviderDescriptorR\x11watchSyncProvider\x12j\n" +
-	"\x17network_access_provider\x18\v \x01(\v22.prairie.plugin.v1.NetworkAccessProviderDescriptorR\x15networkAccessProvider\x12Q\n" +
-	"\x0erequest_router\x18\f \x01(\v2*.prairie.plugin.v1.RequestRouterDescriptorR\rrequestRouter\x12c\n" +
-	"\x14notification_channel\x18\r \x01(\v20.prairie.plugin.v1.NotificationChannelDescriptorR\x13notificationChannel\x12Q\n" +
-	"\x0escheduled_task\x18\x0e \x01(\v2*.prairie.plugin.v1.ScheduledTaskDescriptorR\rscheduledTask\"\xb4\x01\n" +
+	" \x01(\v2+.prairie.plugin.v1.WatchSyncProviderDescriptorR\x11watchSyncProvider\x12g\n" +
+	"\x17network_access_provider\x18\v \x01(\v2/.prairie.plugin.v1.NetworkAccessProviderDescriptorR\x15networkAccessProvider\x12N\n" +
+	"\x0erequest_router\x18\f \x01(\v2'.prairie.plugin.v1.RequestRouterDescriptorR\rrequestRouter\x12`\n" +
+	"\x14notification_channel\x18\r \x01(\v2-.prairie.plugin.v1.NotificationChannelDescriptorR\x13notificationChannel\x12N\n" +
+	"\x0escheduled_task\x18\x0e \x01(\v2'.prairie.plugin.v1.ScheduledTaskDescriptorR\rscheduledTask\x12K\n" +
+	"\rissue_tracker\x18\x0f \x01(\v2&.prairie.plugin.v1.IssueTrackerDescriptorR\fissueTracker\"\xb1\x01\n" +
 	"\x1dNotificationChannelDescriptor\x12!\n" +
 	"\fdisplay_name\x18\x01 \x01(\tR\vdisplayName\x12 \n" +
-	"\vdescription\x18\x02 \x01(\tR\vdescription\x12N\n" +
-	"\x12destination_schema\x18\x03 \x01(\v2\x1f.prairie.plugin.v1.ConfigSchemaR\x11destinationSchema\"k\n" +
-	"\x17ScheduledTaskDescriptor\x12P\n" +
-	"\x0fdefault_trigger\x18\x01 \x01(\v2'.prairie.plugin.v1.ScheduledTaskTriggerR\x0edefaultTrigger\"\x8b\x01\n" +
+	"\vdescription\x18\x02 \x01(\tR\vdescription\x12K\n" +
+	"\x12destination_schema\x18\x03 \x01(\v2\x1c.prairie.plugin.v1.ConfigSchemaR\x11destinationSchema\"h\n" +
+	"\x17ScheduledTaskDescriptor\x12M\n" +
+	"\x0fdefault_trigger\x18\x01 \x01(\v2$.prairie.plugin.v1.ScheduledTaskTriggerR\x0edefaultTrigger\"\x8b\x01\n" +
 	"\x14ScheduledTaskTrigger\x12\x12\n" +
 	"\x04type\x18\x01 \x01(\tR\x04type\x12\x1f\n" +
 	"\vinterval_ms\x18\x02 \x01(\x03R\n" +
@@ -1974,29 +1986,29 @@ const file_prairie_plugin_v1_common_proto_rawDesc = "" +
 	"\x0epublisher_name\x18\t \x01(\tR\rpublisherName\x12#\n" +
 	"\rpublisher_url\x18\n" +
 	" \x01(\tR\fpublisherUrl\x12!\n" +
-	"\flicense_spdx\x18\v \x01(\tR\vlicenseSpdx\"\x9b\x06\n" +
+	"\flicense_spdx\x18\v \x01(\tR\vlicenseSpdx\"\x80\x06\n" +
 	"\x0ePluginManifest\x12\x1b\n" +
 	"\tplugin_id\x18\x01 \x01(\tR\bpluginId\x12\x18\n" +
 	"\aversion\x18\x02 \x01(\tR\aversion\x12\x1a\n" +
-	"\bchecksum\x18\x03 \x01(\tR\bchecksum\x12.\n" +
-	"\x13prairie_api_version\x18\x04 \x01(\tR\x11prairieApiVersion\x12U\n" +
-	"\x13supported_platforms\x18\x05 \x03(\v2$.prairie.plugin.v1.SupportedPlatformR\x12supportedPlatforms\x12K\n" +
-	"\fcapabilities\x18\x06 \x03(\v2'.prairie.plugin.v1.CapabilityDescriptorR\fcapabilities\x12Q\n" +
-	"\x14global_config_schema\x18\a \x03(\v2\x1f.prairie.plugin.v1.ConfigSchemaR\x12globalConfigSchema\x12M\n" +
-	"\x12user_config_schema\x18\b \x03(\v2\x1f.prairie.plugin.v1.ConfigSchemaR\x10userConfigSchema\x12G\n" +
-	"\vhttp_routes\x18\t \x03(\v2&.prairie.plugin.v1.HttpRouteDescriptorR\n" +
-	"httpRoutes\x128\n" +
+	"\bchecksum\x18\x03 \x01(\tR\bchecksum\x12(\n" +
+	"\x10prairie_api_version\x18\x04 \x01(\tR\x0eprairieApiVersion\x12R\n" +
+	"\x13supported_platforms\x18\x05 \x03(\v2!.prairie.plugin.v1.SupportedPlatformR\x12supportedPlatforms\x12H\n" +
+	"\fcapabilities\x18\x06 \x03(\v2$.prairie.plugin.v1.CapabilityDescriptorR\fcapabilities\x12N\n" +
+	"\x14global_config_schema\x18\a \x03(\v2\x1c.prairie.plugin.v1.ConfigSchemaR\x12globalConfigSchema\x12J\n" +
+	"\x12user_config_schema\x18\b \x03(\v2\x1c.prairie.plugin.v1.ConfigSchemaR\x10userConfigSchema\x12D\n" +
+	"\vhttp_routes\x18\t \x03(\v2#.prairie.plugin.v1.HttpRouteDescriptorR\n" +
+	"httpRoutes\x125\n" +
 	"\x06assets\x18\n" +
-	" \x03(\v2 .prairie.plugin.v1.PackagedAssetR\x06assets\x123\n" +
+	" \x03(\v2\x1d.prairie.plugin.v1.PackagedAssetR\x06assets\x123\n" +
 	"\bmetadata\x18\v \x01(\v2\x17.google.protobuf.StructR\bmetadata\x12\x1a\n" +
-	"\bcategory\x18\f \x01(\tR\bcategory\x12I\n" +
-	"\fpresentation\x18\r \x01(\v2%.prairie.plugin.v1.PluginPresentationR\fpresentation\x12!\n" +
+	"\bcategory\x18\f \x01(\tR\bcategory\x12F\n" +
+	"\fpresentation\x18\r \x01(\v2\".prairie.plugin.v1.PluginPresentationR\fpresentation\x12!\n" +
 	"\fstay_running\x18\x0e \x01(\bR\vstayRunning\"\x14\n" +
-	"\x12GetManifestRequest\"T\n" +
-	"\x13GetManifestResponse\x12=\n" +
-	"\bmanifest\x18\x01 \x01(\v2!.prairie.plugin.v1.PluginManifestR\bmanifest\"J\n" +
-	"\x10ConfigureRequest\x126\n" +
-	"\x06config\x18\x01 \x03(\v2\x1e.prairie.plugin.v1.ConfigEntryR\x06config\"\x13\n" +
+	"\x12GetManifestRequest\"Q\n" +
+	"\x13GetManifestResponse\x12:\n" +
+	"\bmanifest\x18\x01 \x01(\v2\x1e.prairie.plugin.v1.PluginManifestR\bmanifest\"G\n" +
+	"\x10ConfigureRequest\x123\n" +
+	"\x06config\x18\x01 \x03(\v2\x1b.prairie.plugin.v1.ConfigEntryR\x06config\"\x13\n" +
 	"\x11ConfigureResponse\"4\n" +
 	"\x15BindHostBrokerRequest\x12\x1b\n" +
 	"\tbroker_id\x18\x01 \x01(\rR\bbrokerId\"\x18\n" +
@@ -2009,11 +2021,11 @@ const file_prairie_plugin_v1_common_proto_rawDesc = "" +
 	"\x19ADMIN_FORM_CONTROL_NUMBER\x10\x04\x12\x1d\n" +
 	"\x19ADMIN_FORM_CONTROL_SWITCH\x10\x05\x12\x1d\n" +
 	"\x19ADMIN_FORM_CONTROL_SELECT\x10\x06\x12#\n" +
-	"\x1fADMIN_FORM_CONTROL_MULTI_SELECT\x10\a2\xa6\x02\n" +
-	"\aRuntime\x12\\\n" +
-	"\vGetManifest\x12%.prairie.plugin.v1.GetManifestRequest\x1a&.prairie.plugin.v1.GetManifestResponse\x12V\n" +
-	"\tConfigure\x12#.prairie.plugin.v1.ConfigureRequest\x1a$.prairie.plugin.v1.ConfigureResponse\x12e\n" +
-	"\x0eBindHostBroker\x12(.prairie.plugin.v1.BindHostBrokerRequest\x1a).prairie.plugin.v1.BindHostBrokerResponseBYZWgithub.com/prairie-server/prairie-plugin-sdk/pkg/pluginproto/prairie/plugin/v1;pluginv1b\x06proto3"
+	"\x1fADMIN_FORM_CONTROL_MULTI_SELECT\x10\a2\x94\x02\n" +
+	"\aRuntime\x12V\n" +
+	"\vGetManifest\x12\".prairie.plugin.v1.GetManifestRequest\x1a#.prairie.plugin.v1.GetManifestResponse\x12P\n" +
+	"\tConfigure\x12 .prairie.plugin.v1.ConfigureRequest\x1a!.prairie.plugin.v1.ConfigureResponse\x12_\n" +
+	"\x0eBindHostBroker\x12%.prairie.plugin.v1.BindHostBrokerRequest\x1a&.prairie.plugin.v1.BindHostBrokerResponseBPZNgithub.com/prairie-server/prairie-plugin-sdk/pkg/pluginproto/prairie/plugin/v1;pluginv1b\x06proto3"
 
 var (
 	file_prairie_plugin_v1_common_proto_rawDescOnce sync.Once
@@ -2059,6 +2071,7 @@ var file_prairie_plugin_v1_common_proto_goTypes = []any{
 	(*WatchSyncProviderDescriptor)(nil),     // 26: prairie.plugin.v1.WatchSyncProviderDescriptor
 	(*NetworkAccessProviderDescriptor)(nil), // 27: prairie.plugin.v1.NetworkAccessProviderDescriptor
 	(*RequestRouterDescriptor)(nil),         // 28: prairie.plugin.v1.RequestRouterDescriptor
+	(*IssueTrackerDescriptor)(nil),          // 29: prairie.plugin.v1.IssueTrackerDescriptor
 }
 var file_prairie_plugin_v1_common_proto_depIdxs = []int32{
 	8,  // 0: prairie.plugin.v1.ConfigSchema.admin_form:type_name -> prairie.plugin.v1.AdminFormDescriptor
@@ -2078,29 +2091,30 @@ var file_prairie_plugin_v1_common_proto_depIdxs = []int32{
 	28, // 14: prairie.plugin.v1.CapabilityDescriptor.request_router:type_name -> prairie.plugin.v1.RequestRouterDescriptor
 	13, // 15: prairie.plugin.v1.CapabilityDescriptor.notification_channel:type_name -> prairie.plugin.v1.NotificationChannelDescriptor
 	14, // 16: prairie.plugin.v1.CapabilityDescriptor.scheduled_task:type_name -> prairie.plugin.v1.ScheduledTaskDescriptor
-	2,  // 17: prairie.plugin.v1.NotificationChannelDescriptor.destination_schema:type_name -> prairie.plugin.v1.ConfigSchema
-	15, // 18: prairie.plugin.v1.ScheduledTaskDescriptor.default_trigger:type_name -> prairie.plugin.v1.ScheduledTaskTrigger
-	1,  // 19: prairie.plugin.v1.PluginManifest.supported_platforms:type_name -> prairie.plugin.v1.SupportedPlatform
-	12, // 20: prairie.plugin.v1.PluginManifest.capabilities:type_name -> prairie.plugin.v1.CapabilityDescriptor
-	2,  // 21: prairie.plugin.v1.PluginManifest.global_config_schema:type_name -> prairie.plugin.v1.ConfigSchema
-	2,  // 22: prairie.plugin.v1.PluginManifest.user_config_schema:type_name -> prairie.plugin.v1.ConfigSchema
-	10, // 23: prairie.plugin.v1.PluginManifest.http_routes:type_name -> prairie.plugin.v1.HttpRouteDescriptor
-	11, // 24: prairie.plugin.v1.PluginManifest.assets:type_name -> prairie.plugin.v1.PackagedAsset
-	25, // 25: prairie.plugin.v1.PluginManifest.metadata:type_name -> google.protobuf.Struct
-	16, // 26: prairie.plugin.v1.PluginManifest.presentation:type_name -> prairie.plugin.v1.PluginPresentation
-	17, // 27: prairie.plugin.v1.GetManifestResponse.manifest:type_name -> prairie.plugin.v1.PluginManifest
-	9,  // 28: prairie.plugin.v1.ConfigureRequest.config:type_name -> prairie.plugin.v1.ConfigEntry
-	18, // 29: prairie.plugin.v1.Runtime.GetManifest:input_type -> prairie.plugin.v1.GetManifestRequest
-	20, // 30: prairie.plugin.v1.Runtime.Configure:input_type -> prairie.plugin.v1.ConfigureRequest
-	22, // 31: prairie.plugin.v1.Runtime.BindHostBroker:input_type -> prairie.plugin.v1.BindHostBrokerRequest
-	19, // 32: prairie.plugin.v1.Runtime.GetManifest:output_type -> prairie.plugin.v1.GetManifestResponse
-	21, // 33: prairie.plugin.v1.Runtime.Configure:output_type -> prairie.plugin.v1.ConfigureResponse
-	23, // 34: prairie.plugin.v1.Runtime.BindHostBroker:output_type -> prairie.plugin.v1.BindHostBrokerResponse
-	32, // [32:35] is the sub-list for method output_type
-	29, // [29:32] is the sub-list for method input_type
-	29, // [29:29] is the sub-list for extension type_name
-	29, // [29:29] is the sub-list for extension extendee
-	0,  // [0:29] is the sub-list for field type_name
+	29, // 17: prairie.plugin.v1.CapabilityDescriptor.issue_tracker:type_name -> prairie.plugin.v1.IssueTrackerDescriptor
+	2,  // 18: prairie.plugin.v1.NotificationChannelDescriptor.destination_schema:type_name -> prairie.plugin.v1.ConfigSchema
+	15, // 19: prairie.plugin.v1.ScheduledTaskDescriptor.default_trigger:type_name -> prairie.plugin.v1.ScheduledTaskTrigger
+	1,  // 20: prairie.plugin.v1.PluginManifest.supported_platforms:type_name -> prairie.plugin.v1.SupportedPlatform
+	12, // 21: prairie.plugin.v1.PluginManifest.capabilities:type_name -> prairie.plugin.v1.CapabilityDescriptor
+	2,  // 22: prairie.plugin.v1.PluginManifest.global_config_schema:type_name -> prairie.plugin.v1.ConfigSchema
+	2,  // 23: prairie.plugin.v1.PluginManifest.user_config_schema:type_name -> prairie.plugin.v1.ConfigSchema
+	10, // 24: prairie.plugin.v1.PluginManifest.http_routes:type_name -> prairie.plugin.v1.HttpRouteDescriptor
+	11, // 25: prairie.plugin.v1.PluginManifest.assets:type_name -> prairie.plugin.v1.PackagedAsset
+	25, // 26: prairie.plugin.v1.PluginManifest.metadata:type_name -> google.protobuf.Struct
+	16, // 27: prairie.plugin.v1.PluginManifest.presentation:type_name -> prairie.plugin.v1.PluginPresentation
+	17, // 28: prairie.plugin.v1.GetManifestResponse.manifest:type_name -> prairie.plugin.v1.PluginManifest
+	9,  // 29: prairie.plugin.v1.ConfigureRequest.config:type_name -> prairie.plugin.v1.ConfigEntry
+	18, // 30: prairie.plugin.v1.Runtime.GetManifest:input_type -> prairie.plugin.v1.GetManifestRequest
+	20, // 31: prairie.plugin.v1.Runtime.Configure:input_type -> prairie.plugin.v1.ConfigureRequest
+	22, // 32: prairie.plugin.v1.Runtime.BindHostBroker:input_type -> prairie.plugin.v1.BindHostBrokerRequest
+	19, // 33: prairie.plugin.v1.Runtime.GetManifest:output_type -> prairie.plugin.v1.GetManifestResponse
+	21, // 34: prairie.plugin.v1.Runtime.Configure:output_type -> prairie.plugin.v1.ConfigureResponse
+	23, // 35: prairie.plugin.v1.Runtime.BindHostBroker:output_type -> prairie.plugin.v1.BindHostBrokerResponse
+	33, // [33:36] is the sub-list for method output_type
+	30, // [30:33] is the sub-list for method input_type
+	30, // [30:30] is the sub-list for extension type_name
+	30, // [30:30] is the sub-list for extension extendee
+	0,  // [0:30] is the sub-list for field type_name
 }
 
 func init() { file_prairie_plugin_v1_common_proto_init() }
@@ -2108,6 +2122,7 @@ func file_prairie_plugin_v1_common_proto_init() {
 	if File_prairie_plugin_v1_common_proto != nil {
 		return
 	}
+	file_prairie_plugin_v1_issue_tracker_proto_init()
 	file_prairie_plugin_v1_network_access_provider_proto_init()
 	file_prairie_plugin_v1_request_router_proto_init()
 	file_prairie_plugin_v1_watch_sync_provider_proto_init()

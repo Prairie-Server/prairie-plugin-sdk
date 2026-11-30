@@ -97,6 +97,8 @@ type optionalServices struct {
 	configurationChecks          pluginv1.ConfigurationChecksServer
 	notificationChannel          pluginv1.NotificationChannelServer
 	watchSyncCustomLists         pluginv1.WatchSyncCustomListServiceServer
+	issueTracker                 pluginv1.IssueTrackerServer
+	episodeOrders                pluginv1.EpisodeOrdersServer
 }
 
 func pluginSetWithOptionalServices(servers CapabilityServers, optional optionalServices) plugin.PluginSet {
@@ -104,7 +106,8 @@ func pluginSetWithOptionalServices(servers CapabilityServers, optional optionalS
 	// whose dynamic type is not comparable.
 	if optional.watchSyncDeviceAuthorization == nil && optional.authProviderChecks == nil &&
 		optional.networkIdentityAuth == nil && optional.configurationChecks == nil &&
-		optional.notificationChannel == nil && optional.watchSyncCustomLists == nil {
+		optional.notificationChannel == nil && optional.watchSyncCustomLists == nil &&
+		optional.issueTracker == nil && optional.episodeOrders == nil {
 		return DefaultPluginSet(servers)
 	}
 	return plugin.PluginSet{
@@ -184,6 +187,13 @@ func (c *Client) NetworkIdentityAuth() pluginv1.NetworkIdentityAuthClient {
 	return pluginv1.NewNetworkIdentityAuthClient(c.conn)
 }
 
+// EpisodeOrders returns the client for the episode orders a metadata
+// provider lists, added in v0.37.0. Call it only for capabilities whose
+// manifest declares "episode_orders": true.
+func (c *Client) EpisodeOrders() pluginv1.EpisodeOrdersClient {
+	return pluginv1.NewEpisodeOrdersClient(c.conn)
+}
+
 // ConfigurationChecks returns the client for the plugin-defined settings
 // check added in v0.32.0. Plugins that do not serve it answer Unimplemented.
 func (c *Client) ConfigurationChecks() pluginv1.ConfigurationChecksClient {
@@ -194,6 +204,12 @@ func (c *Client) ConfigurationChecks() pluginv1.ConfigurationChecksClient {
 // destinations. Plugins that don't serve it answer Unimplemented.
 func (c *Client) NotificationChannel() pluginv1.NotificationChannelClient {
 	return pluginv1.NewNotificationChannelClient(c.conn)
+}
+
+// IssueTracker returns the client for issue_tracker.v1 trackers. Plugins that
+// don't serve it answer Unimplemented.
+func (c *Client) IssueTracker() pluginv1.IssueTrackerClient {
+	return pluginv1.NewIssueTrackerClient(c.conn)
 }
 
 func (c *Client) HttpRoutes() pluginv1.HttpRoutesClient {
@@ -247,6 +263,12 @@ func (p *grpcPluginWithOptionalServices) GRPCServer(
 	}
 	if p.optional.watchSyncCustomLists != nil {
 		pluginv1.RegisterWatchSyncCustomListServiceServer(server, p.optional.watchSyncCustomLists)
+	}
+	if p.optional.issueTracker != nil {
+		pluginv1.RegisterIssueTrackerServer(server, p.optional.issueTracker)
+	}
+	if p.optional.episodeOrders != nil {
+		pluginv1.RegisterEpisodeOrdersServer(server, p.optional.episodeOrders)
 	}
 	return nil
 }
