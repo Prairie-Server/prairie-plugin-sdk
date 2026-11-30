@@ -1274,7 +1274,7 @@ var File_prairie_plugin_v1_issue_tracker_proto protoreflect.FileDescriptor
 
 const file_prairie_plugin_v1_issue_tracker_proto_rawDesc = "" +
 	"\n" +
-	"\"prairie/plugin/v1/issue_tracker.proto\x12\x0eprairie.plugin.v1\x1a\x1cgoogle/protobuf/struct.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xab\x01\n" +
+	"%prairie/plugin/v1/issue_tracker.proto\x12\x11prairie.plugin.v1\x1a\x1cgoogle/protobuf/struct.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xab\x01\n" +
 	"\x16IssueTrackerDescriptor\x12(\n" +
 	"\x10api_key_optional\x18\x01 \x01(\bR\x0eapiKeyOptional\x12*\n" +
 	"\x11base_url_optional\x18\x02 \x01(\bR\x0fbaseUrlOptional\x12;\n" +
@@ -1283,26 +1283,26 @@ const file_prairie_plugin_v1_issue_tracker_proto_rawDesc = "" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x19\n" +
 	"\bbase_url\x18\x02 \x01(\tR\abaseUrl\x12\x17\n" +
 	"\aapi_key\x18\x03 \x01(\tR\x06apiKey\x12/\n" +
-	"\x06config\x18\x04 \x01(\v2\x17.google.protobuf.StructR\x06config\"\xb7\x06\n" +
-	"\fTrackerIssue\x12\"\n" +
-	"\rprairie_issue_id\x18\x01 \x01(\tR\vprairieIssueId\x12\x1f\n" +
+	"\x06config\x18\x04 \x01(\v2\x17.google.protobuf.StructR\x06config\"\xc6\x06\n" +
+	"\fTrackerIssue\x12(\n" +
+	"\x10prairie_issue_id\x18\x01 \x01(\tR\x0eprairieIssueId\x12\x1f\n" +
 	"\vtarget_kind\x18\x02 \x01(\tR\n" +
 	"targetKind\x12\x14\n" +
 	"\x05title\x18\x03 \x01(\tR\x05title\x12\x12\n" +
-	"\x04year\x18\x04 \x01(\x05R\x04year\x127\n" +
-	"\x03ids\x18\x05 \x03(\v2%.prairie.plugin.v1.TrackerIssue.IdsEntryR\x03ids\x12(\n" +
+	"\x04year\x18\x04 \x01(\x05R\x04year\x12:\n" +
+	"\x03ids\x18\x05 \x03(\v2(.prairie.plugin.v1.TrackerIssue.IdsEntryR\x03ids\x12(\n" +
 	"\rseason_number\x18\x06 \x01(\x05H\x00R\fseasonNumber\x88\x01\x01\x12*\n" +
 	"\x0eepisode_number\x18\a \x01(\x05H\x01R\repisodeNumber\x88\x01\x01\x12#\n" +
-	"\repisode_title\x18\b \x01(\tR\fepisodeTitle\x12M\n" +
-	"\vepisode_ids\x18\t \x03(\v2,.prairie.plugin.v1.TrackerIssue.EpisodeIdsEntryR\n" +
+	"\repisode_title\x18\b \x01(\tR\fepisodeTitle\x12P\n" +
+	"\vepisode_ids\x18\t \x03(\v2/.prairie.plugin.v1.TrackerIssue.EpisodeIdsEntryR\n" +
 	"episodeIds\x12(\n" +
 	"\x10episode_air_date\x18\n" +
 	" \x01(\tR\x0eepisodeAirDate\x12\x1c\n" +
 	"\tnumbering\x18\v \x01(\tR\tnumbering\x12\x1a\n" +
 	"\bcategory\x18\f \x01(\tR\bcategory\x12#\n" +
 	"\rversion_label\x18\r \x01(\tR\fversionLabel\x12\x18\n" +
-	"\amessage\x18\x0e \x01(\tR\amessage\x12;\n" +
-	"\breporter\x18\x0f \x01(\v2\x1f.prairie.plugin.v1.TrackerReporterR\breporter\x129\n" +
+	"\amessage\x18\x0e \x01(\tR\amessage\x12>\n" +
+	"\breporter\x18\x0f \x01(\v2\".prairie.plugin.v1.TrackerReporterR\breporter\x129\n" +
 	"\n" +
 	"created_at\x18\x10 \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x1a6\n" +
 	"\bIdsEntry\x12\x10\n" +
@@ -1315,37 +1315,37 @@ const file_prairie_plugin_v1_issue_tracker_proto_rawDesc = "" +
 	"\x0f_episode_number\"J\n" +
 	"\x0fTrackerReporter\x12!\n" +
 	"\fdisplay_name\x18\x01 \x01(\tR\vdisplayName\x12\x14\n" +
-	"\x05email\x18\x02 \x01(\tR\x05email\"\xb7\x01\n" +
+	"\x05email\x18\x02 \x01(\tR\x05email\"\xbd\x01\n" +
 	"\x19CreateTrackerIssueRequest\x12#\n" +
-	"\rcapability_id\x18\x01 \x01(\tR\fcapabilityId\x12A\n" +
+	"\rcapability_id\x18\x01 \x01(\tR\fcapabilityId\x12D\n" +
 	"\n" +
-	"connection\x18\x02 \x01(\v2!.prairie.plugin.v1.TrackerConnectionR\n" +
-	"connection\x122\n" +
-	"\x05issue\x18\x03 \x01(\v2\x1c.prairie.plugin.v1.TrackerIssueR\x05issue\"\xac\x01\n" +
+	"connection\x18\x02 \x01(\v2$.prairie.plugin.v1.TrackerConnectionR\n" +
+	"connection\x125\n" +
+	"\x05issue\x18\x03 \x01(\v2\x1f.prairie.plugin.v1.TrackerIssueR\x05issue\"\xac\x01\n" +
 	"\x1aCreateTrackerIssueResponse\x12\x18\n" +
 	"\aoutcome\x18\x01 \x01(\tR\aoutcome\x12\x1f\n" +
 	"\vexternal_id\x18\x02 \x01(\tR\n" +
 	"externalId\x12!\n" +
 	"\fexternal_url\x18\x03 \x01(\tR\vexternalUrl\x12\x16\n" +
 	"\x06status\x18\x04 \x01(\tR\x06status\x12\x18\n" +
-	"\amessage\x18\x05 \x01(\tR\amessage\"\xb5\x01\n" +
+	"\amessage\x18\x05 \x01(\tR\amessage\"\xbb\x01\n" +
 	"\x17FindTrackerIssueRequest\x12#\n" +
-	"\rcapability_id\x18\x01 \x01(\tR\fcapabilityId\x12A\n" +
+	"\rcapability_id\x18\x01 \x01(\tR\fcapabilityId\x12D\n" +
 	"\n" +
-	"connection\x18\x02 \x01(\v2!.prairie.plugin.v1.TrackerConnectionR\n" +
-	"connection\x122\n" +
-	"\x05issue\x18\x03 \x01(\v2\x1c.prairie.plugin.v1.TrackerIssueR\x05issue\"\xaa\x01\n" +
+	"connection\x18\x02 \x01(\v2$.prairie.plugin.v1.TrackerConnectionR\n" +
+	"connection\x125\n" +
+	"\x05issue\x18\x03 \x01(\v2\x1f.prairie.plugin.v1.TrackerIssueR\x05issue\"\xaa\x01\n" +
 	"\x18FindTrackerIssueResponse\x12\x18\n" +
 	"\aoutcome\x18\x01 \x01(\tR\aoutcome\x12\x1f\n" +
 	"\vexternal_id\x18\x02 \x01(\tR\n" +
 	"externalId\x12!\n" +
 	"\fexternal_url\x18\x03 \x01(\tR\vexternalUrl\x12\x16\n" +
 	"\x06status\x18\x04 \x01(\tR\x06status\x12\x18\n" +
-	"\amessage\x18\x05 \x01(\tR\amessage\"\xa4\x01\n" +
+	"\amessage\x18\x05 \x01(\tR\amessage\"\xa7\x01\n" +
 	"\x17GetTrackerIssuesRequest\x12#\n" +
-	"\rcapability_id\x18\x01 \x01(\tR\fcapabilityId\x12A\n" +
+	"\rcapability_id\x18\x01 \x01(\tR\fcapabilityId\x12D\n" +
 	"\n" +
-	"connection\x18\x02 \x01(\v2!.prairie.plugin.v1.TrackerConnectionR\n" +
+	"connection\x18\x02 \x01(\v2$.prairie.plugin.v1.TrackerConnectionR\n" +
 	"connection\x12!\n" +
 	"\fexternal_ids\x18\x03 \x03(\tR\vexternalIds\"\xbb\x01\n" +
 	"\x11TrackerIssueState\x12\x1f\n" +
@@ -1355,47 +1355,47 @@ const file_prairie_plugin_v1_issue_tracker_proto_rawDesc = "" +
 	"\x06status\x18\x03 \x01(\tR\x06status\x129\n" +
 	"\n" +
 	"updated_at\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\x12\x18\n" +
-	"\amessage\x18\x05 \x01(\tR\amessage\"U\n" +
-	"\x18GetTrackerIssuesResponse\x129\n" +
-	"\x06states\x18\x01 \x03(\v2!.prairie.plugin.v1.TrackerIssueStateR\x06states\"\xbf\x01\n" +
+	"\amessage\x18\x05 \x01(\tR\amessage\"X\n" +
+	"\x18GetTrackerIssuesResponse\x12<\n" +
+	"\x06states\x18\x01 \x03(\v2$.prairie.plugin.v1.TrackerIssueStateR\x06states\"\xc2\x01\n" +
 	"\x1cSetTrackerIssueStatusRequest\x12#\n" +
-	"\rcapability_id\x18\x01 \x01(\tR\fcapabilityId\x12A\n" +
+	"\rcapability_id\x18\x01 \x01(\tR\fcapabilityId\x12D\n" +
 	"\n" +
-	"connection\x18\x02 \x01(\v2!.prairie.plugin.v1.TrackerConnectionR\n" +
+	"connection\x18\x02 \x01(\v2$.prairie.plugin.v1.TrackerConnectionR\n" +
 	"connection\x12\x1f\n" +
 	"\vexternal_id\x18\x03 \x01(\tR\n" +
 	"externalId\x12\x16\n" +
 	"\x06status\x18\x04 \x01(\tR\x06status\"9\n" +
 	"\x1dSetTrackerIssueStatusResponse\x12\x18\n" +
-	"\aoutcome\x18\x01 \x01(\tR\aoutcome\"\x86\x01\n" +
+	"\aoutcome\x18\x01 \x01(\tR\aoutcome\"\x89\x01\n" +
 	"\x1cTestTrackerConnectionRequest\x12#\n" +
-	"\rcapability_id\x18\x01 \x01(\tR\fcapabilityId\x12A\n" +
+	"\rcapability_id\x18\x01 \x01(\tR\fcapabilityId\x12D\n" +
 	"\n" +
-	"connection\x18\x02 \x01(\v2!.prairie.plugin.v1.TrackerConnectionR\n" +
+	"connection\x18\x02 \x01(\v2$.prairie.plugin.v1.TrackerConnectionR\n" +
 	"connection\"I\n" +
 	"\x1dTestTrackerConnectionResponse\x12\x0e\n" +
 	"\x02ok\x18\x01 \x01(\bR\x02ok\x12\x18\n" +
-	"\amessage\x18\x02 \x01(\tR\amessage\"\x8a\x01\n" +
+	"\amessage\x18\x02 \x01(\tR\amessage\"\x8d\x01\n" +
 	" ValidateTrackerConnectionRequest\x12#\n" +
-	"\rcapability_id\x18\x01 \x01(\tR\fcapabilityId\x12A\n" +
+	"\rcapability_id\x18\x01 \x01(\tR\fcapabilityId\x12D\n" +
 	"\n" +
-	"connection\x18\x02 \x01(\v2!.prairie.plugin.v1.TrackerConnectionR\n" +
-	"connection\"\x96\x02\n" +
-	"!ValidateTrackerConnectionResponse\x12e\n" +
-	"\ffield_errors\x18\x01 \x03(\v2B.prairie.plugin.v1.ValidateTrackerConnectionResponse.FieldErrorsEntryR\vfieldErrors\x12\x1d\n" +
+	"connection\x18\x02 \x01(\v2$.prairie.plugin.v1.TrackerConnectionR\n" +
+	"connection\"\x99\x02\n" +
+	"!ValidateTrackerConnectionResponse\x12h\n" +
+	"\ffield_errors\x18\x01 \x03(\v2E.prairie.plugin.v1.ValidateTrackerConnectionResponse.FieldErrorsEntryR\vfieldErrors\x12\x1d\n" +
 	"\n" +
 	"form_error\x18\x02 \x01(\tR\tformError\x12+\n" +
 	"\x11tracker_namespace\x18\x03 \x01(\tR\x10trackerNamespace\x1a>\n" +
 	"\x10FieldErrorsEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x012\x83\x05\n" +
-	"\fIssueTracker\x12d\n" +
-	"\vCreateIssue\x12).prairie.plugin.v1.CreateTrackerIssueRequest\x1a*.prairie.plugin.v1.CreateTrackerIssueResponse\x12^\n" +
-	"\tFindIssue\x12'.prairie.plugin.v1.FindTrackerIssueRequest\x1a(.prairie.plugin.v1.FindTrackerIssueResponse\x12^\n" +
-	"\tGetIssues\x12'.prairie.plugin.v1.GetTrackerIssuesRequest\x1a(.prairie.plugin.v1.GetTrackerIssuesResponse\x12m\n" +
-	"\x0eSetIssueStatus\x12,.prairie.plugin.v1.SetTrackerIssueStatusRequest\x1a-.prairie.plugin.v1.SetTrackerIssueStatusResponse\x12m\n" +
-	"\x0eTestConnection\x12,.prairie.plugin.v1.TestTrackerConnectionRequest\x1a-.prairie.plugin.v1.TestTrackerConnectionResponse\x12o\n" +
-	"\bValidate\x120.prairie.plugin.v1.ValidateTrackerConnectionRequest\x1a1.prairie.plugin.v1.ValidateTrackerConnectionResponseBPZNgithub.com/prairie-server/prairie-plugin-sdk/pkg/pluginproto/prairie/plugin/v1;pluginv1b\x06proto3"
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x012\xa7\x05\n" +
+	"\fIssueTracker\x12j\n" +
+	"\vCreateIssue\x12,.prairie.plugin.v1.CreateTrackerIssueRequest\x1a-.prairie.plugin.v1.CreateTrackerIssueResponse\x12d\n" +
+	"\tFindIssue\x12*.prairie.plugin.v1.FindTrackerIssueRequest\x1a+.prairie.plugin.v1.FindTrackerIssueResponse\x12d\n" +
+	"\tGetIssues\x12*.prairie.plugin.v1.GetTrackerIssuesRequest\x1a+.prairie.plugin.v1.GetTrackerIssuesResponse\x12s\n" +
+	"\x0eSetIssueStatus\x12/.prairie.plugin.v1.SetTrackerIssueStatusRequest\x1a0.prairie.plugin.v1.SetTrackerIssueStatusResponse\x12s\n" +
+	"\x0eTestConnection\x12/.prairie.plugin.v1.TestTrackerConnectionRequest\x1a0.prairie.plugin.v1.TestTrackerConnectionResponse\x12u\n" +
+	"\bValidate\x123.prairie.plugin.v1.ValidateTrackerConnectionRequest\x1a4.prairie.plugin.v1.ValidateTrackerConnectionResponseBYZWgithub.com/prairie-server/prairie-plugin-sdk/pkg/pluginproto/prairie/plugin/v1;pluginv1b\x06proto3"
 
 var (
 	file_prairie_plugin_v1_issue_tracker_proto_rawDescOnce sync.Once
