@@ -95,13 +95,16 @@ type optionalServices struct {
 	authProviderChecks           pluginv1.AuthProviderChecksServer
 	networkIdentityAuth          pluginv1.NetworkIdentityAuthServer
 	configurationChecks          pluginv1.ConfigurationChecksServer
+	notificationChannel          pluginv1.NotificationChannelServer
+	watchSyncCustomLists         pluginv1.WatchSyncCustomListServiceServer
 }
 
 func pluginSetWithOptionalServices(servers CapabilityServers, optional optionalServices) plugin.PluginSet {
 	// Compare fields one by one: == on the struct would panic for a server
 	// whose dynamic type is not comparable.
 	if optional.watchSyncDeviceAuthorization == nil && optional.authProviderChecks == nil &&
-		optional.networkIdentityAuth == nil && optional.configurationChecks == nil {
+		optional.networkIdentityAuth == nil && optional.configurationChecks == nil &&
+		optional.notificationChannel == nil && optional.watchSyncCustomLists == nil {
 		return DefaultPluginSet(servers)
 	}
 	return plugin.PluginSet{
@@ -187,6 +190,12 @@ func (c *Client) ConfigurationChecks() pluginv1.ConfigurationChecksClient {
 	return pluginv1.NewConfigurationChecksClient(c.conn)
 }
 
+// NotificationChannel returns the client for notification_channel.v1
+// destinations. Plugins that don't serve it answer Unimplemented.
+func (c *Client) NotificationChannel() pluginv1.NotificationChannelClient {
+	return pluginv1.NewNotificationChannelClient(c.conn)
+}
+
 func (c *Client) HttpRoutes() pluginv1.HttpRoutesClient {
 	return pluginv1.NewHttpRoutesClient(c.conn)
 }
@@ -197,6 +206,13 @@ func (c *Client) WatchSyncProvider() pluginv1.WatchSyncProviderClient {
 
 func (c *Client) WatchSyncDeviceAuthorization() pluginv1.WatchSyncDeviceAuthorizationServiceClient {
 	return pluginv1.NewWatchSyncDeviceAuthorizationServiceClient(c.conn)
+}
+
+// WatchSyncCustomLists returns the client for a watch-sync provider's custom
+// lists, added in v0.36.0. Call it only for a capability whose descriptor sets
+// provides_custom_lists; other plugins answer Unimplemented.
+func (c *Client) WatchSyncCustomLists() pluginv1.WatchSyncCustomListServiceClient {
+	return pluginv1.NewWatchSyncCustomListServiceClient(c.conn)
 }
 
 func (c *Client) NetworkAccessProvider() pluginv1.NetworkAccessProviderClient {
@@ -225,6 +241,12 @@ func (p *grpcPluginWithOptionalServices) GRPCServer(
 	}
 	if p.optional.configurationChecks != nil {
 		pluginv1.RegisterConfigurationChecksServer(server, p.optional.configurationChecks)
+	}
+	if p.optional.notificationChannel != nil {
+		pluginv1.RegisterNotificationChannelServer(server, p.optional.notificationChannel)
+	}
+	if p.optional.watchSyncCustomLists != nil {
+		pluginv1.RegisterWatchSyncCustomListServiceServer(server, p.optional.watchSyncCustomLists)
 	}
 	return nil
 }
