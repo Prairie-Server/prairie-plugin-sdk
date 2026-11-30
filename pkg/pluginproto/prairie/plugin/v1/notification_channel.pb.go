@@ -471,17 +471,17 @@ var File_prairie_plugin_v1_notification_channel_proto protoreflect.FileDescripto
 
 const file_prairie_plugin_v1_notification_channel_proto_rawDesc = "" +
 	"\n" +
-	")prairie/plugin/v1/notification_channel.proto\x12\x0eprairie.plugin.v1\x1a\x1cgoogle/protobuf/struct.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"~\n" +
+	",prairie/plugin/v1/notification_channel.proto\x12\x11prairie.plugin.v1\x1a\x1cgoogle/protobuf/struct.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"~\n" +
 	"&ValidateNotificationDestinationRequest\x12/\n" +
 	"\x06config\x18\x01 \x01(\v2\x17.google.protobuf.StructR\x06config\x12#\n" +
 	"\rcapability_id\x18\x02 \x01(\tR\fcapabilityId\"Y\n" +
 	"'ValidateNotificationDestinationResponse\x12\x14\n" +
 	"\x05valid\x18\x01 \x01(\bR\x05valid\x12\x18\n" +
-	"\amessage\x18\x02 \x01(\tR\amessage\"\xa6\x02\n" +
+	"\amessage\x18\x02 \x01(\tR\amessage\"\xa9\x02\n" +
 	"\x17SendNotificationRequest\x12%\n" +
 	"\x0edestination_id\x18\x01 \x01(\tR\rdestinationId\x12/\n" +
-	"\x06config\x18\x02 \x01(\v2\x17.google.protobuf.StructR\x06config\x12=\n" +
-	"\amessage\x18\x03 \x01(\v2#.prairie.plugin.v1.NotificationMessageR\amessage\x12!\n" +
+	"\x06config\x18\x02 \x01(\v2\x17.google.protobuf.StructR\x06config\x12@\n" +
+	"\amessage\x18\x03 \x01(\v2&.prairie.plugin.v1.NotificationMessageR\amessage\x12!\n" +
 	"\fdelivery_key\x18\x04 \x01(\tR\vdeliveryKey\x12\x18\n" +
 	"\aattempt\x18\x05 \x01(\x05R\aattempt\x12\x12\n" +
 	"\x04test\x18\x06 \x01(\bR\x04test\x12#\n" +
@@ -494,9 +494,9 @@ const file_prairie_plugin_v1_notification_channel_proto_rawDesc = "" +
 	"\timage_url\x18\x05 \x01(\tR\bimageUrl\x129\n" +
 	"\n" +
 	"created_at\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x121\n" +
-	"\adetails\x18\a \x01(\v2\x17.google.protobuf.StructR\adetails\"\xa7\x01\n" +
-	"\x18SendNotificationResponse\x12A\n" +
-	"\aoutcome\x18\x01 \x01(\x0e2'.prairie.plugin.v1.NotificationSendOutcomeR\aoutcome\x12\x18\n" +
+	"\adetails\x18\a \x01(\v2\x17.google.protobuf.StructR\adetails\"\xaa\x01\n" +
+	"\x18SendNotificationResponse\x12D\n" +
+	"\aoutcome\x18\x01 \x01(\x0e2*.prairie.plugin.v1.NotificationSendOutcomeR\aoutcome\x12\x18\n" +
 	"\amessage\x18\x02 \x01(\tR\amessage\x12.\n" +
 	"\x13retry_after_seconds\x18\x03 \x01(\x05R\x11retryAfterSeconds*\xeb\x01\n" +
 	"\x17NotificationSendOutcome\x12)\n" +
@@ -504,10 +504,10 @@ const file_prairie_plugin_v1_notification_channel_proto_rawDesc = "" +
 	"#NOTIFICATION_SEND_OUTCOME_DELIVERED\x10\x01\x12#\n" +
 	"\x1fNOTIFICATION_SEND_OUTCOME_RETRY\x10\x02\x12$\n" +
 	" NOTIFICATION_SEND_OUTCOME_FAILED\x10\x03\x121\n" +
-	"-NOTIFICATION_SEND_OUTCOME_DESTINATION_INVALID\x10\x042\x85\x02\n" +
-	"\x13NotificationChannel\x12\x86\x01\n" +
-	"\x13ValidateDestination\x126.prairie.plugin.v1.ValidateNotificationDestinationRequest\x1a7.prairie.plugin.v1.ValidateNotificationDestinationResponse\x12e\n" +
-	"\x10SendNotification\x12'.prairie.plugin.v1.SendNotificationRequest\x1a(.prairie.plugin.v1.SendNotificationResponseBPZNgithub.com/prairie-server/prairie-plugin-sdk/pkg/pluginproto/prairie/plugin/v1;pluginv1b\x06proto3"
+	"-NOTIFICATION_SEND_OUTCOME_DESTINATION_INVALID\x10\x042\x91\x02\n" +
+	"\x13NotificationChannel\x12\x8c\x01\n" +
+	"\x13ValidateDestination\x129.prairie.plugin.v1.ValidateNotificationDestinationRequest\x1a:.prairie.plugin.v1.ValidateNotificationDestinationResponse\x12k\n" +
+	"\x10SendNotification\x12*.prairie.plugin.v1.SendNotificationRequest\x1a+.prairie.plugin.v1.SendNotificationResponseBYZWgithub.com/prairie-server/prairie-plugin-sdk/pkg/pluginproto/prairie/plugin/v1;pluginv1b\x06proto3"
 
 var (
 	file_prairie_plugin_v1_notification_channel_proto_rawDescOnce sync.Once
