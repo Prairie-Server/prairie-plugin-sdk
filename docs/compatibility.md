@@ -124,6 +124,19 @@ next updated on a host that reads it. A host on an SDK older than v0.13.1
 decodes that stored metadata strictly, so it could reject metadata a newer
 host stored with the flag; such a host must upgrade before plugins set it.
 
+`IssueTrackerMessages` is declared by
+`IssueTrackerDescriptor.relays_messages`, a plain `bool`. Hosts call it only
+for an `issue_tracker.v1` capability that sets the flag, and
+`ServeManifestWithOptions` refuses to start a plugin whose flag and
+`runtime.WithIssueTrackerMessages` server do not come together. A tracker
+built before the service never sets the flag and is never called for
+messages. The flag, `categories` and `reports_status_generations` are new
+fields of `IssueTrackerDescriptor`, which v0.38.0 introduced with
+`issue_tracker.v1`. A host on v0.38.0 or v0.39.0 reads a manifest or stored
+capability metadata that sets them and drops them: it never calls the service, files
+every category, and settles lost status changes without generations. Hosts
+older than v0.38.0 don't know the capability at all.
+
 `ConfigurationChecks` (v0.32.0) is declared by the manifest metadata key
 `"configuration_check": true`. Hosts call it only for plugins that declare the
 key, so a host that predates the service ignores the key, and a plugin built
@@ -166,6 +179,17 @@ email for account matching.
 `AuthenticateResponse.refresh_state` is a message field. Unset keeps the state
 the host stored for the account; an explicitly empty Struct clears it. The
 same rule applies to `CheckAccountResponse.account.refresh_state`.
+
+`AuthenticateResponse.group_membership` (added in v0.39.0) is a message field
+because `repeated string groups` can't tell "in no group" from "groups not
+read". Unset means the membership is unknown for this answer, including from
+every plugin built before v0.39.0; a present message with no groups means the
+plugin verified the person is in none. Check presence before acting on it, and
+never fall back to `groups` for an access decision.
+`CheckAccountRequest.group_membership_required` is a plain `bool`: hosts built
+before v0.39.0 never send it, and plugins that predate it ignore it, so hosts
+should rely on it only for plugins whose capability declares
+`"group_membership": true`.
 
 Watch-sync rating fields (`WatchSyncEvent.rating` and
 `WatchSyncRemoteRatingState.rating`) are deliberately plain `int32`. Valid
