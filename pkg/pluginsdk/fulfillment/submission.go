@@ -3,8 +3,9 @@ package fulfillment
 import (
 	"errors"
 
-	v1 "github.com/prairie-server/prairie-plugin-sdk/pkg/pluginproto/prairie/plugin/v1"
 	"google.golang.org/protobuf/proto"
+
+	v1 "github.com/prairie-server/prairie-plugin-sdk/pkg/pluginproto/prairie/plugin/v1"
 )
 
 func validateJob(host *v1.FulfillmentHost, j *v1.FulfillmentJob) error {

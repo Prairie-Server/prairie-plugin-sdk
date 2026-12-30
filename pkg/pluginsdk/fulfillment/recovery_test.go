@@ -3,9 +3,10 @@ package fulfillment_test
 import (
 	"testing"
 
+	"google.golang.org/protobuf/proto"
+
 	v1 "github.com/prairie-server/prairie-plugin-sdk/pkg/pluginproto/prairie/plugin/v1"
 	"github.com/prairie-server/prairie-plugin-sdk/pkg/pluginsdk/fulfillment"
-	"google.golang.org/protobuf/proto"
 )
 
 func TestSubmitBeforeOwnerResolution(t *testing.T) {

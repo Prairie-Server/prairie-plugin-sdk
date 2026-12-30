@@ -5,8 +5,9 @@ import (
 	"slices"
 	"strings"
 
-	v1 "github.com/prairie-server/prairie-plugin-sdk/pkg/pluginproto/prairie/plugin/v1"
 	"google.golang.org/protobuf/proto"
+
+	v1 "github.com/prairie-server/prairie-plugin-sdk/pkg/pluginproto/prairie/plugin/v1"
 )
 
 // ResultsFeature opts a revision 1 capability into result binding. The host

@@ -9,12 +9,13 @@ import (
 	_ "embed"
 	"sync"
 
-	v1 "github.com/prairie-server/prairie-plugin-sdk/pkg/pluginproto/prairie/plugin/v1"
-	"github.com/prairie-server/prairie-plugin-sdk/pkg/pluginsdk/fulfillment"
-	"github.com/prairie-server/prairie-plugin-sdk/pkg/pluginsdk/runtime"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/proto"
+
+	v1 "github.com/prairie-server/prairie-plugin-sdk/pkg/pluginproto/prairie/plugin/v1"
+	"github.com/prairie-server/prairie-plugin-sdk/pkg/pluginsdk/fulfillment"
+	"github.com/prairie-server/prairie-plugin-sdk/pkg/pluginsdk/runtime"
 )
 
 //go:embed manifest.json

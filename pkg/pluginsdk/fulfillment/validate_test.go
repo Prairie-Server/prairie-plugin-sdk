@@ -4,10 +4,11 @@ import (
 	"strings"
 	"testing"
 
-	v1 "github.com/prairie-server/prairie-plugin-sdk/pkg/pluginproto/prairie/plugin/v1"
-	"github.com/prairie-server/prairie-plugin-sdk/pkg/pluginsdk/fulfillment"
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/structpb"
+
+	v1 "github.com/prairie-server/prairie-plugin-sdk/pkg/pluginproto/prairie/plugin/v1"
+	"github.com/prairie-server/prairie-plugin-sdk/pkg/pluginsdk/fulfillment"
 )
 
 func TestPlanCoverage(t *testing.T) {

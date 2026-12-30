@@ -5,12 +5,13 @@ import (
 	"fmt"
 	"slices"
 
-	pluginv1 "github.com/prairie-server/prairie-plugin-sdk/pkg/pluginproto/prairie/plugin/v1"
-	"github.com/prairie-server/prairie-plugin-sdk/pkg/pluginsdk/capability"
-	"github.com/prairie-server/prairie-plugin-sdk/pkg/pluginsdk/fulfillment"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/proto"
+
+	pluginv1 "github.com/prairie-server/prairie-plugin-sdk/pkg/pluginproto/prairie/plugin/v1"
+	"github.com/prairie-server/prairie-plugin-sdk/pkg/pluginsdk/capability"
+	"github.com/prairie-server/prairie-plugin-sdk/pkg/pluginsdk/fulfillment"
 )
 
 // WithRequestFulfillment registers the companion for all request routers

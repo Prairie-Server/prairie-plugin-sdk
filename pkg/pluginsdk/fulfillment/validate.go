@@ -7,9 +7,10 @@ import (
 	"errors"
 	"regexp"
 
+	"google.golang.org/protobuf/proto"
+
 	v1 "github.com/prairie-server/prairie-plugin-sdk/pkg/pluginproto/prairie/plugin/v1"
 	"github.com/prairie-server/prairie-plugin-sdk/pkg/pluginsdk/manifest"
-	"google.golang.org/protobuf/proto"
 )
 
 const (

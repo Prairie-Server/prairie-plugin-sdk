@@ -6,8 +6,9 @@ import (
 	"testing"
 	"time"
 
-	v1 "github.com/prairie-server/prairie-plugin-sdk/pkg/pluginproto/prairie/plugin/v1"
 	"google.golang.org/grpc"
+
+	v1 "github.com/prairie-server/prairie-plugin-sdk/pkg/pluginproto/prairie/plugin/v1"
 )
 
 type replayProvider struct {
