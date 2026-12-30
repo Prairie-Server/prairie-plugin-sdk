@@ -3441,17 +3441,11 @@ type WatchSyncCustomListServiceListCustomListItemsResponse struct {
 	//
 	// INVALID_CREDENTIAL: the provider rejected the credentials.
 	// RATE_LIMITED: the provider limited the account; retry_after, when set,
-	//
-	//	says how long to wait, and the host defers the whole connection.
-	//
+	//   says how long to wait, and the host defers the whole connection.
 	// PERMISSION_DENIED: the account cannot read the list, or the provider has
-	//
-	//	no list at the address and cannot say which. safe_message says why.
-	//
+	//   no list at the address and cannot say which. safe_message says why.
 	// INVALID_REQUEST: list_url is not a list this provider can read, or
-	//
-	//	page_token is invalid.
-	//
+	//   page_token is invalid.
 	// TEMPORARY: any other failure worth retrying.
 	Fault         *WatchSyncFault `protobuf:"bytes,4,opt,name=fault,proto3" json:"fault,omitempty"`
 	unknownFields protoimpl.UnknownFields

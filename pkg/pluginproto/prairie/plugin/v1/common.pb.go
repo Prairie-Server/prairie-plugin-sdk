@@ -139,15 +139,26 @@ func (x *SupportedPlatform) GetArch() string {
 }
 
 type ConfigSchema struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Key           string                 `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
-	Title         string                 `protobuf:"bytes,2,opt,name=title,proto3" json:"title,omitempty"`
-	Description   string                 `protobuf:"bytes,3,opt,name=description,proto3" json:"description,omitempty"`
-	JsonSchema    string                 `protobuf:"bytes,4,opt,name=json_schema,json=jsonSchema,proto3" json:"json_schema,omitempty"`
-	Required      bool                   `protobuf:"varint,5,opt,name=required,proto3" json:"required,omitempty"`
-	AdminForm     *AdminFormDescriptor   `protobuf:"bytes,6,opt,name=admin_form,json=adminForm,proto3" json:"admin_form,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state       protoimpl.MessageState `protogen:"open.v1"`
+	Key         string                 `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
+	Title       string                 `protobuf:"bytes,2,opt,name=title,proto3" json:"title,omitempty"`
+	Description string                 `protobuf:"bytes,3,opt,name=description,proto3" json:"description,omitempty"`
+	JsonSchema  string                 `protobuf:"bytes,4,opt,name=json_schema,json=jsonSchema,proto3" json:"json_schema,omitempty"`
+	Required    bool                   `protobuf:"varint,5,opt,name=required,proto3" json:"required,omitempty"`
+	AdminForm   *AdminFormDescriptor   `protobuf:"bytes,6,opt,name=admin_form,json=adminForm,proto3" json:"admin_form,omitempty"`
+	// Global configuration only: the host runs
+	// ConfigurationChecks.TestConfiguration before it stores this entry for an
+	// administrator, and stores nothing when the check fails. Needs the manifest
+	// metadata key "configuration_check": true.
+	CheckBeforeSave bool `protobuf:"varint,7,opt,name=check_before_save,json=checkBeforeSave,proto3" json:"check_before_save,omitempty"`
+	// Global configuration only: the top-level fields that decide where this
+	// entry's secrets are sent, such as a server address. While they are
+	// unchanged, the host may pass a stored secret to a check of other edits.
+	// Once one changes, a secret the administrator does not enter again is
+	// neither passed on nor kept.
+	DestinationFields []string `protobuf:"bytes,8,rep,name=destination_fields,json=destinationFields,proto3" json:"destination_fields,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
 }
 
 func (x *ConfigSchema) Reset() {
@@ -218,6 +229,20 @@ func (x *ConfigSchema) GetRequired() bool {
 func (x *ConfigSchema) GetAdminForm() *AdminFormDescriptor {
 	if x != nil {
 		return x.AdminForm
+	}
+	return nil
+}
+
+func (x *ConfigSchema) GetCheckBeforeSave() bool {
+	if x != nil {
+		return x.CheckBeforeSave
+	}
+	return false
+}
+
+func (x *ConfigSchema) GetDestinationFields() []string {
+	if x != nil {
+		return x.DestinationFields
 	}
 	return nil
 }
@@ -295,7 +320,7 @@ type AdminFormField struct {
 	DefaultValue   *structpb.Value        `protobuf:"bytes,9,opt,name=default_value,json=defaultValue,proto3" json:"default_value,omitempty"`
 	Options        []*AdminFormOption     `protobuf:"bytes,10,rep,name=options,proto3" json:"options,omitempty"`
 	Rows           int32                  `protobuf:"varint,11,opt,name=rows,proto3" json:"rows,omitempty"`
-	DynamicOptions bool                   `protobuf:"varint,12,opt,name=dynamic_options,json=dynamicOptions,proto3" json:"dynamic_options,omitempty"` // populate options from ListConfigOptions[key]
+	DynamicOptions bool                   `protobuf:"varint,12,opt,name=dynamic_options,json=dynamicOptions,proto3" json:"dynamic_options,omitempty"` // options come from the plugin: RequestRouter.ListConfigOptions, or TestConfiguration for global configuration
 	ShowWhen       []*AdminFormCondition  `protobuf:"bytes,13,rep,name=show_when,json=showWhen,proto3" json:"show_when,omitempty"`                    // conditional visibility
 	Validation     *AdminFormValidation   `protobuf:"bytes,14,opt,name=validation,proto3" json:"validation,omitempty"`                                // per-field constraints
 	// exclusive_group_field names another config field whose value defines a
@@ -1001,7 +1026,10 @@ type CapabilityDescriptor struct {
 	// Typed issue-tracker contract metadata. Optional, and only meaningful on
 	// capabilities of type "issue_tracker.v1". An absent descriptor declares no
 	// optional issue-tracker features.
-	IssueTracker  *IssueTrackerDescriptor `protobuf:"bytes,15,opt,name=issue_tracker,json=issueTracker,proto3" json:"issue_tracker,omitempty"`
+	IssueTracker *IssueTrackerDescriptor `protobuf:"bytes,15,opt,name=issue_tracker,json=issueTracker,proto3" json:"issue_tracker,omitempty"`
+	// Typed request-system contract metadata. Required for, and only meaningful
+	// on, capabilities of type "request_system.v1".
+	RequestSystem *RequestSystemDescriptor `protobuf:"bytes,16,opt,name=request_system,json=requestSystem,proto3" json:"request_system,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1137,6 +1165,13 @@ func (x *CapabilityDescriptor) GetScheduledTask() *ScheduledTaskDescriptor {
 func (x *CapabilityDescriptor) GetIssueTracker() *IssueTrackerDescriptor {
 	if x != nil {
 		return x.IssueTracker
+	}
+	return nil
+}
+
+func (x *CapabilityDescriptor) GetRequestSystem() *RequestSystemDescriptor {
+	if x != nil {
+		return x.RequestSystem
 	}
 	return nil
 }
@@ -1864,10 +1899,10 @@ var File_prairie_plugin_v1_common_proto protoreflect.FileDescriptor
 
 const file_prairie_plugin_v1_common_proto_rawDesc = "" +
 	"\n" +
-	"\x1eprairie/plugin/v1/common.proto\x12\x11prairie.plugin.v1\x1a\x1cgoogle/protobuf/struct.proto\x1a%prairie/plugin/v1/issue_tracker.proto\x1a/prairie/plugin/v1/network_access_provider.proto\x1a&prairie/plugin/v1/request_router.proto\x1a+prairie/plugin/v1/watch_sync_provider.proto\"7\n" +
+	"\x1eprairie/plugin/v1/common.proto\x12\x11prairie.plugin.v1\x1a\x1cgoogle/protobuf/struct.proto\x1a%prairie/plugin/v1/issue_tracker.proto\x1a/prairie/plugin/v1/network_access_provider.proto\x1a&prairie/plugin/v1/request_router.proto\x1a&prairie/plugin/v1/request_system.proto\x1a+prairie/plugin/v1/watch_sync_provider.proto\"7\n" +
 	"\x11SupportedPlatform\x12\x0e\n" +
 	"\x02os\x18\x01 \x01(\tR\x02os\x12\x12\n" +
-	"\x04arch\x18\x02 \x01(\tR\x04arch\"\xdc\x01\n" +
+	"\x04arch\x18\x02 \x01(\tR\x04arch\"\xb7\x02\n" +
 	"\fConfigSchema\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05title\x18\x02 \x01(\tR\x05title\x12 \n" +
@@ -1876,7 +1911,9 @@ const file_prairie_plugin_v1_common_proto_rawDesc = "" +
 	"jsonSchema\x12\x1a\n" +
 	"\brequired\x18\x05 \x01(\bR\brequired\x12E\n" +
 	"\n" +
-	"admin_form\x18\x06 \x01(\v2&.prairie.plugin.v1.AdminFormDescriptorR\tadminForm\"_\n" +
+	"admin_form\x18\x06 \x01(\v2&.prairie.plugin.v1.AdminFormDescriptorR\tadminForm\x12*\n" +
+	"\x11check_before_save\x18\a \x01(\bR\x0fcheckBeforeSave\x12-\n" +
+	"\x12destination_fields\x18\b \x03(\tR\x11destinationFields\"_\n" +
 	"\x0fAdminFormOption\x12\x14\n" +
 	"\x05value\x18\x01 \x01(\tR\x05value\x12\x14\n" +
 	"\x05label\x18\x02 \x01(\tR\x05label\x12 \n" +
@@ -1941,7 +1978,7 @@ const file_prairie_plugin_v1_common_proto_rawDesc = "" +
 	"\rPackagedAsset\x12\x12\n" +
 	"\x04path\x18\x01 \x01(\tR\x04path\x12!\n" +
 	"\fcontent_type\x18\x02 \x01(\tR\vcontentType\x12\x1c\n" +
-	"\tintegrity\x18\x03 \x01(\tR\tintegrity\"\x81\a\n" +
+	"\tintegrity\x18\x03 \x01(\tR\tintegrity\"\xd4\a\n" +
 	"\x14CapabilityDescriptor\x12\x12\n" +
 	"\x04type\x18\x01 \x01(\tR\x04type\x12\x0e\n" +
 	"\x02id\x18\x02 \x01(\tR\x02id\x12!\n" +
@@ -1959,7 +1996,8 @@ const file_prairie_plugin_v1_common_proto_rawDesc = "" +
 	"\x0erequest_router\x18\f \x01(\v2*.prairie.plugin.v1.RequestRouterDescriptorR\rrequestRouter\x12c\n" +
 	"\x14notification_channel\x18\r \x01(\v20.prairie.plugin.v1.NotificationChannelDescriptorR\x13notificationChannel\x12Q\n" +
 	"\x0escheduled_task\x18\x0e \x01(\v2*.prairie.plugin.v1.ScheduledTaskDescriptorR\rscheduledTask\x12N\n" +
-	"\rissue_tracker\x18\x0f \x01(\v2).prairie.plugin.v1.IssueTrackerDescriptorR\fissueTracker\"\xb4\x01\n" +
+	"\rissue_tracker\x18\x0f \x01(\v2).prairie.plugin.v1.IssueTrackerDescriptorR\fissueTracker\x12Q\n" +
+	"\x0erequest_system\x18\x10 \x01(\v2*.prairie.plugin.v1.RequestSystemDescriptorR\rrequestSystem\"\xb4\x01\n" +
 	"\x1dNotificationChannelDescriptor\x12!\n" +
 	"\fdisplay_name\x18\x01 \x01(\tR\vdisplayName\x12 \n" +
 	"\vdescription\x18\x02 \x01(\tR\vdescription\x12N\n" +
@@ -2072,6 +2110,7 @@ var file_prairie_plugin_v1_common_proto_goTypes = []any{
 	(*NetworkAccessProviderDescriptor)(nil), // 27: prairie.plugin.v1.NetworkAccessProviderDescriptor
 	(*RequestRouterDescriptor)(nil),         // 28: prairie.plugin.v1.RequestRouterDescriptor
 	(*IssueTrackerDescriptor)(nil),          // 29: prairie.plugin.v1.IssueTrackerDescriptor
+	(*RequestSystemDescriptor)(nil),         // 30: prairie.plugin.v1.RequestSystemDescriptor
 }
 var file_prairie_plugin_v1_common_proto_depIdxs = []int32{
 	8,  // 0: prairie.plugin.v1.ConfigSchema.admin_form:type_name -> prairie.plugin.v1.AdminFormDescriptor
@@ -2092,29 +2131,30 @@ var file_prairie_plugin_v1_common_proto_depIdxs = []int32{
 	13, // 15: prairie.plugin.v1.CapabilityDescriptor.notification_channel:type_name -> prairie.plugin.v1.NotificationChannelDescriptor
 	14, // 16: prairie.plugin.v1.CapabilityDescriptor.scheduled_task:type_name -> prairie.plugin.v1.ScheduledTaskDescriptor
 	29, // 17: prairie.plugin.v1.CapabilityDescriptor.issue_tracker:type_name -> prairie.plugin.v1.IssueTrackerDescriptor
-	2,  // 18: prairie.plugin.v1.NotificationChannelDescriptor.destination_schema:type_name -> prairie.plugin.v1.ConfigSchema
-	15, // 19: prairie.plugin.v1.ScheduledTaskDescriptor.default_trigger:type_name -> prairie.plugin.v1.ScheduledTaskTrigger
-	1,  // 20: prairie.plugin.v1.PluginManifest.supported_platforms:type_name -> prairie.plugin.v1.SupportedPlatform
-	12, // 21: prairie.plugin.v1.PluginManifest.capabilities:type_name -> prairie.plugin.v1.CapabilityDescriptor
-	2,  // 22: prairie.plugin.v1.PluginManifest.global_config_schema:type_name -> prairie.plugin.v1.ConfigSchema
-	2,  // 23: prairie.plugin.v1.PluginManifest.user_config_schema:type_name -> prairie.plugin.v1.ConfigSchema
-	10, // 24: prairie.plugin.v1.PluginManifest.http_routes:type_name -> prairie.plugin.v1.HttpRouteDescriptor
-	11, // 25: prairie.plugin.v1.PluginManifest.assets:type_name -> prairie.plugin.v1.PackagedAsset
-	25, // 26: prairie.plugin.v1.PluginManifest.metadata:type_name -> google.protobuf.Struct
-	16, // 27: prairie.plugin.v1.PluginManifest.presentation:type_name -> prairie.plugin.v1.PluginPresentation
-	17, // 28: prairie.plugin.v1.GetManifestResponse.manifest:type_name -> prairie.plugin.v1.PluginManifest
-	9,  // 29: prairie.plugin.v1.ConfigureRequest.config:type_name -> prairie.plugin.v1.ConfigEntry
-	18, // 30: prairie.plugin.v1.Runtime.GetManifest:input_type -> prairie.plugin.v1.GetManifestRequest
-	20, // 31: prairie.plugin.v1.Runtime.Configure:input_type -> prairie.plugin.v1.ConfigureRequest
-	22, // 32: prairie.plugin.v1.Runtime.BindHostBroker:input_type -> prairie.plugin.v1.BindHostBrokerRequest
-	19, // 33: prairie.plugin.v1.Runtime.GetManifest:output_type -> prairie.plugin.v1.GetManifestResponse
-	21, // 34: prairie.plugin.v1.Runtime.Configure:output_type -> prairie.plugin.v1.ConfigureResponse
-	23, // 35: prairie.plugin.v1.Runtime.BindHostBroker:output_type -> prairie.plugin.v1.BindHostBrokerResponse
-	33, // [33:36] is the sub-list for method output_type
-	30, // [30:33] is the sub-list for method input_type
-	30, // [30:30] is the sub-list for extension type_name
-	30, // [30:30] is the sub-list for extension extendee
-	0,  // [0:30] is the sub-list for field type_name
+	30, // 18: prairie.plugin.v1.CapabilityDescriptor.request_system:type_name -> prairie.plugin.v1.RequestSystemDescriptor
+	2,  // 19: prairie.plugin.v1.NotificationChannelDescriptor.destination_schema:type_name -> prairie.plugin.v1.ConfigSchema
+	15, // 20: prairie.plugin.v1.ScheduledTaskDescriptor.default_trigger:type_name -> prairie.plugin.v1.ScheduledTaskTrigger
+	1,  // 21: prairie.plugin.v1.PluginManifest.supported_platforms:type_name -> prairie.plugin.v1.SupportedPlatform
+	12, // 22: prairie.plugin.v1.PluginManifest.capabilities:type_name -> prairie.plugin.v1.CapabilityDescriptor
+	2,  // 23: prairie.plugin.v1.PluginManifest.global_config_schema:type_name -> prairie.plugin.v1.ConfigSchema
+	2,  // 24: prairie.plugin.v1.PluginManifest.user_config_schema:type_name -> prairie.plugin.v1.ConfigSchema
+	10, // 25: prairie.plugin.v1.PluginManifest.http_routes:type_name -> prairie.plugin.v1.HttpRouteDescriptor
+	11, // 26: prairie.plugin.v1.PluginManifest.assets:type_name -> prairie.plugin.v1.PackagedAsset
+	25, // 27: prairie.plugin.v1.PluginManifest.metadata:type_name -> google.protobuf.Struct
+	16, // 28: prairie.plugin.v1.PluginManifest.presentation:type_name -> prairie.plugin.v1.PluginPresentation
+	17, // 29: prairie.plugin.v1.GetManifestResponse.manifest:type_name -> prairie.plugin.v1.PluginManifest
+	9,  // 30: prairie.plugin.v1.ConfigureRequest.config:type_name -> prairie.plugin.v1.ConfigEntry
+	18, // 31: prairie.plugin.v1.Runtime.GetManifest:input_type -> prairie.plugin.v1.GetManifestRequest
+	20, // 32: prairie.plugin.v1.Runtime.Configure:input_type -> prairie.plugin.v1.ConfigureRequest
+	22, // 33: prairie.plugin.v1.Runtime.BindHostBroker:input_type -> prairie.plugin.v1.BindHostBrokerRequest
+	19, // 34: prairie.plugin.v1.Runtime.GetManifest:output_type -> prairie.plugin.v1.GetManifestResponse
+	21, // 35: prairie.plugin.v1.Runtime.Configure:output_type -> prairie.plugin.v1.ConfigureResponse
+	23, // 36: prairie.plugin.v1.Runtime.BindHostBroker:output_type -> prairie.plugin.v1.BindHostBrokerResponse
+	34, // [34:37] is the sub-list for method output_type
+	31, // [31:34] is the sub-list for method input_type
+	31, // [31:31] is the sub-list for extension type_name
+	31, // [31:31] is the sub-list for extension extendee
+	0,  // [0:31] is the sub-list for field type_name
 }
 
 func init() { file_prairie_plugin_v1_common_proto_init() }
@@ -2125,6 +2165,7 @@ func file_prairie_plugin_v1_common_proto_init() {
 	file_prairie_plugin_v1_issue_tracker_proto_init()
 	file_prairie_plugin_v1_network_access_provider_proto_init()
 	file_prairie_plugin_v1_request_router_proto_init()
+	file_prairie_plugin_v1_request_system_proto_init()
 	file_prairie_plugin_v1_watch_sync_provider_proto_init()
 	type x struct{}
 	out := protoimpl.TypeBuilder{
