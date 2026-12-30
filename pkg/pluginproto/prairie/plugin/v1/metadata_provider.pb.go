@@ -86,6 +86,124 @@ func (x *TitleAlias) GetKind() string {
 	return ""
 }
 
+// LocalizedTitle is the title a work is released under in one language.
+type LocalizedTitle struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	Title string                 `protobuf:"bytes,1,opt,name=title,proto3" json:"title,omitempty"`
+	// BCP 47 tag, with the region or script when the provider distinguishes them
+	// ("pt-BR", "zh-Hant").
+	Language      string `protobuf:"bytes,2,opt,name=language,proto3" json:"language,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *LocalizedTitle) Reset() {
+	*x = LocalizedTitle{}
+	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *LocalizedTitle) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*LocalizedTitle) ProtoMessage() {}
+
+func (x *LocalizedTitle) ProtoReflect() protoreflect.Message {
+	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use LocalizedTitle.ProtoReflect.Descriptor instead.
+func (*LocalizedTitle) Descriptor() ([]byte, []int) {
+	return file_prairie_plugin_v1_metadata_provider_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *LocalizedTitle) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+func (x *LocalizedTitle) GetLanguage() string {
+	if x != nil {
+		return x.Language
+	}
+	return ""
+}
+
+// LocalizedDescription is a work's overview and tagline in one language. Either
+// can be empty.
+type LocalizedDescription struct {
+	state    protoimpl.MessageState `protogen:"open.v1"`
+	Overview string                 `protobuf:"bytes,1,opt,name=overview,proto3" json:"overview,omitempty"`
+	Tagline  string                 `protobuf:"bytes,2,opt,name=tagline,proto3" json:"tagline,omitempty"`
+	// BCP 47 tag, as in LocalizedTitle.
+	Language      string `protobuf:"bytes,3,opt,name=language,proto3" json:"language,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *LocalizedDescription) Reset() {
+	*x = LocalizedDescription{}
+	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *LocalizedDescription) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*LocalizedDescription) ProtoMessage() {}
+
+func (x *LocalizedDescription) ProtoReflect() protoreflect.Message {
+	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use LocalizedDescription.ProtoReflect.Descriptor instead.
+func (*LocalizedDescription) Descriptor() ([]byte, []int) {
+	return file_prairie_plugin_v1_metadata_provider_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *LocalizedDescription) GetOverview() string {
+	if x != nil {
+		return x.Overview
+	}
+	return ""
+}
+
+func (x *LocalizedDescription) GetTagline() string {
+	if x != nil {
+		return x.Tagline
+	}
+	return ""
+}
+
+func (x *LocalizedDescription) GetLanguage() string {
+	if x != nil {
+		return x.Language
+	}
+	return ""
+}
+
 type ProviderSearchResult struct {
 	state            protoimpl.MessageState `protogen:"open.v1"`
 	ProviderId       string                 `protobuf:"bytes,1,opt,name=provider_id,json=providerId,proto3" json:"provider_id,omitempty"`
@@ -106,7 +224,7 @@ type ProviderSearchResult struct {
 
 func (x *ProviderSearchResult) Reset() {
 	*x = ProviderSearchResult{}
-	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[1]
+	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -118,7 +236,7 @@ func (x *ProviderSearchResult) String() string {
 func (*ProviderSearchResult) ProtoMessage() {}
 
 func (x *ProviderSearchResult) ProtoReflect() protoreflect.Message {
-	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[1]
+	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -131,7 +249,7 @@ func (x *ProviderSearchResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProviderSearchResult.ProtoReflect.Descriptor instead.
 func (*ProviderSearchResult) Descriptor() ([]byte, []int) {
-	return file_prairie_plugin_v1_metadata_provider_proto_rawDescGZIP(), []int{1}
+	return file_prairie_plugin_v1_metadata_provider_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *ProviderSearchResult) GetProviderId() string {
@@ -231,7 +349,7 @@ type SearchMetadataRequest struct {
 
 func (x *SearchMetadataRequest) Reset() {
 	*x = SearchMetadataRequest{}
-	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[2]
+	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -243,7 +361,7 @@ func (x *SearchMetadataRequest) String() string {
 func (*SearchMetadataRequest) ProtoMessage() {}
 
 func (x *SearchMetadataRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[2]
+	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -256,7 +374,7 @@ func (x *SearchMetadataRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SearchMetadataRequest.ProtoReflect.Descriptor instead.
 func (*SearchMetadataRequest) Descriptor() ([]byte, []int) {
-	return file_prairie_plugin_v1_metadata_provider_proto_rawDescGZIP(), []int{2}
+	return file_prairie_plugin_v1_metadata_provider_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *SearchMetadataRequest) GetQuery() string {
@@ -303,7 +421,7 @@ type SearchMetadataResponse struct {
 
 func (x *SearchMetadataResponse) Reset() {
 	*x = SearchMetadataResponse{}
-	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[3]
+	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -315,7 +433,7 @@ func (x *SearchMetadataResponse) String() string {
 func (*SearchMetadataResponse) ProtoMessage() {}
 
 func (x *SearchMetadataResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[3]
+	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -328,7 +446,7 @@ func (x *SearchMetadataResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SearchMetadataResponse.ProtoReflect.Descriptor instead.
 func (*SearchMetadataResponse) Descriptor() ([]byte, []int) {
-	return file_prairie_plugin_v1_metadata_provider_proto_rawDescGZIP(), []int{3}
+	return file_prairie_plugin_v1_metadata_provider_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *SearchMetadataResponse) GetResults() []*ProviderSearchResult {
@@ -356,7 +474,7 @@ type PersonRecord struct {
 
 func (x *PersonRecord) Reset() {
 	*x = PersonRecord{}
-	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[4]
+	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -368,7 +486,7 @@ func (x *PersonRecord) String() string {
 func (*PersonRecord) ProtoMessage() {}
 
 func (x *PersonRecord) ProtoReflect() protoreflect.Message {
-	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[4]
+	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -381,7 +499,7 @@ func (x *PersonRecord) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PersonRecord.ProtoReflect.Descriptor instead.
 func (*PersonRecord) Descriptor() ([]byte, []int) {
-	return file_prairie_plugin_v1_metadata_provider_proto_rawDescGZIP(), []int{4}
+	return file_prairie_plugin_v1_metadata_provider_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *PersonRecord) GetName() string {
@@ -483,7 +601,7 @@ type VideoRecord struct {
 
 func (x *VideoRecord) Reset() {
 	*x = VideoRecord{}
-	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[5]
+	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -495,7 +613,7 @@ func (x *VideoRecord) String() string {
 func (*VideoRecord) ProtoMessage() {}
 
 func (x *VideoRecord) ProtoReflect() protoreflect.Message {
-	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[5]
+	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -508,7 +626,7 @@ func (x *VideoRecord) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VideoRecord.ProtoReflect.Descriptor instead.
 func (*VideoRecord) Descriptor() ([]byte, []int) {
-	return file_prairie_plugin_v1_metadata_provider_proto_rawDescGZIP(), []int{5}
+	return file_prairie_plugin_v1_metadata_provider_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *VideoRecord) GetProviderKey() string {
@@ -624,13 +742,25 @@ type MetadataItem struct {
 	// requested language or the plugin cannot tell; set it when the provider
 	// had no text in the requested language and returned another language's.
 	OverviewLanguage string `protobuf:"bytes,37,opt,name=overview_language,json=overviewLanguage,proto3" json:"overview_language,omitempty"`
-	unknownFields    protoimpl.UnknownFields
-	sizeCache        protoimpl.SizeCache
+	// The work's title in each language the provider has one for, whatever
+	// language was requested. The host shows a viewer the title in the language
+	// they read. Include one entry for each language that uses a title, even
+	// when two languages share it, and leave out aliases and languages without a
+	// title. Hosts that predate the field ignore it. Movies and series only.
+	LocalizedTitles []*LocalizedTitle `protobuf:"bytes,38,rep,name=localized_titles,json=localizedTitles,proto3" json:"localized_titles,omitempty"`
+	// The work's overview and tagline in each language the provider has either
+	// for, whatever language was requested. The host decides which languages it
+	// keeps. Leave out a language with neither, and never fill one in with
+	// another language's text. Hosts that predate the field ignore it. Movies and
+	// series only.
+	LocalizedDescriptions []*LocalizedDescription `protobuf:"bytes,39,rep,name=localized_descriptions,json=localizedDescriptions,proto3" json:"localized_descriptions,omitempty"`
+	unknownFields         protoimpl.UnknownFields
+	sizeCache             protoimpl.SizeCache
 }
 
 func (x *MetadataItem) Reset() {
 	*x = MetadataItem{}
-	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[6]
+	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -642,7 +772,7 @@ func (x *MetadataItem) String() string {
 func (*MetadataItem) ProtoMessage() {}
 
 func (x *MetadataItem) ProtoReflect() protoreflect.Message {
-	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[6]
+	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -655,7 +785,7 @@ func (x *MetadataItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MetadataItem.ProtoReflect.Descriptor instead.
 func (*MetadataItem) Descriptor() ([]byte, []int) {
-	return file_prairie_plugin_v1_metadata_provider_proto_rawDescGZIP(), []int{6}
+	return file_prairie_plugin_v1_metadata_provider_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *MetadataItem) GetProviderId() string {
@@ -918,6 +1048,20 @@ func (x *MetadataItem) GetOverviewLanguage() string {
 	return ""
 }
 
+func (x *MetadataItem) GetLocalizedTitles() []*LocalizedTitle {
+	if x != nil {
+		return x.LocalizedTitles
+	}
+	return nil
+}
+
+func (x *MetadataItem) GetLocalizedDescriptions() []*LocalizedDescription {
+	if x != nil {
+		return x.LocalizedDescriptions
+	}
+	return nil
+}
+
 type GetMetadataRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	ProviderId    string                 `protobuf:"bytes,1,opt,name=provider_id,json=providerId,proto3" json:"provider_id,omitempty"`
@@ -931,7 +1075,7 @@ type GetMetadataRequest struct {
 
 func (x *GetMetadataRequest) Reset() {
 	*x = GetMetadataRequest{}
-	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[7]
+	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -943,7 +1087,7 @@ func (x *GetMetadataRequest) String() string {
 func (*GetMetadataRequest) ProtoMessage() {}
 
 func (x *GetMetadataRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[7]
+	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -956,7 +1100,7 @@ func (x *GetMetadataRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetMetadataRequest.ProtoReflect.Descriptor instead.
 func (*GetMetadataRequest) Descriptor() ([]byte, []int) {
-	return file_prairie_plugin_v1_metadata_provider_proto_rawDescGZIP(), []int{7}
+	return file_prairie_plugin_v1_metadata_provider_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *GetMetadataRequest) GetProviderId() string {
@@ -1003,7 +1147,7 @@ type GetMetadataResponse struct {
 
 func (x *GetMetadataResponse) Reset() {
 	*x = GetMetadataResponse{}
-	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[8]
+	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1015,7 +1159,7 @@ func (x *GetMetadataResponse) String() string {
 func (*GetMetadataResponse) ProtoMessage() {}
 
 func (x *GetMetadataResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[8]
+	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1028,7 +1172,7 @@ func (x *GetMetadataResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetMetadataResponse.ProtoReflect.Descriptor instead.
 func (*GetMetadataResponse) Descriptor() ([]byte, []int) {
-	return file_prairie_plugin_v1_metadata_provider_proto_rawDescGZIP(), []int{8}
+	return file_prairie_plugin_v1_metadata_provider_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *GetMetadataResponse) GetItem() *MetadataItem {
@@ -1048,7 +1192,7 @@ type GetPersonDetailRequest struct {
 
 func (x *GetPersonDetailRequest) Reset() {
 	*x = GetPersonDetailRequest{}
-	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[9]
+	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1060,7 +1204,7 @@ func (x *GetPersonDetailRequest) String() string {
 func (*GetPersonDetailRequest) ProtoMessage() {}
 
 func (x *GetPersonDetailRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[9]
+	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1073,7 +1217,7 @@ func (x *GetPersonDetailRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPersonDetailRequest.ProtoReflect.Descriptor instead.
 func (*GetPersonDetailRequest) Descriptor() ([]byte, []int) {
-	return file_prairie_plugin_v1_metadata_provider_proto_rawDescGZIP(), []int{9}
+	return file_prairie_plugin_v1_metadata_provider_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *GetPersonDetailRequest) GetProviderIds() *structpb.Struct {
@@ -1108,7 +1252,7 @@ type PersonDetailRecord struct {
 
 func (x *PersonDetailRecord) Reset() {
 	*x = PersonDetailRecord{}
-	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[10]
+	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1120,7 +1264,7 @@ func (x *PersonDetailRecord) String() string {
 func (*PersonDetailRecord) ProtoMessage() {}
 
 func (x *PersonDetailRecord) ProtoReflect() protoreflect.Message {
-	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[10]
+	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1133,7 +1277,7 @@ func (x *PersonDetailRecord) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PersonDetailRecord.ProtoReflect.Descriptor instead.
 func (*PersonDetailRecord) Descriptor() ([]byte, []int) {
-	return file_prairie_plugin_v1_metadata_provider_proto_rawDescGZIP(), []int{10}
+	return file_prairie_plugin_v1_metadata_provider_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *PersonDetailRecord) GetName() string {
@@ -1215,7 +1359,7 @@ type GetPersonDetailResponse struct {
 
 func (x *GetPersonDetailResponse) Reset() {
 	*x = GetPersonDetailResponse{}
-	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[11]
+	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1227,7 +1371,7 @@ func (x *GetPersonDetailResponse) String() string {
 func (*GetPersonDetailResponse) ProtoMessage() {}
 
 func (x *GetPersonDetailResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[11]
+	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1240,7 +1384,7 @@ func (x *GetPersonDetailResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPersonDetailResponse.ProtoReflect.Descriptor instead.
 func (*GetPersonDetailResponse) Descriptor() ([]byte, []int) {
-	return file_prairie_plugin_v1_metadata_provider_proto_rawDescGZIP(), []int{11}
+	return file_prairie_plugin_v1_metadata_provider_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *GetPersonDetailResponse) GetPerson() *PersonDetailRecord {
@@ -1274,7 +1418,7 @@ type SeasonRecord struct {
 
 func (x *SeasonRecord) Reset() {
 	*x = SeasonRecord{}
-	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[12]
+	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1286,7 +1430,7 @@ func (x *SeasonRecord) String() string {
 func (*SeasonRecord) ProtoMessage() {}
 
 func (x *SeasonRecord) ProtoReflect() protoreflect.Message {
-	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[12]
+	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1299,7 +1443,7 @@ func (x *SeasonRecord) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SeasonRecord.ProtoReflect.Descriptor instead.
 func (*SeasonRecord) Descriptor() ([]byte, []int) {
-	return file_prairie_plugin_v1_metadata_provider_proto_rawDescGZIP(), []int{12}
+	return file_prairie_plugin_v1_metadata_provider_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *SeasonRecord) GetSeasonNumber() int32 {
@@ -1394,7 +1538,7 @@ type GetSeasonsRequest struct {
 
 func (x *GetSeasonsRequest) Reset() {
 	*x = GetSeasonsRequest{}
-	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[13]
+	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1406,7 +1550,7 @@ func (x *GetSeasonsRequest) String() string {
 func (*GetSeasonsRequest) ProtoMessage() {}
 
 func (x *GetSeasonsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[13]
+	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1419,7 +1563,7 @@ func (x *GetSeasonsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetSeasonsRequest.ProtoReflect.Descriptor instead.
 func (*GetSeasonsRequest) Descriptor() ([]byte, []int) {
-	return file_prairie_plugin_v1_metadata_provider_proto_rawDescGZIP(), []int{13}
+	return file_prairie_plugin_v1_metadata_provider_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *GetSeasonsRequest) GetSeriesProviderId() string {
@@ -1459,7 +1603,7 @@ type GetSeasonsResponse struct {
 
 func (x *GetSeasonsResponse) Reset() {
 	*x = GetSeasonsResponse{}
-	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[14]
+	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1471,7 +1615,7 @@ func (x *GetSeasonsResponse) String() string {
 func (*GetSeasonsResponse) ProtoMessage() {}
 
 func (x *GetSeasonsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[14]
+	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1484,7 +1628,7 @@ func (x *GetSeasonsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetSeasonsResponse.ProtoReflect.Descriptor instead.
 func (*GetSeasonsResponse) Descriptor() ([]byte, []int) {
-	return file_prairie_plugin_v1_metadata_provider_proto_rawDescGZIP(), []int{14}
+	return file_prairie_plugin_v1_metadata_provider_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *GetSeasonsResponse) GetSeasons() []*SeasonRecord {
@@ -1526,7 +1670,7 @@ type EpisodeRecord struct {
 
 func (x *EpisodeRecord) Reset() {
 	*x = EpisodeRecord{}
-	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[15]
+	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1538,7 +1682,7 @@ func (x *EpisodeRecord) String() string {
 func (*EpisodeRecord) ProtoMessage() {}
 
 func (x *EpisodeRecord) ProtoReflect() protoreflect.Message {
-	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[15]
+	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1551,7 +1695,7 @@ func (x *EpisodeRecord) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EpisodeRecord.ProtoReflect.Descriptor instead.
 func (*EpisodeRecord) Descriptor() ([]byte, []int) {
-	return file_prairie_plugin_v1_metadata_provider_proto_rawDescGZIP(), []int{15}
+	return file_prairie_plugin_v1_metadata_provider_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *EpisodeRecord) GetSeasonNumber() int32 {
@@ -1681,7 +1825,7 @@ type GetEpisodesRequest struct {
 
 func (x *GetEpisodesRequest) Reset() {
 	*x = GetEpisodesRequest{}
-	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[16]
+	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1693,7 +1837,7 @@ func (x *GetEpisodesRequest) String() string {
 func (*GetEpisodesRequest) ProtoMessage() {}
 
 func (x *GetEpisodesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[16]
+	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1706,7 +1850,7 @@ func (x *GetEpisodesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetEpisodesRequest.ProtoReflect.Descriptor instead.
 func (*GetEpisodesRequest) Descriptor() ([]byte, []int) {
-	return file_prairie_plugin_v1_metadata_provider_proto_rawDescGZIP(), []int{16}
+	return file_prairie_plugin_v1_metadata_provider_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *GetEpisodesRequest) GetSeriesProviderId() string {
@@ -1753,7 +1897,7 @@ type GetEpisodesResponse struct {
 
 func (x *GetEpisodesResponse) Reset() {
 	*x = GetEpisodesResponse{}
-	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[17]
+	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1765,7 +1909,7 @@ func (x *GetEpisodesResponse) String() string {
 func (*GetEpisodesResponse) ProtoMessage() {}
 
 func (x *GetEpisodesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[17]
+	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1778,7 +1922,7 @@ func (x *GetEpisodesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetEpisodesResponse.ProtoReflect.Descriptor instead.
 func (*GetEpisodesResponse) Descriptor() ([]byte, []int) {
-	return file_prairie_plugin_v1_metadata_provider_proto_rawDescGZIP(), []int{17}
+	return file_prairie_plugin_v1_metadata_provider_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *GetEpisodesResponse) GetEpisodes() []*EpisodeRecord {
@@ -1807,7 +1951,7 @@ type ImageRecord struct {
 
 func (x *ImageRecord) Reset() {
 	*x = ImageRecord{}
-	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[18]
+	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1819,7 +1963,7 @@ func (x *ImageRecord) String() string {
 func (*ImageRecord) ProtoMessage() {}
 
 func (x *ImageRecord) ProtoReflect() protoreflect.Message {
-	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[18]
+	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1832,7 +1976,7 @@ func (x *ImageRecord) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ImageRecord.ProtoReflect.Descriptor instead.
 func (*ImageRecord) Descriptor() ([]byte, []int) {
-	return file_prairie_plugin_v1_metadata_provider_proto_rawDescGZIP(), []int{18}
+	return file_prairie_plugin_v1_metadata_provider_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *ImageRecord) GetKind() string {
@@ -1902,7 +2046,7 @@ type GetImagesRequest struct {
 
 func (x *GetImagesRequest) Reset() {
 	*x = GetImagesRequest{}
-	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[19]
+	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1914,7 +2058,7 @@ func (x *GetImagesRequest) String() string {
 func (*GetImagesRequest) ProtoMessage() {}
 
 func (x *GetImagesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[19]
+	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1927,7 +2071,7 @@ func (x *GetImagesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetImagesRequest.ProtoReflect.Descriptor instead.
 func (*GetImagesRequest) Descriptor() ([]byte, []int) {
-	return file_prairie_plugin_v1_metadata_provider_proto_rawDescGZIP(), []int{19}
+	return file_prairie_plugin_v1_metadata_provider_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *GetImagesRequest) GetProviderId() string {
@@ -1974,7 +2118,7 @@ type GetImagesResponse struct {
 
 func (x *GetImagesResponse) Reset() {
 	*x = GetImagesResponse{}
-	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[20]
+	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1986,7 +2130,7 @@ func (x *GetImagesResponse) String() string {
 func (*GetImagesResponse) ProtoMessage() {}
 
 func (x *GetImagesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[20]
+	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1999,7 +2143,7 @@ func (x *GetImagesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetImagesResponse.ProtoReflect.Descriptor instead.
 func (*GetImagesResponse) Descriptor() ([]byte, []int) {
-	return file_prairie_plugin_v1_metadata_provider_proto_rawDescGZIP(), []int{20}
+	return file_prairie_plugin_v1_metadata_provider_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *GetImagesResponse) GetImages() []*ImageRecord {
@@ -2025,7 +2169,7 @@ type ResolveImageURLRequest struct {
 
 func (x *ResolveImageURLRequest) Reset() {
 	*x = ResolveImageURLRequest{}
-	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[21]
+	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2037,7 +2181,7 @@ func (x *ResolveImageURLRequest) String() string {
 func (*ResolveImageURLRequest) ProtoMessage() {}
 
 func (x *ResolveImageURLRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[21]
+	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2050,7 +2194,7 @@ func (x *ResolveImageURLRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResolveImageURLRequest.ProtoReflect.Descriptor instead.
 func (*ResolveImageURLRequest) Descriptor() ([]byte, []int) {
-	return file_prairie_plugin_v1_metadata_provider_proto_rawDescGZIP(), []int{21}
+	return file_prairie_plugin_v1_metadata_provider_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *ResolveImageURLRequest) GetPath() string {
@@ -2076,7 +2220,7 @@ type ResolveImageURLResponse struct {
 
 func (x *ResolveImageURLResponse) Reset() {
 	*x = ResolveImageURLResponse{}
-	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[22]
+	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2088,7 +2232,7 @@ func (x *ResolveImageURLResponse) String() string {
 func (*ResolveImageURLResponse) ProtoMessage() {}
 
 func (x *ResolveImageURLResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[22]
+	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2101,7 +2245,7 @@ func (x *ResolveImageURLResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResolveImageURLResponse.ProtoReflect.Descriptor instead.
 func (*ResolveImageURLResponse) Descriptor() ([]byte, []int) {
-	return file_prairie_plugin_v1_metadata_provider_proto_rawDescGZIP(), []int{22}
+	return file_prairie_plugin_v1_metadata_provider_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *ResolveImageURLResponse) GetUrl() string {
@@ -2127,7 +2271,7 @@ type ResolveImageURLsRequest struct {
 
 func (x *ResolveImageURLsRequest) Reset() {
 	*x = ResolveImageURLsRequest{}
-	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[23]
+	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2139,7 +2283,7 @@ func (x *ResolveImageURLsRequest) String() string {
 func (*ResolveImageURLsRequest) ProtoMessage() {}
 
 func (x *ResolveImageURLsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[23]
+	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2152,7 +2296,7 @@ func (x *ResolveImageURLsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResolveImageURLsRequest.ProtoReflect.Descriptor instead.
 func (*ResolveImageURLsRequest) Descriptor() ([]byte, []int) {
-	return file_prairie_plugin_v1_metadata_provider_proto_rawDescGZIP(), []int{23}
+	return file_prairie_plugin_v1_metadata_provider_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *ResolveImageURLsRequest) GetPaths() []string {
@@ -2178,7 +2322,7 @@ type ResolveImageURLsResponse struct {
 
 func (x *ResolveImageURLsResponse) Reset() {
 	*x = ResolveImageURLsResponse{}
-	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[24]
+	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2190,7 +2334,7 @@ func (x *ResolveImageURLsResponse) String() string {
 func (*ResolveImageURLsResponse) ProtoMessage() {}
 
 func (x *ResolveImageURLsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[24]
+	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2203,7 +2347,7 @@ func (x *ResolveImageURLsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResolveImageURLsResponse.ProtoReflect.Descriptor instead.
 func (*ResolveImageURLsResponse) Descriptor() ([]byte, []int) {
-	return file_prairie_plugin_v1_metadata_provider_proto_rawDescGZIP(), []int{24}
+	return file_prairie_plugin_v1_metadata_provider_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *ResolveImageURLsResponse) GetUrls() map[string]string {
@@ -2224,7 +2368,7 @@ type ListEpisodeOrdersRequest struct {
 
 func (x *ListEpisodeOrdersRequest) Reset() {
 	*x = ListEpisodeOrdersRequest{}
-	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[25]
+	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2236,7 +2380,7 @@ func (x *ListEpisodeOrdersRequest) String() string {
 func (*ListEpisodeOrdersRequest) ProtoMessage() {}
 
 func (x *ListEpisodeOrdersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[25]
+	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2249,7 +2393,7 @@ func (x *ListEpisodeOrdersRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListEpisodeOrdersRequest.ProtoReflect.Descriptor instead.
 func (*ListEpisodeOrdersRequest) Descriptor() ([]byte, []int) {
-	return file_prairie_plugin_v1_metadata_provider_proto_rawDescGZIP(), []int{25}
+	return file_prairie_plugin_v1_metadata_provider_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *ListEpisodeOrdersRequest) GetSeriesProviderId() string {
@@ -2299,7 +2443,7 @@ type EpisodeOrder struct {
 
 func (x *EpisodeOrder) Reset() {
 	*x = EpisodeOrder{}
-	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[26]
+	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2311,7 +2455,7 @@ func (x *EpisodeOrder) String() string {
 func (*EpisodeOrder) ProtoMessage() {}
 
 func (x *EpisodeOrder) ProtoReflect() protoreflect.Message {
-	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[26]
+	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2324,7 +2468,7 @@ func (x *EpisodeOrder) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EpisodeOrder.ProtoReflect.Descriptor instead.
 func (*EpisodeOrder) Descriptor() ([]byte, []int) {
-	return file_prairie_plugin_v1_metadata_provider_proto_rawDescGZIP(), []int{26}
+	return file_prairie_plugin_v1_metadata_provider_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *EpisodeOrder) GetId() string {
@@ -2385,7 +2529,7 @@ type ListEpisodeOrdersResponse struct {
 
 func (x *ListEpisodeOrdersResponse) Reset() {
 	*x = ListEpisodeOrdersResponse{}
-	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[27]
+	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2397,7 +2541,7 @@ func (x *ListEpisodeOrdersResponse) String() string {
 func (*ListEpisodeOrdersResponse) ProtoMessage() {}
 
 func (x *ListEpisodeOrdersResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[27]
+	mi := &file_prairie_plugin_v1_metadata_provider_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2410,7 +2554,7 @@ func (x *ListEpisodeOrdersResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListEpisodeOrdersResponse.ProtoReflect.Descriptor instead.
 func (*ListEpisodeOrdersResponse) Descriptor() ([]byte, []int) {
-	return file_prairie_plugin_v1_metadata_provider_proto_rawDescGZIP(), []int{27}
+	return file_prairie_plugin_v1_metadata_provider_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *ListEpisodeOrdersResponse) GetOrders() []*EpisodeOrder {
@@ -2424,12 +2568,19 @@ var File_prairie_plugin_v1_metadata_provider_proto protoreflect.FileDescriptor
 
 const file_prairie_plugin_v1_metadata_provider_proto_rawDesc = "" +
 	"\n" +
-	")prairie/plugin/v1/metadata_provider.proto\x12\x11prairie.plugin.v1\x1a\x1cgoogle/protobuf/struct.proto\"R\n" +
+	"&prairie/plugin/v1/metadata_provider.proto\x12\x0eprairie.plugin.v1\x1a\x1cgoogle/protobuf/struct.proto\"R\n" +
 	"\n" +
 	"TitleAlias\x12\x14\n" +
 	"\x05title\x18\x01 \x01(\tR\x05title\x12\x1a\n" +
 	"\blanguage\x18\x02 \x01(\tR\blanguage\x12\x12\n" +
-	"\x04kind\x18\x03 \x01(\tR\x04kind\"\xde\x03\n" +
+	"\x04kind\x18\x03 \x01(\tR\x04kind\"B\n" +
+	"\x0eLocalizedTitle\x12\x14\n" +
+	"\x05title\x18\x01 \x01(\tR\x05title\x12\x1a\n" +
+	"\blanguage\x18\x02 \x01(\tR\blanguage\"h\n" +
+	"\x14LocalizedDescription\x12\x1a\n" +
+	"\boverview\x18\x01 \x01(\tR\boverview\x12\x18\n" +
+	"\atagline\x18\x02 \x01(\tR\atagline\x12\x1a\n" +
+	"\blanguage\x18\x03 \x01(\tR\blanguage\"\xdb\x03\n" +
 	"\x14ProviderSearchResult\x12\x1f\n" +
 	"\vprovider_id\x18\x01 \x01(\tR\n" +
 	"providerId\x12\x1b\n" +
@@ -2439,8 +2590,8 @@ const file_prairie_plugin_v1_metadata_provider_proto_rawDesc = "" +
 	"\x04year\x18\x05 \x01(\x05R\x04year\x12\x1a\n" +
 	"\boverview\x18\x06 \x01(\tR\boverview\x12:\n" +
 	"\fprovider_ids\x18\a \x01(\v2\x17.google.protobuf.StructR\vproviderIds\x12\x1b\n" +
-	"\timage_url\x18\b \x01(\tR\bimageUrl\x12B\n" +
-	"\rtitle_aliases\x18\t \x03(\v2\x1d.prairie.plugin.v1.TitleAliasR\ftitleAliases\x12%\n" +
+	"\timage_url\x18\b \x01(\tR\bimageUrl\x12?\n" +
+	"\rtitle_aliases\x18\t \x03(\v2\x1a.prairie.plugin.v1.TitleAliasR\ftitleAliases\x12%\n" +
 	"\x0etitle_language\x18\n" +
 	" \x01(\tR\rtitleLanguage\x12*\n" +
 	"\x11title_is_fallback\x18\v \x01(\bR\x0ftitleIsFallback\x12+\n" +
@@ -2450,9 +2601,9 @@ const file_prairie_plugin_v1_metadata_provider_proto_rawDesc = "" +
 	"\titem_type\x18\x02 \x01(\tR\bitemType\x12\x12\n" +
 	"\x04year\x18\x03 \x01(\x05R\x04year\x12:\n" +
 	"\fprovider_ids\x18\x04 \x01(\v2\x17.google.protobuf.StructR\vproviderIds\x12\x1a\n" +
-	"\blanguage\x18\x05 \x01(\tR\blanguage\"[\n" +
-	"\x16SearchMetadataResponse\x12A\n" +
-	"\aresults\x18\x01 \x03(\v2'.prairie.plugin.v1.ProviderSearchResultR\aresults\"\xa3\x02\n" +
+	"\blanguage\x18\x05 \x01(\tR\blanguage\"X\n" +
+	"\x16SearchMetadataResponse\x12>\n" +
+	"\aresults\x18\x01 \x03(\v2$.prairie.plugin.v1.ProviderSearchResultR\aresults\"\xa3\x02\n" +
 	"\fPersonRecord\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12\x12\n" +
 	"\x04kind\x18\x02 \x01(\tR\x04kind\x12\x1c\n" +
@@ -2477,7 +2628,7 @@ const file_prairie_plugin_v1_metadata_provider_proto_rawDesc = "" +
 	"\vis_official\x18\a \x01(\bR\n" +
 	"isOfficial\x12\x1b\n" +
 	"\tsize_hint\x18\b \x01(\x05R\bsizeHint\x12!\n" +
-	"\fpublished_at\x18\t \x01(\tR\vpublishedAt\"\x9d\v\n" +
+	"\fpublished_at\x18\t \x01(\tR\vpublishedAt\"\xbc\f\n" +
 	"\fMetadataItem\x12\x1f\n" +
 	"\vprovider_id\x18\x01 \x01(\tR\n" +
 	"providerId\x12\x1b\n" +
@@ -2509,26 +2660,28 @@ const file_prairie_plugin_v1_metadata_provider_proto_rawDesc = "" +
 	"\tlogo_path\x18\x18 \x01(\tR\blogoPath\x12!\n" +
 	"\fseason_count\x18\x19 \x01(\x05R\vseasonCount\x12$\n" +
 	"\x0efirst_air_date\x18\x1a \x01(\tR\ffirstAirDate\x12\"\n" +
-	"\rlast_air_date\x18\x1b \x01(\tR\vlastAirDate\x127\n" +
-	"\x06people\x18\x1c \x03(\v2\x1f.prairie.plugin.v1.PersonRecordR\x06people\x12!\n" +
+	"\rlast_air_date\x18\x1b \x01(\tR\vlastAirDate\x124\n" +
+	"\x06people\x18\x1c \x03(\v2\x1c.prairie.plugin.v1.PersonRecordR\x06people\x12!\n" +
 	"\frelease_date\x18\x1d \x01(\tR\vreleaseDate\x12\x19\n" +
 	"\bair_time\x18\x1e \x01(\tR\aairTime\x12\x16\n" +
-	"\x06status\x18\x1f \x01(\tR\x06status\x126\n" +
-	"\x06videos\x18  \x03(\v2\x1e.prairie.plugin.v1.VideoRecordR\x06videos\x12B\n" +
-	"\rtitle_aliases\x18! \x03(\v2\x1d.prairie.plugin.v1.TitleAliasR\ftitleAliases\x12%\n" +
+	"\x06status\x18\x1f \x01(\tR\x06status\x123\n" +
+	"\x06videos\x18  \x03(\v2\x1b.prairie.plugin.v1.VideoRecordR\x06videos\x12?\n" +
+	"\rtitle_aliases\x18! \x03(\v2\x1a.prairie.plugin.v1.TitleAliasR\ftitleAliases\x12%\n" +
 	"\x0etitle_language\x18\" \x01(\tR\rtitleLanguage\x12*\n" +
 	"\x11title_is_fallback\x18# \x01(\bR\x0ftitleIsFallback\x124\n" +
 	"\x16title_aliases_complete\x18$ \x01(\bR\x14titleAliasesComplete\x12+\n" +
-	"\x11overview_language\x18% \x01(\tR\x10overviewLanguage\"\xc7\x01\n" +
+	"\x11overview_language\x18% \x01(\tR\x10overviewLanguage\x12I\n" +
+	"\x10localized_titles\x18& \x03(\v2\x1e.prairie.plugin.v1.LocalizedTitleR\x0flocalizedTitles\x12[\n" +
+	"\x16localized_descriptions\x18' \x03(\v2$.prairie.plugin.v1.LocalizedDescriptionR\x15localizedDescriptions\"\xc7\x01\n" +
 	"\x12GetMetadataRequest\x12\x1f\n" +
 	"\vprovider_id\x18\x01 \x01(\tR\n" +
 	"providerId\x12\x1b\n" +
 	"\titem_type\x18\x02 \x01(\tR\bitemType\x12:\n" +
 	"\fprovider_ids\x18\x03 \x01(\v2\x17.google.protobuf.StructR\vproviderIds\x12\x1a\n" +
 	"\blanguage\x18\x04 \x01(\tR\blanguage\x12\x1b\n" +
-	"\tfile_path\x18\x05 \x01(\tR\bfilePath\"J\n" +
-	"\x13GetMetadataResponse\x123\n" +
-	"\x04item\x18\x01 \x01(\v2\x1f.prairie.plugin.v1.MetadataItemR\x04item\"p\n" +
+	"\tfile_path\x18\x05 \x01(\tR\bfilePath\"G\n" +
+	"\x13GetMetadataResponse\x120\n" +
+	"\x04item\x18\x01 \x01(\v2\x1c.prairie.plugin.v1.MetadataItemR\x04item\"p\n" +
 	"\x16GetPersonDetailRequest\x12:\n" +
 	"\fprovider_ids\x18\x01 \x01(\v2\x17.google.protobuf.StructR\vproviderIds\x12\x1a\n" +
 	"\blanguage\x18\x02 \x01(\tR\blanguage\"\xd5\x02\n" +
@@ -2548,9 +2701,9 @@ const file_prairie_plugin_v1_metadata_provider_proto_rawDesc = "" +
 	"photo_path\x18\b \x01(\tR\tphotoPath\x12'\n" +
 	"\x0fphoto_thumbhash\x18\t \x01(\tR\x0ephotoThumbhash\x12:\n" +
 	"\fprovider_ids\x18\n" +
-	" \x01(\v2\x17.google.protobuf.StructR\vproviderIds\"X\n" +
-	"\x17GetPersonDetailResponse\x12=\n" +
-	"\x06person\x18\x01 \x01(\v2%.prairie.plugin.v1.PersonDetailRecordR\x06person\"\xac\x03\n" +
+	" \x01(\v2\x17.google.protobuf.StructR\vproviderIds\"U\n" +
+	"\x17GetPersonDetailResponse\x12:\n" +
+	"\x06person\x18\x01 \x01(\v2\".prairie.plugin.v1.PersonDetailRecordR\x06person\"\xac\x03\n" +
 	"\fSeasonRecord\x12#\n" +
 	"\rseason_number\x18\x01 \x01(\x05R\fseasonNumber\x12\x14\n" +
 	"\x05title\x18\x02 \x01(\tR\x05title\x12\x1a\n" +
@@ -2570,9 +2723,9 @@ const file_prairie_plugin_v1_metadata_provider_proto_rawDesc = "" +
 	"\x12series_provider_id\x18\x01 \x01(\tR\x10seriesProviderId\x12:\n" +
 	"\fprovider_ids\x18\x02 \x01(\v2\x17.google.protobuf.StructR\vproviderIds\x12\x1a\n" +
 	"\blanguage\x18\x03 \x01(\tR\blanguage\x12\x1a\n" +
-	"\bordering\x18\x04 \x01(\tR\bordering\"O\n" +
-	"\x12GetSeasonsResponse\x129\n" +
-	"\aseasons\x18\x01 \x03(\v2\x1f.prairie.plugin.v1.SeasonRecordR\aseasons\"\xe5\x05\n" +
+	"\bordering\x18\x04 \x01(\tR\bordering\"L\n" +
+	"\x12GetSeasonsResponse\x126\n" +
+	"\aseasons\x18\x01 \x03(\v2\x1c.prairie.plugin.v1.SeasonRecordR\aseasons\"\xe5\x05\n" +
 	"\rEpisodeRecord\x12#\n" +
 	"\rseason_number\x18\x01 \x01(\x05R\fseasonNumber\x12%\n" +
 	"\x0eepisode_number\x18\x02 \x01(\x05R\repisodeNumber\x12\x14\n" +
@@ -2601,9 +2754,9 @@ const file_prairie_plugin_v1_metadata_provider_proto_rawDesc = "" +
 	"\rseason_number\x18\x02 \x01(\x05R\fseasonNumber\x12:\n" +
 	"\fprovider_ids\x18\x03 \x01(\v2\x17.google.protobuf.StructR\vproviderIds\x12\x1a\n" +
 	"\blanguage\x18\x04 \x01(\tR\blanguage\x12\x1a\n" +
-	"\bordering\x18\x05 \x01(\tR\bordering\"S\n" +
-	"\x13GetEpisodesResponse\x12<\n" +
-	"\bepisodes\x18\x01 \x03(\v2 .prairie.plugin.v1.EpisodeRecordR\bepisodes\"\xee\x01\n" +
+	"\bordering\x18\x05 \x01(\tR\bordering\"P\n" +
+	"\x13GetEpisodesResponse\x129\n" +
+	"\bepisodes\x18\x01 \x03(\v2\x1d.prairie.plugin.v1.EpisodeRecordR\bepisodes\"\xee\x01\n" +
 	"\vImageRecord\x12\x12\n" +
 	"\x04kind\x18\x01 \x01(\tR\x04kind\x12\x10\n" +
 	"\x03url\x18\x02 \x01(\tR\x03url\x12\x1a\n" +
@@ -2620,9 +2773,9 @@ const file_prairie_plugin_v1_metadata_provider_proto_rawDesc = "" +
 	"\fprovider_ids\x18\x03 \x01(\v2\x17.google.protobuf.StructR\vproviderIds\x12\x1a\n" +
 	"\blanguage\x18\x04 \x01(\tR\blanguage\x12(\n" +
 	"\rseason_number\x18\x05 \x01(\x05H\x00R\fseasonNumber\x88\x01\x01B\x10\n" +
-	"\x0e_season_number\"K\n" +
-	"\x11GetImagesResponse\x126\n" +
-	"\x06images\x18\x01 \x03(\v2\x1e.prairie.plugin.v1.ImageRecordR\x06images\"F\n" +
+	"\x0e_season_number\"H\n" +
+	"\x11GetImagesResponse\x123\n" +
+	"\x06images\x18\x01 \x03(\v2\x1b.prairie.plugin.v1.ImageRecordR\x06images\"F\n" +
 	"\x16ResolveImageURLRequest\x12\x12\n" +
 	"\x04path\x18\x01 \x01(\tR\x04path\x12\x18\n" +
 	"\avariant\x18\x02 \x01(\tR\avariant\"+\n" +
@@ -2630,9 +2783,9 @@ const file_prairie_plugin_v1_metadata_provider_proto_rawDesc = "" +
 	"\x03url\x18\x01 \x01(\tR\x03url\"I\n" +
 	"\x17ResolveImageURLsRequest\x12\x14\n" +
 	"\x05paths\x18\x01 \x03(\tR\x05paths\x12\x18\n" +
-	"\avariant\x18\x02 \x01(\tR\avariant\"\x9e\x01\n" +
-	"\x18ResolveImageURLsResponse\x12I\n" +
-	"\x04urls\x18\x01 \x03(\v25.prairie.plugin.v1.ResolveImageURLsResponse.UrlsEntryR\x04urls\x1a7\n" +
+	"\avariant\x18\x02 \x01(\tR\avariant\"\x9b\x01\n" +
+	"\x18ResolveImageURLsResponse\x12F\n" +
+	"\x04urls\x18\x01 \x03(\v22.prairie.plugin.v1.ResolveImageURLsResponse.UrlsEntryR\x04urls\x1a7\n" +
 	"\tUrlsEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xa0\x01\n" +
@@ -2648,24 +2801,24 @@ const file_prairie_plugin_v1_metadata_provider_proto_rawDesc = "" +
 	"\fseason_count\x18\x05 \x01(\x05R\vseasonCount\x12#\n" +
 	"\repisode_count\x18\x06 \x01(\x05R\fepisodeCount\x12\x1d\n" +
 	"\n" +
-	"is_default\x18\a \x01(\bR\tisDefault\"T\n" +
-	"\x19ListEpisodeOrdersResponse\x127\n" +
-	"\x06orders\x18\x01 \x03(\v2\x1f.prairie.plugin.v1.EpisodeOrderR\x06orders2\xa1\x06\n" +
-	"\x10MetadataProvider\x12]\n" +
-	"\x06Search\x12(.prairie.plugin.v1.SearchMetadataRequest\x1a).prairie.plugin.v1.SearchMetadataResponse\x12\\\n" +
-	"\vGetMetadata\x12%.prairie.plugin.v1.GetMetadataRequest\x1a&.prairie.plugin.v1.GetMetadataResponse\x12h\n" +
-	"\x0fGetPersonDetail\x12).prairie.plugin.v1.GetPersonDetailRequest\x1a*.prairie.plugin.v1.GetPersonDetailResponse\x12Y\n" +
+	"is_default\x18\a \x01(\bR\tisDefault\"Q\n" +
+	"\x19ListEpisodeOrdersResponse\x124\n" +
+	"\x06orders\x18\x01 \x03(\v2\x1c.prairie.plugin.v1.EpisodeOrderR\x06orders2\xf1\x05\n" +
+	"\x10MetadataProvider\x12W\n" +
+	"\x06Search\x12%.prairie.plugin.v1.SearchMetadataRequest\x1a&.prairie.plugin.v1.SearchMetadataResponse\x12V\n" +
+	"\vGetMetadata\x12\".prairie.plugin.v1.GetMetadataRequest\x1a#.prairie.plugin.v1.GetMetadataResponse\x12b\n" +
+	"\x0fGetPersonDetail\x12&.prairie.plugin.v1.GetPersonDetailRequest\x1a'.prairie.plugin.v1.GetPersonDetailResponse\x12S\n" +
 	"\n" +
-	"GetSeasons\x12$.prairie.plugin.v1.GetSeasonsRequest\x1a%.prairie.plugin.v1.GetSeasonsResponse\x12\\\n" +
-	"\vGetEpisodes\x12%.prairie.plugin.v1.GetEpisodesRequest\x1a&.prairie.plugin.v1.GetEpisodesResponse\x12V\n" +
-	"\tGetImages\x12#.prairie.plugin.v1.GetImagesRequest\x1a$.prairie.plugin.v1.GetImagesResponse\x12h\n" +
-	"\x0fResolveImageURL\x12).prairie.plugin.v1.ResolveImageURLRequest\x1a*.prairie.plugin.v1.ResolveImageURLResponse\x12k\n" +
-	"\x10ResolveImageURLs\x12*.prairie.plugin.v1.ResolveImageURLsRequest\x1a+.prairie.plugin.v1.ResolveImageURLsResponse2\x7f\n" +
-	"\rEpisodeOrders\x12n\n" +
-	"\x11ListEpisodeOrders\x12+.prairie.plugin.v1.ListEpisodeOrdersRequest\x1a,.prairie.plugin.v1.ListEpisodeOrdersResponse2\xe6\x01\n" +
-	"\rImageResolver\x12h\n" +
-	"\x0fResolveImageURL\x12).prairie.plugin.v1.ResolveImageURLRequest\x1a*.prairie.plugin.v1.ResolveImageURLResponse\x12k\n" +
-	"\x10ResolveImageURLs\x12*.prairie.plugin.v1.ResolveImageURLsRequest\x1a+.prairie.plugin.v1.ResolveImageURLsResponseBYZWgithub.com/prairie-server/prairie-plugin-sdk/pkg/pluginproto/prairie/plugin/v1;pluginv1b\x06proto3"
+	"GetSeasons\x12!.prairie.plugin.v1.GetSeasonsRequest\x1a\".prairie.plugin.v1.GetSeasonsResponse\x12V\n" +
+	"\vGetEpisodes\x12\".prairie.plugin.v1.GetEpisodesRequest\x1a#.prairie.plugin.v1.GetEpisodesResponse\x12P\n" +
+	"\tGetImages\x12 .prairie.plugin.v1.GetImagesRequest\x1a!.prairie.plugin.v1.GetImagesResponse\x12b\n" +
+	"\x0fResolveImageURL\x12&.prairie.plugin.v1.ResolveImageURLRequest\x1a'.prairie.plugin.v1.ResolveImageURLResponse\x12e\n" +
+	"\x10ResolveImageURLs\x12'.prairie.plugin.v1.ResolveImageURLsRequest\x1a(.prairie.plugin.v1.ResolveImageURLsResponse2y\n" +
+	"\rEpisodeOrders\x12h\n" +
+	"\x11ListEpisodeOrders\x12(.prairie.plugin.v1.ListEpisodeOrdersRequest\x1a).prairie.plugin.v1.ListEpisodeOrdersResponse2\xda\x01\n" +
+	"\rImageResolver\x12b\n" +
+	"\x0fResolveImageURL\x12&.prairie.plugin.v1.ResolveImageURLRequest\x1a'.prairie.plugin.v1.ResolveImageURLResponse\x12e\n" +
+	"\x10ResolveImageURLs\x12'.prairie.plugin.v1.ResolveImageURLsRequest\x1a(.prairie.plugin.v1.ResolveImageURLsResponseBPZNgithub.com/prairie-server/prairie-plugin-sdk/pkg/pluginproto/prairie/plugin/v1;pluginv1b\x06proto3"
 
 var (
 	file_prairie_plugin_v1_metadata_provider_proto_rawDescOnce sync.Once
@@ -2679,98 +2832,102 @@ func file_prairie_plugin_v1_metadata_provider_proto_rawDescGZIP() []byte {
 	return file_prairie_plugin_v1_metadata_provider_proto_rawDescData
 }
 
-var file_prairie_plugin_v1_metadata_provider_proto_msgTypes = make([]protoimpl.MessageInfo, 29)
+var file_prairie_plugin_v1_metadata_provider_proto_msgTypes = make([]protoimpl.MessageInfo, 31)
 var file_prairie_plugin_v1_metadata_provider_proto_goTypes = []any{
 	(*TitleAlias)(nil),                // 0: prairie.plugin.v1.TitleAlias
-	(*ProviderSearchResult)(nil),      // 1: prairie.plugin.v1.ProviderSearchResult
-	(*SearchMetadataRequest)(nil),     // 2: prairie.plugin.v1.SearchMetadataRequest
-	(*SearchMetadataResponse)(nil),    // 3: prairie.plugin.v1.SearchMetadataResponse
-	(*PersonRecord)(nil),              // 4: prairie.plugin.v1.PersonRecord
-	(*VideoRecord)(nil),               // 5: prairie.plugin.v1.VideoRecord
-	(*MetadataItem)(nil),              // 6: prairie.plugin.v1.MetadataItem
-	(*GetMetadataRequest)(nil),        // 7: prairie.plugin.v1.GetMetadataRequest
-	(*GetMetadataResponse)(nil),       // 8: prairie.plugin.v1.GetMetadataResponse
-	(*GetPersonDetailRequest)(nil),    // 9: prairie.plugin.v1.GetPersonDetailRequest
-	(*PersonDetailRecord)(nil),        // 10: prairie.plugin.v1.PersonDetailRecord
-	(*GetPersonDetailResponse)(nil),   // 11: prairie.plugin.v1.GetPersonDetailResponse
-	(*SeasonRecord)(nil),              // 12: prairie.plugin.v1.SeasonRecord
-	(*GetSeasonsRequest)(nil),         // 13: prairie.plugin.v1.GetSeasonsRequest
-	(*GetSeasonsResponse)(nil),        // 14: prairie.plugin.v1.GetSeasonsResponse
-	(*EpisodeRecord)(nil),             // 15: prairie.plugin.v1.EpisodeRecord
-	(*GetEpisodesRequest)(nil),        // 16: prairie.plugin.v1.GetEpisodesRequest
-	(*GetEpisodesResponse)(nil),       // 17: prairie.plugin.v1.GetEpisodesResponse
-	(*ImageRecord)(nil),               // 18: prairie.plugin.v1.ImageRecord
-	(*GetImagesRequest)(nil),          // 19: prairie.plugin.v1.GetImagesRequest
-	(*GetImagesResponse)(nil),         // 20: prairie.plugin.v1.GetImagesResponse
-	(*ResolveImageURLRequest)(nil),    // 21: prairie.plugin.v1.ResolveImageURLRequest
-	(*ResolveImageURLResponse)(nil),   // 22: prairie.plugin.v1.ResolveImageURLResponse
-	(*ResolveImageURLsRequest)(nil),   // 23: prairie.plugin.v1.ResolveImageURLsRequest
-	(*ResolveImageURLsResponse)(nil),  // 24: prairie.plugin.v1.ResolveImageURLsResponse
-	(*ListEpisodeOrdersRequest)(nil),  // 25: prairie.plugin.v1.ListEpisodeOrdersRequest
-	(*EpisodeOrder)(nil),              // 26: prairie.plugin.v1.EpisodeOrder
-	(*ListEpisodeOrdersResponse)(nil), // 27: prairie.plugin.v1.ListEpisodeOrdersResponse
-	nil,                               // 28: prairie.plugin.v1.ResolveImageURLsResponse.UrlsEntry
-	(*structpb.Struct)(nil),           // 29: google.protobuf.Struct
+	(*LocalizedTitle)(nil),            // 1: prairie.plugin.v1.LocalizedTitle
+	(*LocalizedDescription)(nil),      // 2: prairie.plugin.v1.LocalizedDescription
+	(*ProviderSearchResult)(nil),      // 3: prairie.plugin.v1.ProviderSearchResult
+	(*SearchMetadataRequest)(nil),     // 4: prairie.plugin.v1.SearchMetadataRequest
+	(*SearchMetadataResponse)(nil),    // 5: prairie.plugin.v1.SearchMetadataResponse
+	(*PersonRecord)(nil),              // 6: prairie.plugin.v1.PersonRecord
+	(*VideoRecord)(nil),               // 7: prairie.plugin.v1.VideoRecord
+	(*MetadataItem)(nil),              // 8: prairie.plugin.v1.MetadataItem
+	(*GetMetadataRequest)(nil),        // 9: prairie.plugin.v1.GetMetadataRequest
+	(*GetMetadataResponse)(nil),       // 10: prairie.plugin.v1.GetMetadataResponse
+	(*GetPersonDetailRequest)(nil),    // 11: prairie.plugin.v1.GetPersonDetailRequest
+	(*PersonDetailRecord)(nil),        // 12: prairie.plugin.v1.PersonDetailRecord
+	(*GetPersonDetailResponse)(nil),   // 13: prairie.plugin.v1.GetPersonDetailResponse
+	(*SeasonRecord)(nil),              // 14: prairie.plugin.v1.SeasonRecord
+	(*GetSeasonsRequest)(nil),         // 15: prairie.plugin.v1.GetSeasonsRequest
+	(*GetSeasonsResponse)(nil),        // 16: prairie.plugin.v1.GetSeasonsResponse
+	(*EpisodeRecord)(nil),             // 17: prairie.plugin.v1.EpisodeRecord
+	(*GetEpisodesRequest)(nil),        // 18: prairie.plugin.v1.GetEpisodesRequest
+	(*GetEpisodesResponse)(nil),       // 19: prairie.plugin.v1.GetEpisodesResponse
+	(*ImageRecord)(nil),               // 20: prairie.plugin.v1.ImageRecord
+	(*GetImagesRequest)(nil),          // 21: prairie.plugin.v1.GetImagesRequest
+	(*GetImagesResponse)(nil),         // 22: prairie.plugin.v1.GetImagesResponse
+	(*ResolveImageURLRequest)(nil),    // 23: prairie.plugin.v1.ResolveImageURLRequest
+	(*ResolveImageURLResponse)(nil),   // 24: prairie.plugin.v1.ResolveImageURLResponse
+	(*ResolveImageURLsRequest)(nil),   // 25: prairie.plugin.v1.ResolveImageURLsRequest
+	(*ResolveImageURLsResponse)(nil),  // 26: prairie.plugin.v1.ResolveImageURLsResponse
+	(*ListEpisodeOrdersRequest)(nil),  // 27: prairie.plugin.v1.ListEpisodeOrdersRequest
+	(*EpisodeOrder)(nil),              // 28: prairie.plugin.v1.EpisodeOrder
+	(*ListEpisodeOrdersResponse)(nil), // 29: prairie.plugin.v1.ListEpisodeOrdersResponse
+	nil,                               // 30: prairie.plugin.v1.ResolveImageURLsResponse.UrlsEntry
+	(*structpb.Struct)(nil),           // 31: google.protobuf.Struct
 }
 var file_prairie_plugin_v1_metadata_provider_proto_depIdxs = []int32{
-	29, // 0: prairie.plugin.v1.ProviderSearchResult.provider_ids:type_name -> google.protobuf.Struct
+	31, // 0: prairie.plugin.v1.ProviderSearchResult.provider_ids:type_name -> google.protobuf.Struct
 	0,  // 1: prairie.plugin.v1.ProviderSearchResult.title_aliases:type_name -> prairie.plugin.v1.TitleAlias
-	29, // 2: prairie.plugin.v1.SearchMetadataRequest.provider_ids:type_name -> google.protobuf.Struct
-	1,  // 3: prairie.plugin.v1.SearchMetadataResponse.results:type_name -> prairie.plugin.v1.ProviderSearchResult
-	29, // 4: prairie.plugin.v1.MetadataItem.provider_ids:type_name -> google.protobuf.Struct
-	29, // 5: prairie.plugin.v1.MetadataItem.ratings:type_name -> google.protobuf.Struct
-	29, // 6: prairie.plugin.v1.MetadataItem.legacy_people:type_name -> google.protobuf.Struct
-	29, // 7: prairie.plugin.v1.MetadataItem.metadata:type_name -> google.protobuf.Struct
-	4,  // 8: prairie.plugin.v1.MetadataItem.people:type_name -> prairie.plugin.v1.PersonRecord
-	5,  // 9: prairie.plugin.v1.MetadataItem.videos:type_name -> prairie.plugin.v1.VideoRecord
+	31, // 2: prairie.plugin.v1.SearchMetadataRequest.provider_ids:type_name -> google.protobuf.Struct
+	3,  // 3: prairie.plugin.v1.SearchMetadataResponse.results:type_name -> prairie.plugin.v1.ProviderSearchResult
+	31, // 4: prairie.plugin.v1.MetadataItem.provider_ids:type_name -> google.protobuf.Struct
+	31, // 5: prairie.plugin.v1.MetadataItem.ratings:type_name -> google.protobuf.Struct
+	31, // 6: prairie.plugin.v1.MetadataItem.legacy_people:type_name -> google.protobuf.Struct
+	31, // 7: prairie.plugin.v1.MetadataItem.metadata:type_name -> google.protobuf.Struct
+	6,  // 8: prairie.plugin.v1.MetadataItem.people:type_name -> prairie.plugin.v1.PersonRecord
+	7,  // 9: prairie.plugin.v1.MetadataItem.videos:type_name -> prairie.plugin.v1.VideoRecord
 	0,  // 10: prairie.plugin.v1.MetadataItem.title_aliases:type_name -> prairie.plugin.v1.TitleAlias
-	29, // 11: prairie.plugin.v1.GetMetadataRequest.provider_ids:type_name -> google.protobuf.Struct
-	6,  // 12: prairie.plugin.v1.GetMetadataResponse.item:type_name -> prairie.plugin.v1.MetadataItem
-	29, // 13: prairie.plugin.v1.GetPersonDetailRequest.provider_ids:type_name -> google.protobuf.Struct
-	29, // 14: prairie.plugin.v1.PersonDetailRecord.provider_ids:type_name -> google.protobuf.Struct
-	10, // 15: prairie.plugin.v1.GetPersonDetailResponse.person:type_name -> prairie.plugin.v1.PersonDetailRecord
-	29, // 16: prairie.plugin.v1.SeasonRecord.metadata:type_name -> google.protobuf.Struct
-	29, // 17: prairie.plugin.v1.SeasonRecord.provider_ids:type_name -> google.protobuf.Struct
-	29, // 18: prairie.plugin.v1.GetSeasonsRequest.provider_ids:type_name -> google.protobuf.Struct
-	12, // 19: prairie.plugin.v1.GetSeasonsResponse.seasons:type_name -> prairie.plugin.v1.SeasonRecord
-	29, // 20: prairie.plugin.v1.EpisodeRecord.provider_ids:type_name -> google.protobuf.Struct
-	29, // 21: prairie.plugin.v1.EpisodeRecord.ratings:type_name -> google.protobuf.Struct
-	29, // 22: prairie.plugin.v1.EpisodeRecord.metadata:type_name -> google.protobuf.Struct
-	29, // 23: prairie.plugin.v1.GetEpisodesRequest.provider_ids:type_name -> google.protobuf.Struct
-	15, // 24: prairie.plugin.v1.GetEpisodesResponse.episodes:type_name -> prairie.plugin.v1.EpisodeRecord
-	29, // 25: prairie.plugin.v1.ImageRecord.metadata:type_name -> google.protobuf.Struct
-	29, // 26: prairie.plugin.v1.GetImagesRequest.provider_ids:type_name -> google.protobuf.Struct
-	18, // 27: prairie.plugin.v1.GetImagesResponse.images:type_name -> prairie.plugin.v1.ImageRecord
-	28, // 28: prairie.plugin.v1.ResolveImageURLsResponse.urls:type_name -> prairie.plugin.v1.ResolveImageURLsResponse.UrlsEntry
-	29, // 29: prairie.plugin.v1.ListEpisodeOrdersRequest.provider_ids:type_name -> google.protobuf.Struct
-	26, // 30: prairie.plugin.v1.ListEpisodeOrdersResponse.orders:type_name -> prairie.plugin.v1.EpisodeOrder
-	2,  // 31: prairie.plugin.v1.MetadataProvider.Search:input_type -> prairie.plugin.v1.SearchMetadataRequest
-	7,  // 32: prairie.plugin.v1.MetadataProvider.GetMetadata:input_type -> prairie.plugin.v1.GetMetadataRequest
-	9,  // 33: prairie.plugin.v1.MetadataProvider.GetPersonDetail:input_type -> prairie.plugin.v1.GetPersonDetailRequest
-	13, // 34: prairie.plugin.v1.MetadataProvider.GetSeasons:input_type -> prairie.plugin.v1.GetSeasonsRequest
-	16, // 35: prairie.plugin.v1.MetadataProvider.GetEpisodes:input_type -> prairie.plugin.v1.GetEpisodesRequest
-	19, // 36: prairie.plugin.v1.MetadataProvider.GetImages:input_type -> prairie.plugin.v1.GetImagesRequest
-	21, // 37: prairie.plugin.v1.MetadataProvider.ResolveImageURL:input_type -> prairie.plugin.v1.ResolveImageURLRequest
-	23, // 38: prairie.plugin.v1.MetadataProvider.ResolveImageURLs:input_type -> prairie.plugin.v1.ResolveImageURLsRequest
-	25, // 39: prairie.plugin.v1.EpisodeOrders.ListEpisodeOrders:input_type -> prairie.plugin.v1.ListEpisodeOrdersRequest
-	21, // 40: prairie.plugin.v1.ImageResolver.ResolveImageURL:input_type -> prairie.plugin.v1.ResolveImageURLRequest
-	23, // 41: prairie.plugin.v1.ImageResolver.ResolveImageURLs:input_type -> prairie.plugin.v1.ResolveImageURLsRequest
-	3,  // 42: prairie.plugin.v1.MetadataProvider.Search:output_type -> prairie.plugin.v1.SearchMetadataResponse
-	8,  // 43: prairie.plugin.v1.MetadataProvider.GetMetadata:output_type -> prairie.plugin.v1.GetMetadataResponse
-	11, // 44: prairie.plugin.v1.MetadataProvider.GetPersonDetail:output_type -> prairie.plugin.v1.GetPersonDetailResponse
-	14, // 45: prairie.plugin.v1.MetadataProvider.GetSeasons:output_type -> prairie.plugin.v1.GetSeasonsResponse
-	17, // 46: prairie.plugin.v1.MetadataProvider.GetEpisodes:output_type -> prairie.plugin.v1.GetEpisodesResponse
-	20, // 47: prairie.plugin.v1.MetadataProvider.GetImages:output_type -> prairie.plugin.v1.GetImagesResponse
-	22, // 48: prairie.plugin.v1.MetadataProvider.ResolveImageURL:output_type -> prairie.plugin.v1.ResolveImageURLResponse
-	24, // 49: prairie.plugin.v1.MetadataProvider.ResolveImageURLs:output_type -> prairie.plugin.v1.ResolveImageURLsResponse
-	27, // 50: prairie.plugin.v1.EpisodeOrders.ListEpisodeOrders:output_type -> prairie.plugin.v1.ListEpisodeOrdersResponse
-	22, // 51: prairie.plugin.v1.ImageResolver.ResolveImageURL:output_type -> prairie.plugin.v1.ResolveImageURLResponse
-	24, // 52: prairie.plugin.v1.ImageResolver.ResolveImageURLs:output_type -> prairie.plugin.v1.ResolveImageURLsResponse
-	42, // [42:53] is the sub-list for method output_type
-	31, // [31:42] is the sub-list for method input_type
-	31, // [31:31] is the sub-list for extension type_name
-	31, // [31:31] is the sub-list for extension extendee
-	0,  // [0:31] is the sub-list for field type_name
+	1,  // 11: prairie.plugin.v1.MetadataItem.localized_titles:type_name -> prairie.plugin.v1.LocalizedTitle
+	2,  // 12: prairie.plugin.v1.MetadataItem.localized_descriptions:type_name -> prairie.plugin.v1.LocalizedDescription
+	31, // 13: prairie.plugin.v1.GetMetadataRequest.provider_ids:type_name -> google.protobuf.Struct
+	8,  // 14: prairie.plugin.v1.GetMetadataResponse.item:type_name -> prairie.plugin.v1.MetadataItem
+	31, // 15: prairie.plugin.v1.GetPersonDetailRequest.provider_ids:type_name -> google.protobuf.Struct
+	31, // 16: prairie.plugin.v1.PersonDetailRecord.provider_ids:type_name -> google.protobuf.Struct
+	12, // 17: prairie.plugin.v1.GetPersonDetailResponse.person:type_name -> prairie.plugin.v1.PersonDetailRecord
+	31, // 18: prairie.plugin.v1.SeasonRecord.metadata:type_name -> google.protobuf.Struct
+	31, // 19: prairie.plugin.v1.SeasonRecord.provider_ids:type_name -> google.protobuf.Struct
+	31, // 20: prairie.plugin.v1.GetSeasonsRequest.provider_ids:type_name -> google.protobuf.Struct
+	14, // 21: prairie.plugin.v1.GetSeasonsResponse.seasons:type_name -> prairie.plugin.v1.SeasonRecord
+	31, // 22: prairie.plugin.v1.EpisodeRecord.provider_ids:type_name -> google.protobuf.Struct
+	31, // 23: prairie.plugin.v1.EpisodeRecord.ratings:type_name -> google.protobuf.Struct
+	31, // 24: prairie.plugin.v1.EpisodeRecord.metadata:type_name -> google.protobuf.Struct
+	31, // 25: prairie.plugin.v1.GetEpisodesRequest.provider_ids:type_name -> google.protobuf.Struct
+	17, // 26: prairie.plugin.v1.GetEpisodesResponse.episodes:type_name -> prairie.plugin.v1.EpisodeRecord
+	31, // 27: prairie.plugin.v1.ImageRecord.metadata:type_name -> google.protobuf.Struct
+	31, // 28: prairie.plugin.v1.GetImagesRequest.provider_ids:type_name -> google.protobuf.Struct
+	20, // 29: prairie.plugin.v1.GetImagesResponse.images:type_name -> prairie.plugin.v1.ImageRecord
+	30, // 30: prairie.plugin.v1.ResolveImageURLsResponse.urls:type_name -> prairie.plugin.v1.ResolveImageURLsResponse.UrlsEntry
+	31, // 31: prairie.plugin.v1.ListEpisodeOrdersRequest.provider_ids:type_name -> google.protobuf.Struct
+	28, // 32: prairie.plugin.v1.ListEpisodeOrdersResponse.orders:type_name -> prairie.plugin.v1.EpisodeOrder
+	4,  // 33: prairie.plugin.v1.MetadataProvider.Search:input_type -> prairie.plugin.v1.SearchMetadataRequest
+	9,  // 34: prairie.plugin.v1.MetadataProvider.GetMetadata:input_type -> prairie.plugin.v1.GetMetadataRequest
+	11, // 35: prairie.plugin.v1.MetadataProvider.GetPersonDetail:input_type -> prairie.plugin.v1.GetPersonDetailRequest
+	15, // 36: prairie.plugin.v1.MetadataProvider.GetSeasons:input_type -> prairie.plugin.v1.GetSeasonsRequest
+	18, // 37: prairie.plugin.v1.MetadataProvider.GetEpisodes:input_type -> prairie.plugin.v1.GetEpisodesRequest
+	21, // 38: prairie.plugin.v1.MetadataProvider.GetImages:input_type -> prairie.plugin.v1.GetImagesRequest
+	23, // 39: prairie.plugin.v1.MetadataProvider.ResolveImageURL:input_type -> prairie.plugin.v1.ResolveImageURLRequest
+	25, // 40: prairie.plugin.v1.MetadataProvider.ResolveImageURLs:input_type -> prairie.plugin.v1.ResolveImageURLsRequest
+	27, // 41: prairie.plugin.v1.EpisodeOrders.ListEpisodeOrders:input_type -> prairie.plugin.v1.ListEpisodeOrdersRequest
+	23, // 42: prairie.plugin.v1.ImageResolver.ResolveImageURL:input_type -> prairie.plugin.v1.ResolveImageURLRequest
+	25, // 43: prairie.plugin.v1.ImageResolver.ResolveImageURLs:input_type -> prairie.plugin.v1.ResolveImageURLsRequest
+	5,  // 44: prairie.plugin.v1.MetadataProvider.Search:output_type -> prairie.plugin.v1.SearchMetadataResponse
+	10, // 45: prairie.plugin.v1.MetadataProvider.GetMetadata:output_type -> prairie.plugin.v1.GetMetadataResponse
+	13, // 46: prairie.plugin.v1.MetadataProvider.GetPersonDetail:output_type -> prairie.plugin.v1.GetPersonDetailResponse
+	16, // 47: prairie.plugin.v1.MetadataProvider.GetSeasons:output_type -> prairie.plugin.v1.GetSeasonsResponse
+	19, // 48: prairie.plugin.v1.MetadataProvider.GetEpisodes:output_type -> prairie.plugin.v1.GetEpisodesResponse
+	22, // 49: prairie.plugin.v1.MetadataProvider.GetImages:output_type -> prairie.plugin.v1.GetImagesResponse
+	24, // 50: prairie.plugin.v1.MetadataProvider.ResolveImageURL:output_type -> prairie.plugin.v1.ResolveImageURLResponse
+	26, // 51: prairie.plugin.v1.MetadataProvider.ResolveImageURLs:output_type -> prairie.plugin.v1.ResolveImageURLsResponse
+	29, // 52: prairie.plugin.v1.EpisodeOrders.ListEpisodeOrders:output_type -> prairie.plugin.v1.ListEpisodeOrdersResponse
+	24, // 53: prairie.plugin.v1.ImageResolver.ResolveImageURL:output_type -> prairie.plugin.v1.ResolveImageURLResponse
+	26, // 54: prairie.plugin.v1.ImageResolver.ResolveImageURLs:output_type -> prairie.plugin.v1.ResolveImageURLsResponse
+	44, // [44:55] is the sub-list for method output_type
+	33, // [33:44] is the sub-list for method input_type
+	33, // [33:33] is the sub-list for extension type_name
+	33, // [33:33] is the sub-list for extension extendee
+	0,  // [0:33] is the sub-list for field type_name
 }
 
 func init() { file_prairie_plugin_v1_metadata_provider_proto_init() }
@@ -2778,16 +2935,16 @@ func file_prairie_plugin_v1_metadata_provider_proto_init() {
 	if File_prairie_plugin_v1_metadata_provider_proto != nil {
 		return
 	}
-	file_prairie_plugin_v1_metadata_provider_proto_msgTypes[15].OneofWrappers = []any{}
-	file_prairie_plugin_v1_metadata_provider_proto_msgTypes[18].OneofWrappers = []any{}
-	file_prairie_plugin_v1_metadata_provider_proto_msgTypes[19].OneofWrappers = []any{}
+	file_prairie_plugin_v1_metadata_provider_proto_msgTypes[17].OneofWrappers = []any{}
+	file_prairie_plugin_v1_metadata_provider_proto_msgTypes[20].OneofWrappers = []any{}
+	file_prairie_plugin_v1_metadata_provider_proto_msgTypes[21].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_prairie_plugin_v1_metadata_provider_proto_rawDesc), len(file_prairie_plugin_v1_metadata_provider_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   29,
+			NumMessages:   31,
 			NumExtensions: 0,
 			NumServices:   3,
 		},

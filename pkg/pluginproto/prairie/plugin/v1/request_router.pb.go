@@ -24,16 +24,18 @@ const (
 )
 
 type RequestDescriptor struct {
-	state              protoimpl.MessageState `protogen:"open.v1"`
-	MediaType          string                 `protobuf:"bytes,1,opt,name=media_type,json=mediaType,proto3" json:"media_type,omitempty"` // "movie" | "series"
-	Title              string                 `protobuf:"bytes,2,opt,name=title,proto3" json:"title,omitempty"`
-	Year               int32                  `protobuf:"varint,3,opt,name=year,proto3" json:"year,omitempty"`
-	ExternalIds        map[string]string      `protobuf:"bytes,4,rep,name=external_ids,json=externalIds,proto3" json:"external_ids,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
-	IsAnime            bool                   `protobuf:"varint,5,opt,name=is_anime,json=isAnime,proto3" json:"is_anime,omitempty"`
-	RequesterUserId    int64                  `protobuf:"varint,6,opt,name=requester_user_id,json=requesterUserId,proto3" json:"requester_user_id,omitempty"`
-	RequesterProfileId string                 `protobuf:"bytes,7,opt,name=requester_profile_id,json=requesterProfileId,proto3" json:"requester_profile_id,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Media kind supported by both host and plugin. Prairie currently requests
+	// "movie" and "series".
+	MediaType          string            `protobuf:"bytes,1,opt,name=media_type,json=mediaType,proto3" json:"media_type,omitempty"`
+	Title              string            `protobuf:"bytes,2,opt,name=title,proto3" json:"title,omitempty"`
+	Year               int32             `protobuf:"varint,3,opt,name=year,proto3" json:"year,omitempty"`
+	ExternalIds        map[string]string `protobuf:"bytes,4,rep,name=external_ids,json=externalIds,proto3" json:"external_ids,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	IsAnime            bool              `protobuf:"varint,5,opt,name=is_anime,json=isAnime,proto3" json:"is_anime,omitempty"` // catalog hint, the plugin chooses how to use it
+	RequesterUserId    int64             `protobuf:"varint,6,opt,name=requester_user_id,json=requesterUserId,proto3" json:"requester_user_id,omitempty"`
+	RequesterProfileId string            `protobuf:"bytes,7,opt,name=requester_profile_id,json=requesterProfileId,proto3" json:"requester_profile_id,omitempty"`
 	// requester identity for plugins that attribute requests to a per-user account
-	// on the downstream service (e.g. Seerr). Empty when the host cannot resolve it.
+	// on the downstream service. Empty when the host cannot resolve it.
 	RequesterEmail    string `protobuf:"bytes,8,opt,name=requester_email,json=requesterEmail,proto3" json:"requester_email,omitempty"`
 	RequesterUsername string `protobuf:"bytes,9,opt,name=requester_username,json=requesterUsername,proto3" json:"requester_username,omitempty"`
 	// seasons lists the requested season numbers of a series; 0 is Specials.
@@ -42,13 +44,9 @@ type RequestDescriptor struct {
 	// declare RequestRouterDescriptor.supports_seasons must fulfil only these
 	// seasons; see that field for the full contract.
 	Seasons []int32 `protobuf:"varint,10,rep,packed,name=seasons,proto3" json:"seasons,omitempty"`
-	// season_details describes each requested season as the host's metadata
-	// source (TMDB) numbers it, so a plugin whose download service numbers the
-	// series differently can find the same episodes. It describes the seasons
-	// in `seasons` that the host has details for, in the same order, and may
-	// leave some out, so a plugin finds a season's detail by
-	// RequestedSeason.number rather than by position. It is empty for a
-	// whole-series request and for requests made before the field existed.
+	// The host includes available metadata for the requested seasons in the
+	// same order as seasons. Some entries may be missing. Match by number.
+	// This list is empty for a whole series or when no metadata is available.
 	SeasonDetails []*RequestedSeason `protobuf:"bytes,11,rep,name=season_details,json=seasonDetails,proto3" json:"season_details,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -161,26 +159,19 @@ func (x *RequestDescriptor) GetSeasonDetails() []*RequestedSeason {
 	return nil
 }
 
-// RequestedSeason is one requested season as the host's metadata source
-// numbers it. Download services can split or merge seasons differently (one
-// 24-episode season on TMDB can be two 12-episode seasons on Sonarr); a
-// plugin matches by air date rather than by number: the season is the first
-// episode_count regular episodes, in airing order, that air on or after
-// first_air_date. When fewer episodes match, the season is the ones that do.
-// The plugin matches the season by number instead when it has no detail, when
-// the detail has no date or a count of 0, or when no episode matches. Specials
-// (season 0) are not regular episodes and are always matched by number; a host
-// need not describe them.
+// RequestedSeason describes one season in the host's numbering. The plugin
+// owns the mapping to its provider. It can use matching season numbers,
+// episode metadata or another reliable mapping. Keep Specials (season 0)
+// separate. If the requested scope cannot be honored, decline the order.
 type RequestedSeason struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// number is the season number in `RequestDescriptor.seasons`.
 	Number int32 `protobuf:"varint,1,opt,name=number,proto3" json:"number,omitempty"`
 	// first_air_date is the season's first air date as YYYY-MM-DD, or empty
-	// when it has none yet; the plugin then matches the season by number.
+	// when the host has no date.
 	FirstAirDate string `protobuf:"bytes,2,opt,name=first_air_date,json=firstAirDate,proto3" json:"first_air_date,omitempty"`
 	// episode_count is the number of episodes the season had when the request
-	// was made, or 0 when unknown; the plugin then matches the season by
-	// number. Episodes the season gains later are not counted.
+	// was made, or 0 when unknown. Episodes added later are not counted.
 	EpisodeCount  int32 `protobuf:"varint,3,opt,name=episode_count,json=episodeCount,proto3" json:"episode_count,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -245,11 +236,9 @@ type RequestRouterDescriptor struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// supports_seasons declares that Fulfill and CheckStatus honour
 	// RequestDescriptor.seasons. A declaring plugin acquires only the listed
-	// seasons; when the series already exists upstream it adds those seasons to
-	// what is already tracked and leaves other seasons unchanged. Repeating a
-	// request converges rather than duplicating work. The host sends a request
-	// for only the missing seasons of a series it already has only to plugins
-	// that set this flag, because other plugins would add the whole series.
+	// seasons and preserves any existing orders for other seasons. Repeating
+	// a request must not duplicate work. The host sends requests for missing
+	// seasons only to plugins that declare this support.
 	SupportsSeasons bool `protobuf:"varint,1,opt,name=supports_seasons,json=supportsSeasons,proto3" json:"supports_seasons,omitempty"`
 	// reports_download_progress declares that CheckStatus fills
 	// TargetStatus.progress for targets with downloads in flight. The host
@@ -271,8 +260,10 @@ type RequestRouterDescriptor struct {
 	// base_url_optional declares that the plugin works without a base URL. The
 	// host's admin form then saves and tests a server without one.
 	BaseUrlOptional bool `protobuf:"varint,5,opt,name=base_url_optional,json=baseUrlOptional,proto3" json:"base_url_optional,omitempty"`
-	unknownFields   protoimpl.UnknownFields
-	sizeCache       protoimpl.SizeCache
+	// Field 6 is allocated to requester options. Absent means legacy only.
+	Fulfillment   *RequestFulfillmentDescriptor `protobuf:"bytes,7,opt,name=fulfillment,proto3" json:"fulfillment,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *RequestRouterDescriptor) Reset() {
@@ -338,6 +329,13 @@ func (x *RequestRouterDescriptor) GetBaseUrlOptional() bool {
 		return x.BaseUrlOptional
 	}
 	return false
+}
+
+func (x *RequestRouterDescriptor) GetFulfillment() *RequestFulfillmentDescriptor {
+	if x != nil {
+		return x.Fulfillment
+	}
+	return nil
 }
 
 // RequestRouterWording names the part of a request that a request router
@@ -420,7 +418,7 @@ type RequestStatusWording struct {
 	// e.g. "Searching". At most 24 characters.
 	Label string `protobuf:"bytes,1,opt,name=label,proto3" json:"label,omitempty"`
 	// detail is one sentence shown under the current step on the request's
-	// page, e.g. "Seerr takes it from here." At most 140 characters.
+	// page, e.g. "The library received your order." At most 140 characters.
 	Detail        string `protobuf:"bytes,2,opt,name=detail,proto3" json:"detail,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -480,8 +478,8 @@ type RouterConnection struct {
 	// to Fulfill, CheckStatus and ListConfigOptions only for a plugin that
 	// declares RequestRouterDescriptor.api_key_optional.
 	ApiKey string `protobuf:"bytes,3,opt,name=api_key,json=apiKey,proto3" json:"api_key,omitempty"`
-	// plugin-declared config blob (e.g. service_kind, root_folder,
-	// quality_profile_id)
+	// Plugin-defined connection settings. Their keys and values are private
+	// to the plugin. Use the declared schema for editing and validation.
 	Config        *structpb.Struct `protobuf:"bytes,4,opt,name=config,proto3" json:"config,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -545,10 +543,9 @@ func (x *RouterConnection) GetConfig() *structpb.Struct {
 	return nil
 }
 
-// RequestedQuality is one quality tier the host wants fulfilled. The host owns
-// quality governance, so it stamps is4k rather than each plugin re-deriving it
-// from the id string. id is the tier identity echoed back as
-// FulfillmentTarget.quality (e.g. "1080p" / "2160p").
+// RequestedQuality belongs to the original Fulfill protocol. The host
+// supplies the tier and is4k flag. Echo the opaque id as FulfillmentTarget.quality.
+// Planned results use FulfillmentVariant.result_id and explicit requirements.
 type RequestedQuality struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -673,7 +670,7 @@ type FulfillmentTarget struct {
 	state        protoimpl.MessageState `protogen:"open.v1"`
 	Quality      string                 `protobuf:"bytes,1,opt,name=quality,proto3" json:"quality,omitempty"`
 	ConnectionId string                 `protobuf:"bytes,2,opt,name=connection_id,json=connectionId,proto3" json:"connection_id,omitempty"`
-	ExternalId   string                 `protobuf:"bytes,3,opt,name=external_id,json=externalId,proto3" json:"external_id,omitempty"` // upstream id, e.g. arr movie/series id
+	ExternalId   string                 `protobuf:"bytes,3,opt,name=external_id,json=externalId,proto3" json:"external_id,omitempty"` // opaque provider reference
 	// raw upstream status passed through for display; status is the
 	// host-normalized value
 	ExternalStatus string `protobuf:"bytes,4,opt,name=external_status,json=externalStatus,proto3" json:"external_status,omitempty"`
@@ -769,7 +766,7 @@ func (x *FulfillmentTarget) GetWording() *RequestStatusWording {
 type FulfillResponse struct {
 	state   protoimpl.MessageState `protogen:"open.v1"`
 	Targets []*FulfillmentTarget   `protobuf:"bytes,1,rep,name=targets,proto3" json:"targets,omitempty"`
-	// set when zero targets, e.g. "no radarr instance configured"
+	// Set when there are no targets, e.g. "No destination is available."
 	Message       string `protobuf:"bytes,2,opt,name=message,proto3" json:"message,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -1058,8 +1055,8 @@ type TargetStatus struct {
 	Progress *DownloadProgress `protobuf:"bytes,6,opt,name=progress,proto3" json:"progress,omitempty"`
 	// wording describes where this target is, for everyone who can see the
 	// request, when the plugin knows more than its status says: e.g. label
-	// "Not out yet", detail "Radarr adds it once it's out, expected
-	// December 18, 2026." It replaces the manifest's wording for the target's
+	// "Not out yet", detail "Expected December 18, 2026."
+	// It replaces the manifest's wording for the target's
 	// status (RequestRouterWording.queued or .downloading): a label replaces
 	// both the label and the detail, and a detail alone replaces only the
 	// detail. Set it only while the status is queued or downloading. Each
@@ -1345,7 +1342,7 @@ func (x *ListConfigOptionsRequest) GetConnection() *RouterConnection {
 
 type ListConfigOptionsResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// keyed by config field, e.g. "root_folder"
+	// Keyed by the plugin's declared configuration fields.
 	OptionsByField map[string]*ConfigOptionList `protobuf:"bytes,1,rep,name=options_by_field,json=optionsByField,proto3" json:"options_by_field,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
@@ -1608,42 +1605,97 @@ func (x *ValidateResponse) GetFormError() string {
 	return ""
 }
 
+// An optional companion service. Standalone registration keeps the original
+// RequestRouter Go interface source-compatible with existing plugins.
+type RequestFulfillmentDescriptor struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Revision      uint32                 `protobuf:"varint,1,opt,name=revision,proto3" json:"revision,omitempty"` // 1 for the initial protocol
+	Features      []string               `protobuf:"bytes,2,rep,name=features,proto3" json:"features,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RequestFulfillmentDescriptor) Reset() {
+	*x = RequestFulfillmentDescriptor{}
+	mi := &file_prairie_plugin_v1_request_router_proto_msgTypes[23]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RequestFulfillmentDescriptor) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RequestFulfillmentDescriptor) ProtoMessage() {}
+
+func (x *RequestFulfillmentDescriptor) ProtoReflect() protoreflect.Message {
+	mi := &file_prairie_plugin_v1_request_router_proto_msgTypes[23]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RequestFulfillmentDescriptor.ProtoReflect.Descriptor instead.
+func (*RequestFulfillmentDescriptor) Descriptor() ([]byte, []int) {
+	return file_prairie_plugin_v1_request_router_proto_rawDescGZIP(), []int{23}
+}
+
+func (x *RequestFulfillmentDescriptor) GetRevision() uint32 {
+	if x != nil {
+		return x.Revision
+	}
+	return 0
+}
+
+func (x *RequestFulfillmentDescriptor) GetFeatures() []string {
+	if x != nil {
+		return x.Features
+	}
+	return nil
+}
+
 var File_prairie_plugin_v1_request_router_proto protoreflect.FileDescriptor
 
 const file_prairie_plugin_v1_request_router_proto_rawDesc = "" +
 	"\n" +
-	"&prairie/plugin/v1/request_router.proto\x12\x11prairie.plugin.v1\x1a\x1cgoogle/protobuf/struct.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xac\x04\n" +
+	"#prairie/plugin/v1/request_router.proto\x12\x0eprairie.plugin.v1\x1a\x1cgoogle/protobuf/struct.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xa6\x04\n" +
 	"\x11RequestDescriptor\x12\x1d\n" +
 	"\n" +
 	"media_type\x18\x01 \x01(\tR\tmediaType\x12\x14\n" +
 	"\x05title\x18\x02 \x01(\tR\x05title\x12\x12\n" +
-	"\x04year\x18\x03 \x01(\x05R\x04year\x12X\n" +
-	"\fexternal_ids\x18\x04 \x03(\v25.prairie.plugin.v1.RequestDescriptor.ExternalIdsEntryR\vexternalIds\x12\x19\n" +
+	"\x04year\x18\x03 \x01(\x05R\x04year\x12U\n" +
+	"\fexternal_ids\x18\x04 \x03(\v22.prairie.plugin.v1.RequestDescriptor.ExternalIdsEntryR\vexternalIds\x12\x19\n" +
 	"\bis_anime\x18\x05 \x01(\bR\aisAnime\x12*\n" +
 	"\x11requester_user_id\x18\x06 \x01(\x03R\x0frequesterUserId\x120\n" +
 	"\x14requester_profile_id\x18\a \x01(\tR\x12requesterProfileId\x12'\n" +
 	"\x0frequester_email\x18\b \x01(\tR\x0erequesterEmail\x12-\n" +
 	"\x12requester_username\x18\t \x01(\tR\x11requesterUsername\x12\x18\n" +
 	"\aseasons\x18\n" +
-	" \x03(\x05R\aseasons\x12I\n" +
-	"\x0eseason_details\x18\v \x03(\v2\".prairie.plugin.v1.RequestedSeasonR\rseasonDetails\x1a>\n" +
+	" \x03(\x05R\aseasons\x12F\n" +
+	"\x0eseason_details\x18\v \x03(\v2\x1f.prairie.plugin.v1.RequestedSeasonR\rseasonDetails\x1a>\n" +
 	"\x10ExternalIdsEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"t\n" +
 	"\x0fRequestedSeason\x12\x16\n" +
 	"\x06number\x18\x01 \x01(\x05R\x06number\x12$\n" +
 	"\x0efirst_air_date\x18\x02 \x01(\tR\ffirstAirDate\x12#\n" +
-	"\repisode_count\x18\x03 \x01(\x05R\fepisodeCount\"\x99\x02\n" +
+	"\repisode_count\x18\x03 \x01(\x05R\fepisodeCount\"\xe6\x02\n" +
 	"\x17RequestRouterDescriptor\x12)\n" +
 	"\x10supports_seasons\x18\x01 \x01(\bR\x0fsupportsSeasons\x12:\n" +
-	"\x19reports_download_progress\x18\x02 \x01(\bR\x17reportsDownloadProgress\x12A\n" +
-	"\awording\x18\x03 \x01(\v2'.prairie.plugin.v1.RequestRouterWordingR\awording\x12(\n" +
+	"\x19reports_download_progress\x18\x02 \x01(\bR\x17reportsDownloadProgress\x12>\n" +
+	"\awording\x18\x03 \x01(\v2$.prairie.plugin.v1.RequestRouterWordingR\awording\x12(\n" +
 	"\x10api_key_optional\x18\x04 \x01(\bR\x0eapiKeyOptional\x12*\n" +
-	"\x11base_url_optional\x18\x05 \x01(\bR\x0fbaseUrlOptional\"\xb6\x01\n" +
+	"\x11base_url_optional\x18\x05 \x01(\bR\x0fbaseUrlOptional\x12N\n" +
+	"\vfulfillment\x18\a \x01(\v2,.prairie.plugin.v1.RequestFulfillmentDescriptorR\vfulfillment\"\xb0\x01\n" +
 	"\x14RequestRouterWording\x12\x12\n" +
-	"\x04step\x18\x01 \x01(\tR\x04step\x12?\n" +
-	"\x06queued\x18\x02 \x01(\v2'.prairie.plugin.v1.RequestStatusWordingR\x06queued\x12I\n" +
-	"\vdownloading\x18\x03 \x01(\v2'.prairie.plugin.v1.RequestStatusWordingR\vdownloading\"D\n" +
+	"\x04step\x18\x01 \x01(\tR\x04step\x12<\n" +
+	"\x06queued\x18\x02 \x01(\v2$.prairie.plugin.v1.RequestStatusWordingR\x06queued\x12F\n" +
+	"\vdownloading\x18\x03 \x01(\v2$.prairie.plugin.v1.RequestStatusWordingR\vdownloading\"D\n" +
 	"\x14RequestStatusWording\x12\x14\n" +
 	"\x05label\x18\x01 \x01(\tR\x05label\x12\x16\n" +
 	"\x06detail\x18\x02 \x01(\tR\x06detail\"\x87\x01\n" +
@@ -1654,12 +1706,12 @@ const file_prairie_plugin_v1_request_router_proto_rawDesc = "" +
 	"\x06config\x18\x04 \x01(\v2\x17.google.protobuf.StructR\x06config\"6\n" +
 	"\x10RequestedQuality\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
-	"\x04is4k\x18\x02 \x01(\bR\x04is4k\"\xff\x01\n" +
+	"\x04is4k\x18\x02 \x01(\bR\x04is4k\"\xf6\x01\n" +
 	"\x0eFulfillRequest\x12#\n" +
-	"\rcapability_id\x18\x01 \x01(\tR\fcapabilityId\x12>\n" +
-	"\arequest\x18\x02 \x01(\v2$.prairie.plugin.v1.RequestDescriptorR\arequest\x12A\n" +
-	"\tqualities\x18\x03 \x03(\v2#.prairie.plugin.v1.RequestedQualityR\tqualities\x12E\n" +
-	"\vconnections\x18\x04 \x03(\v2#.prairie.plugin.v1.RouterConnectionR\vconnections\"\x91\x02\n" +
+	"\rcapability_id\x18\x01 \x01(\tR\fcapabilityId\x12;\n" +
+	"\arequest\x18\x02 \x01(\v2!.prairie.plugin.v1.RequestDescriptorR\arequest\x12>\n" +
+	"\tqualities\x18\x03 \x03(\v2 .prairie.plugin.v1.RequestedQualityR\tqualities\x12B\n" +
+	"\vconnections\x18\x04 \x03(\v2 .prairie.plugin.v1.RouterConnectionR\vconnections\"\x8e\x02\n" +
 	"\x11FulfillmentTarget\x12\x18\n" +
 	"\aquality\x18\x01 \x01(\tR\aquality\x12#\n" +
 	"\rconnection_id\x18\x02 \x01(\tR\fconnectionId\x12\x1f\n" +
@@ -1667,21 +1719,21 @@ const file_prairie_plugin_v1_request_router_proto_rawDesc = "" +
 	"externalId\x12'\n" +
 	"\x0fexternal_status\x18\x04 \x01(\tR\x0eexternalStatus\x12\x16\n" +
 	"\x06status\x18\x05 \x01(\tR\x06status\x12\x18\n" +
-	"\amessage\x18\x06 \x01(\tR\amessage\x12A\n" +
-	"\awording\x18\a \x01(\v2'.prairie.plugin.v1.RequestStatusWordingR\awording\"k\n" +
-	"\x0fFulfillResponse\x12>\n" +
-	"\atargets\x18\x01 \x03(\v2$.prairie.plugin.v1.FulfillmentTargetR\atargets\x12\x18\n" +
+	"\amessage\x18\x06 \x01(\tR\amessage\x12>\n" +
+	"\awording\x18\a \x01(\v2$.prairie.plugin.v1.RequestStatusWordingR\awording\"h\n" +
+	"\x0fFulfillResponse\x12;\n" +
+	"\atargets\x18\x01 \x03(\v2!.prairie.plugin.v1.FulfillmentTargetR\atargets\x12\x18\n" +
 	"\amessage\x18\x02 \x01(\tR\amessage\"k\n" +
 	"\tTargetRef\x12\x18\n" +
 	"\aquality\x18\x01 \x01(\tR\aquality\x12#\n" +
 	"\rconnection_id\x18\x02 \x01(\tR\fconnectionId\x12\x1f\n" +
 	"\vexternal_id\x18\x03 \x01(\tR\n" +
-	"externalId\"\xf8\x01\n" +
+	"externalId\"\xef\x01\n" +
 	"\x12CheckStatusRequest\x12#\n" +
-	"\rcapability_id\x18\x01 \x01(\tR\fcapabilityId\x12>\n" +
-	"\arequest\x18\x02 \x01(\v2$.prairie.plugin.v1.RequestDescriptorR\arequest\x126\n" +
-	"\atargets\x18\x03 \x03(\v2\x1c.prairie.plugin.v1.TargetRefR\atargets\x12E\n" +
-	"\vconnections\x18\x04 \x03(\v2#.prairie.plugin.v1.RouterConnectionR\vconnections\"\xd5\x01\n" +
+	"\rcapability_id\x18\x01 \x01(\tR\fcapabilityId\x12;\n" +
+	"\arequest\x18\x02 \x01(\v2!.prairie.plugin.v1.RequestDescriptorR\arequest\x123\n" +
+	"\atargets\x18\x03 \x03(\v2\x19.prairie.plugin.v1.TargetRefR\atargets\x12B\n" +
+	"\vconnections\x18\x04 \x03(\v2 .prairie.plugin.v1.RouterConnectionR\vconnections\"\xd5\x01\n" +
 	"\x10DownloadProgress\x12\x14\n" +
 	"\x05phase\x18\x01 \x01(\tR\x05phase\x12\x1f\n" +
 	"\vbytes_total\x18\x02 \x01(\x03R\n" +
@@ -1689,59 +1741,62 @@ const file_prairie_plugin_v1_request_router_proto_rawDesc = "" +
 	"\n" +
 	"bytes_left\x18\x03 \x01(\x03R\tbytesLeft\x12M\n" +
 	"\x14estimated_completion\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampR\x13estimatedCompletion\x12\x1c\n" +
-	"\tdownloads\x18\x05 \x01(\x05R\tdownloads\"\xac\x02\n" +
+	"\tdownloads\x18\x05 \x01(\x05R\tdownloads\"\xa6\x02\n" +
 	"\fTargetStatus\x12\x18\n" +
 	"\aquality\x18\x01 \x01(\tR\aquality\x12#\n" +
 	"\rconnection_id\x18\x02 \x01(\tR\fconnectionId\x12\x16\n" +
 	"\x06status\x18\x03 \x01(\tR\x06status\x12'\n" +
 	"\x0fexternal_status\x18\x04 \x01(\tR\x0eexternalStatus\x12\x18\n" +
-	"\amessage\x18\x05 \x01(\tR\amessage\x12?\n" +
-	"\bprogress\x18\x06 \x01(\v2#.prairie.plugin.v1.DownloadProgressR\bprogress\x12A\n" +
-	"\awording\x18\a \x01(\v2'.prairie.plugin.v1.RequestStatusWordingR\awording\"R\n" +
-	"\x13CheckStatusResponse\x12;\n" +
-	"\bstatuses\x18\x01 \x03(\v2\x1f.prairie.plugin.v1.TargetStatusR\bstatuses\":\n" +
+	"\amessage\x18\x05 \x01(\tR\amessage\x12<\n" +
+	"\bprogress\x18\x06 \x01(\v2 .prairie.plugin.v1.DownloadProgressR\bprogress\x12>\n" +
+	"\awording\x18\a \x01(\v2$.prairie.plugin.v1.RequestStatusWordingR\awording\"O\n" +
+	"\x13CheckStatusResponse\x128\n" +
+	"\bstatuses\x18\x01 \x03(\v2\x1c.prairie.plugin.v1.TargetStatusR\bstatuses\":\n" +
 	"\fConfigOption\x12\x14\n" +
 	"\x05value\x18\x01 \x01(\tR\x05value\x12\x14\n" +
-	"\x05label\x18\x02 \x01(\tR\x05label\"M\n" +
-	"\x10ConfigOptionList\x129\n" +
-	"\aoptions\x18\x01 \x03(\v2\x1f.prairie.plugin.v1.ConfigOptionR\aoptions\"\x84\x01\n" +
+	"\x05label\x18\x02 \x01(\tR\x05label\"J\n" +
+	"\x10ConfigOptionList\x126\n" +
+	"\aoptions\x18\x01 \x03(\v2\x1c.prairie.plugin.v1.ConfigOptionR\aoptions\"\x81\x01\n" +
 	"\x18ListConfigOptionsRequest\x12#\n" +
-	"\rcapability_id\x18\x01 \x01(\tR\fcapabilityId\x12C\n" +
+	"\rcapability_id\x18\x01 \x01(\tR\fcapabilityId\x12@\n" +
 	"\n" +
-	"connection\x18\x02 \x01(\v2#.prairie.plugin.v1.RouterConnectionR\n" +
-	"connection\"\xef\x01\n" +
-	"\x19ListConfigOptionsResponse\x12j\n" +
-	"\x10options_by_field\x18\x01 \x03(\v2@.prairie.plugin.v1.ListConfigOptionsResponse.OptionsByFieldEntryR\x0eoptionsByField\x1af\n" +
+	"connection\x18\x02 \x01(\v2 .prairie.plugin.v1.RouterConnectionR\n" +
+	"connection\"\xe9\x01\n" +
+	"\x19ListConfigOptionsResponse\x12g\n" +
+	"\x10options_by_field\x18\x01 \x03(\v2=.prairie.plugin.v1.ListConfigOptionsResponse.OptionsByFieldEntryR\x0eoptionsByField\x1ac\n" +
 	"\x13OptionsByFieldEntry\x12\x10\n" +
-	"\x03key\x18\x01 \x01(\tR\x03key\x129\n" +
-	"\x05value\x18\x02 \x01(\v2#.prairie.plugin.v1.ConfigOptionListR\x05value:\x028\x01\"\x81\x01\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x126\n" +
+	"\x05value\x18\x02 \x01(\v2 .prairie.plugin.v1.ConfigOptionListR\x05value:\x028\x01\"~\n" +
 	"\x15TestConnectionRequest\x12#\n" +
-	"\rcapability_id\x18\x01 \x01(\tR\fcapabilityId\x12C\n" +
+	"\rcapability_id\x18\x01 \x01(\tR\fcapabilityId\x12@\n" +
 	"\n" +
-	"connection\x18\x02 \x01(\v2#.prairie.plugin.v1.RouterConnectionR\n" +
+	"connection\x18\x02 \x01(\v2 .prairie.plugin.v1.RouterConnectionR\n" +
 	"connection\"B\n" +
 	"\x16TestConnectionResponse\x12\x0e\n" +
 	"\x02ok\x18\x01 \x01(\bR\x02ok\x12\x18\n" +
-	"\amessage\x18\x02 \x01(\tR\amessage\"\xbc\x01\n" +
+	"\amessage\x18\x02 \x01(\tR\amessage\"\xb6\x01\n" +
 	"\x0fValidateRequest\x12#\n" +
-	"\rcapability_id\x18\x01 \x01(\tR\fcapabilityId\x12C\n" +
+	"\rcapability_id\x18\x01 \x01(\tR\fcapabilityId\x12@\n" +
 	"\n" +
-	"connection\x18\x02 \x01(\v2#.prairie.plugin.v1.RouterConnectionR\n" +
-	"connection\x12?\n" +
-	"\bsiblings\x18\x03 \x03(\v2#.prairie.plugin.v1.RouterConnectionR\bsiblings\"\xca\x01\n" +
-	"\x10ValidateResponse\x12W\n" +
-	"\ffield_errors\x18\x01 \x03(\v24.prairie.plugin.v1.ValidateResponse.FieldErrorsEntryR\vfieldErrors\x12\x1d\n" +
+	"connection\x18\x02 \x01(\v2 .prairie.plugin.v1.RouterConnectionR\n" +
+	"connection\x12<\n" +
+	"\bsiblings\x18\x03 \x03(\v2 .prairie.plugin.v1.RouterConnectionR\bsiblings\"\xc7\x01\n" +
+	"\x10ValidateResponse\x12T\n" +
+	"\ffield_errors\x18\x01 \x03(\v21.prairie.plugin.v1.ValidateResponse.FieldErrorsEntryR\vfieldErrors\x12\x1d\n" +
 	"\n" +
 	"form_error\x18\x02 \x01(\tR\tformError\x1a>\n" +
 	"\x10FieldErrorsEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x012\xeb\x03\n" +
-	"\rRequestRouter\x12P\n" +
-	"\aFulfill\x12!.prairie.plugin.v1.FulfillRequest\x1a\".prairie.plugin.v1.FulfillResponse\x12\\\n" +
-	"\vCheckStatus\x12%.prairie.plugin.v1.CheckStatusRequest\x1a&.prairie.plugin.v1.CheckStatusResponse\x12n\n" +
-	"\x11ListConfigOptions\x12+.prairie.plugin.v1.ListConfigOptionsRequest\x1a,.prairie.plugin.v1.ListConfigOptionsResponse\x12e\n" +
-	"\x0eTestConnection\x12(.prairie.plugin.v1.TestConnectionRequest\x1a).prairie.plugin.v1.TestConnectionResponse\x12S\n" +
-	"\bValidate\x12\".prairie.plugin.v1.ValidateRequest\x1a#.prairie.plugin.v1.ValidateResponseBYZWgithub.com/prairie-server/prairie-plugin-sdk/pkg/pluginproto/prairie/plugin/v1;pluginv1b\x06proto3"
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"V\n" +
+	"\x1cRequestFulfillmentDescriptor\x12\x1a\n" +
+	"\brevision\x18\x01 \x01(\rR\brevision\x12\x1a\n" +
+	"\bfeatures\x18\x02 \x03(\tR\bfeatures2\xcd\x03\n" +
+	"\rRequestRouter\x12J\n" +
+	"\aFulfill\x12\x1e.prairie.plugin.v1.FulfillRequest\x1a\x1f.prairie.plugin.v1.FulfillResponse\x12V\n" +
+	"\vCheckStatus\x12\".prairie.plugin.v1.CheckStatusRequest\x1a#.prairie.plugin.v1.CheckStatusResponse\x12h\n" +
+	"\x11ListConfigOptions\x12(.prairie.plugin.v1.ListConfigOptionsRequest\x1a).prairie.plugin.v1.ListConfigOptionsResponse\x12_\n" +
+	"\x0eTestConnection\x12%.prairie.plugin.v1.TestConnectionRequest\x1a&.prairie.plugin.v1.TestConnectionResponse\x12M\n" +
+	"\bValidate\x12\x1f.prairie.plugin.v1.ValidateRequest\x1a .prairie.plugin.v1.ValidateResponseBPZNgithub.com/prairie-server/prairie-plugin-sdk/pkg/pluginproto/prairie/plugin/v1;pluginv1b\x06proto3"
 
 var (
 	file_prairie_plugin_v1_request_router_proto_rawDescOnce sync.Once
@@ -1755,79 +1810,81 @@ func file_prairie_plugin_v1_request_router_proto_rawDescGZIP() []byte {
 	return file_prairie_plugin_v1_request_router_proto_rawDescData
 }
 
-var file_prairie_plugin_v1_request_router_proto_msgTypes = make([]protoimpl.MessageInfo, 26)
+var file_prairie_plugin_v1_request_router_proto_msgTypes = make([]protoimpl.MessageInfo, 27)
 var file_prairie_plugin_v1_request_router_proto_goTypes = []any{
-	(*RequestDescriptor)(nil),         // 0: prairie.plugin.v1.RequestDescriptor
-	(*RequestedSeason)(nil),           // 1: prairie.plugin.v1.RequestedSeason
-	(*RequestRouterDescriptor)(nil),   // 2: prairie.plugin.v1.RequestRouterDescriptor
-	(*RequestRouterWording)(nil),      // 3: prairie.plugin.v1.RequestRouterWording
-	(*RequestStatusWording)(nil),      // 4: prairie.plugin.v1.RequestStatusWording
-	(*RouterConnection)(nil),          // 5: prairie.plugin.v1.RouterConnection
-	(*RequestedQuality)(nil),          // 6: prairie.plugin.v1.RequestedQuality
-	(*FulfillRequest)(nil),            // 7: prairie.plugin.v1.FulfillRequest
-	(*FulfillmentTarget)(nil),         // 8: prairie.plugin.v1.FulfillmentTarget
-	(*FulfillResponse)(nil),           // 9: prairie.plugin.v1.FulfillResponse
-	(*TargetRef)(nil),                 // 10: prairie.plugin.v1.TargetRef
-	(*CheckStatusRequest)(nil),        // 11: prairie.plugin.v1.CheckStatusRequest
-	(*DownloadProgress)(nil),          // 12: prairie.plugin.v1.DownloadProgress
-	(*TargetStatus)(nil),              // 13: prairie.plugin.v1.TargetStatus
-	(*CheckStatusResponse)(nil),       // 14: prairie.plugin.v1.CheckStatusResponse
-	(*ConfigOption)(nil),              // 15: prairie.plugin.v1.ConfigOption
-	(*ConfigOptionList)(nil),          // 16: prairie.plugin.v1.ConfigOptionList
-	(*ListConfigOptionsRequest)(nil),  // 17: prairie.plugin.v1.ListConfigOptionsRequest
-	(*ListConfigOptionsResponse)(nil), // 18: prairie.plugin.v1.ListConfigOptionsResponse
-	(*TestConnectionRequest)(nil),     // 19: prairie.plugin.v1.TestConnectionRequest
-	(*TestConnectionResponse)(nil),    // 20: prairie.plugin.v1.TestConnectionResponse
-	(*ValidateRequest)(nil),           // 21: prairie.plugin.v1.ValidateRequest
-	(*ValidateResponse)(nil),          // 22: prairie.plugin.v1.ValidateResponse
-	nil,                               // 23: prairie.plugin.v1.RequestDescriptor.ExternalIdsEntry
-	nil,                               // 24: prairie.plugin.v1.ListConfigOptionsResponse.OptionsByFieldEntry
-	nil,                               // 25: prairie.plugin.v1.ValidateResponse.FieldErrorsEntry
-	(*structpb.Struct)(nil),           // 26: google.protobuf.Struct
-	(*timestamppb.Timestamp)(nil),     // 27: google.protobuf.Timestamp
+	(*RequestDescriptor)(nil),            // 0: prairie.plugin.v1.RequestDescriptor
+	(*RequestedSeason)(nil),              // 1: prairie.plugin.v1.RequestedSeason
+	(*RequestRouterDescriptor)(nil),      // 2: prairie.plugin.v1.RequestRouterDescriptor
+	(*RequestRouterWording)(nil),         // 3: prairie.plugin.v1.RequestRouterWording
+	(*RequestStatusWording)(nil),         // 4: prairie.plugin.v1.RequestStatusWording
+	(*RouterConnection)(nil),             // 5: prairie.plugin.v1.RouterConnection
+	(*RequestedQuality)(nil),             // 6: prairie.plugin.v1.RequestedQuality
+	(*FulfillRequest)(nil),               // 7: prairie.plugin.v1.FulfillRequest
+	(*FulfillmentTarget)(nil),            // 8: prairie.plugin.v1.FulfillmentTarget
+	(*FulfillResponse)(nil),              // 9: prairie.plugin.v1.FulfillResponse
+	(*TargetRef)(nil),                    // 10: prairie.plugin.v1.TargetRef
+	(*CheckStatusRequest)(nil),           // 11: prairie.plugin.v1.CheckStatusRequest
+	(*DownloadProgress)(nil),             // 12: prairie.plugin.v1.DownloadProgress
+	(*TargetStatus)(nil),                 // 13: prairie.plugin.v1.TargetStatus
+	(*CheckStatusResponse)(nil),          // 14: prairie.plugin.v1.CheckStatusResponse
+	(*ConfigOption)(nil),                 // 15: prairie.plugin.v1.ConfigOption
+	(*ConfigOptionList)(nil),             // 16: prairie.plugin.v1.ConfigOptionList
+	(*ListConfigOptionsRequest)(nil),     // 17: prairie.plugin.v1.ListConfigOptionsRequest
+	(*ListConfigOptionsResponse)(nil),    // 18: prairie.plugin.v1.ListConfigOptionsResponse
+	(*TestConnectionRequest)(nil),        // 19: prairie.plugin.v1.TestConnectionRequest
+	(*TestConnectionResponse)(nil),       // 20: prairie.plugin.v1.TestConnectionResponse
+	(*ValidateRequest)(nil),              // 21: prairie.plugin.v1.ValidateRequest
+	(*ValidateResponse)(nil),             // 22: prairie.plugin.v1.ValidateResponse
+	(*RequestFulfillmentDescriptor)(nil), // 23: prairie.plugin.v1.RequestFulfillmentDescriptor
+	nil,                                  // 24: prairie.plugin.v1.RequestDescriptor.ExternalIdsEntry
+	nil,                                  // 25: prairie.plugin.v1.ListConfigOptionsResponse.OptionsByFieldEntry
+	nil,                                  // 26: prairie.plugin.v1.ValidateResponse.FieldErrorsEntry
+	(*structpb.Struct)(nil),              // 27: google.protobuf.Struct
+	(*timestamppb.Timestamp)(nil),        // 28: google.protobuf.Timestamp
 }
 var file_prairie_plugin_v1_request_router_proto_depIdxs = []int32{
-	23, // 0: prairie.plugin.v1.RequestDescriptor.external_ids:type_name -> prairie.plugin.v1.RequestDescriptor.ExternalIdsEntry
+	24, // 0: prairie.plugin.v1.RequestDescriptor.external_ids:type_name -> prairie.plugin.v1.RequestDescriptor.ExternalIdsEntry
 	1,  // 1: prairie.plugin.v1.RequestDescriptor.season_details:type_name -> prairie.plugin.v1.RequestedSeason
 	3,  // 2: prairie.plugin.v1.RequestRouterDescriptor.wording:type_name -> prairie.plugin.v1.RequestRouterWording
-	4,  // 3: prairie.plugin.v1.RequestRouterWording.queued:type_name -> prairie.plugin.v1.RequestStatusWording
-	4,  // 4: prairie.plugin.v1.RequestRouterWording.downloading:type_name -> prairie.plugin.v1.RequestStatusWording
-	26, // 5: prairie.plugin.v1.RouterConnection.config:type_name -> google.protobuf.Struct
-	0,  // 6: prairie.plugin.v1.FulfillRequest.request:type_name -> prairie.plugin.v1.RequestDescriptor
-	6,  // 7: prairie.plugin.v1.FulfillRequest.qualities:type_name -> prairie.plugin.v1.RequestedQuality
-	5,  // 8: prairie.plugin.v1.FulfillRequest.connections:type_name -> prairie.plugin.v1.RouterConnection
-	4,  // 9: prairie.plugin.v1.FulfillmentTarget.wording:type_name -> prairie.plugin.v1.RequestStatusWording
-	8,  // 10: prairie.plugin.v1.FulfillResponse.targets:type_name -> prairie.plugin.v1.FulfillmentTarget
-	0,  // 11: prairie.plugin.v1.CheckStatusRequest.request:type_name -> prairie.plugin.v1.RequestDescriptor
-	10, // 12: prairie.plugin.v1.CheckStatusRequest.targets:type_name -> prairie.plugin.v1.TargetRef
-	5,  // 13: prairie.plugin.v1.CheckStatusRequest.connections:type_name -> prairie.plugin.v1.RouterConnection
-	27, // 14: prairie.plugin.v1.DownloadProgress.estimated_completion:type_name -> google.protobuf.Timestamp
-	12, // 15: prairie.plugin.v1.TargetStatus.progress:type_name -> prairie.plugin.v1.DownloadProgress
-	4,  // 16: prairie.plugin.v1.TargetStatus.wording:type_name -> prairie.plugin.v1.RequestStatusWording
-	13, // 17: prairie.plugin.v1.CheckStatusResponse.statuses:type_name -> prairie.plugin.v1.TargetStatus
-	15, // 18: prairie.plugin.v1.ConfigOptionList.options:type_name -> prairie.plugin.v1.ConfigOption
-	5,  // 19: prairie.plugin.v1.ListConfigOptionsRequest.connection:type_name -> prairie.plugin.v1.RouterConnection
-	24, // 20: prairie.plugin.v1.ListConfigOptionsResponse.options_by_field:type_name -> prairie.plugin.v1.ListConfigOptionsResponse.OptionsByFieldEntry
-	5,  // 21: prairie.plugin.v1.TestConnectionRequest.connection:type_name -> prairie.plugin.v1.RouterConnection
-	5,  // 22: prairie.plugin.v1.ValidateRequest.connection:type_name -> prairie.plugin.v1.RouterConnection
-	5,  // 23: prairie.plugin.v1.ValidateRequest.siblings:type_name -> prairie.plugin.v1.RouterConnection
-	25, // 24: prairie.plugin.v1.ValidateResponse.field_errors:type_name -> prairie.plugin.v1.ValidateResponse.FieldErrorsEntry
-	16, // 25: prairie.plugin.v1.ListConfigOptionsResponse.OptionsByFieldEntry.value:type_name -> prairie.plugin.v1.ConfigOptionList
-	7,  // 26: prairie.plugin.v1.RequestRouter.Fulfill:input_type -> prairie.plugin.v1.FulfillRequest
-	11, // 27: prairie.plugin.v1.RequestRouter.CheckStatus:input_type -> prairie.plugin.v1.CheckStatusRequest
-	17, // 28: prairie.plugin.v1.RequestRouter.ListConfigOptions:input_type -> prairie.plugin.v1.ListConfigOptionsRequest
-	19, // 29: prairie.plugin.v1.RequestRouter.TestConnection:input_type -> prairie.plugin.v1.TestConnectionRequest
-	21, // 30: prairie.plugin.v1.RequestRouter.Validate:input_type -> prairie.plugin.v1.ValidateRequest
-	9,  // 31: prairie.plugin.v1.RequestRouter.Fulfill:output_type -> prairie.plugin.v1.FulfillResponse
-	14, // 32: prairie.plugin.v1.RequestRouter.CheckStatus:output_type -> prairie.plugin.v1.CheckStatusResponse
-	18, // 33: prairie.plugin.v1.RequestRouter.ListConfigOptions:output_type -> prairie.plugin.v1.ListConfigOptionsResponse
-	20, // 34: prairie.plugin.v1.RequestRouter.TestConnection:output_type -> prairie.plugin.v1.TestConnectionResponse
-	22, // 35: prairie.plugin.v1.RequestRouter.Validate:output_type -> prairie.plugin.v1.ValidateResponse
-	31, // [31:36] is the sub-list for method output_type
-	26, // [26:31] is the sub-list for method input_type
-	26, // [26:26] is the sub-list for extension type_name
-	26, // [26:26] is the sub-list for extension extendee
-	0,  // [0:26] is the sub-list for field type_name
+	23, // 3: prairie.plugin.v1.RequestRouterDescriptor.fulfillment:type_name -> prairie.plugin.v1.RequestFulfillmentDescriptor
+	4,  // 4: prairie.plugin.v1.RequestRouterWording.queued:type_name -> prairie.plugin.v1.RequestStatusWording
+	4,  // 5: prairie.plugin.v1.RequestRouterWording.downloading:type_name -> prairie.plugin.v1.RequestStatusWording
+	27, // 6: prairie.plugin.v1.RouterConnection.config:type_name -> google.protobuf.Struct
+	0,  // 7: prairie.plugin.v1.FulfillRequest.request:type_name -> prairie.plugin.v1.RequestDescriptor
+	6,  // 8: prairie.plugin.v1.FulfillRequest.qualities:type_name -> prairie.plugin.v1.RequestedQuality
+	5,  // 9: prairie.plugin.v1.FulfillRequest.connections:type_name -> prairie.plugin.v1.RouterConnection
+	4,  // 10: prairie.plugin.v1.FulfillmentTarget.wording:type_name -> prairie.plugin.v1.RequestStatusWording
+	8,  // 11: prairie.plugin.v1.FulfillResponse.targets:type_name -> prairie.plugin.v1.FulfillmentTarget
+	0,  // 12: prairie.plugin.v1.CheckStatusRequest.request:type_name -> prairie.plugin.v1.RequestDescriptor
+	10, // 13: prairie.plugin.v1.CheckStatusRequest.targets:type_name -> prairie.plugin.v1.TargetRef
+	5,  // 14: prairie.plugin.v1.CheckStatusRequest.connections:type_name -> prairie.plugin.v1.RouterConnection
+	28, // 15: prairie.plugin.v1.DownloadProgress.estimated_completion:type_name -> google.protobuf.Timestamp
+	12, // 16: prairie.plugin.v1.TargetStatus.progress:type_name -> prairie.plugin.v1.DownloadProgress
+	4,  // 17: prairie.plugin.v1.TargetStatus.wording:type_name -> prairie.plugin.v1.RequestStatusWording
+	13, // 18: prairie.plugin.v1.CheckStatusResponse.statuses:type_name -> prairie.plugin.v1.TargetStatus
+	15, // 19: prairie.plugin.v1.ConfigOptionList.options:type_name -> prairie.plugin.v1.ConfigOption
+	5,  // 20: prairie.plugin.v1.ListConfigOptionsRequest.connection:type_name -> prairie.plugin.v1.RouterConnection
+	25, // 21: prairie.plugin.v1.ListConfigOptionsResponse.options_by_field:type_name -> prairie.plugin.v1.ListConfigOptionsResponse.OptionsByFieldEntry
+	5,  // 22: prairie.plugin.v1.TestConnectionRequest.connection:type_name -> prairie.plugin.v1.RouterConnection
+	5,  // 23: prairie.plugin.v1.ValidateRequest.connection:type_name -> prairie.plugin.v1.RouterConnection
+	5,  // 24: prairie.plugin.v1.ValidateRequest.siblings:type_name -> prairie.plugin.v1.RouterConnection
+	26, // 25: prairie.plugin.v1.ValidateResponse.field_errors:type_name -> prairie.plugin.v1.ValidateResponse.FieldErrorsEntry
+	16, // 26: prairie.plugin.v1.ListConfigOptionsResponse.OptionsByFieldEntry.value:type_name -> prairie.plugin.v1.ConfigOptionList
+	7,  // 27: prairie.plugin.v1.RequestRouter.Fulfill:input_type -> prairie.plugin.v1.FulfillRequest
+	11, // 28: prairie.plugin.v1.RequestRouter.CheckStatus:input_type -> prairie.plugin.v1.CheckStatusRequest
+	17, // 29: prairie.plugin.v1.RequestRouter.ListConfigOptions:input_type -> prairie.plugin.v1.ListConfigOptionsRequest
+	19, // 30: prairie.plugin.v1.RequestRouter.TestConnection:input_type -> prairie.plugin.v1.TestConnectionRequest
+	21, // 31: prairie.plugin.v1.RequestRouter.Validate:input_type -> prairie.plugin.v1.ValidateRequest
+	9,  // 32: prairie.plugin.v1.RequestRouter.Fulfill:output_type -> prairie.plugin.v1.FulfillResponse
+	14, // 33: prairie.plugin.v1.RequestRouter.CheckStatus:output_type -> prairie.plugin.v1.CheckStatusResponse
+	18, // 34: prairie.plugin.v1.RequestRouter.ListConfigOptions:output_type -> prairie.plugin.v1.ListConfigOptionsResponse
+	20, // 35: prairie.plugin.v1.RequestRouter.TestConnection:output_type -> prairie.plugin.v1.TestConnectionResponse
+	22, // 36: prairie.plugin.v1.RequestRouter.Validate:output_type -> prairie.plugin.v1.ValidateResponse
+	32, // [32:37] is the sub-list for method output_type
+	27, // [27:32] is the sub-list for method input_type
+	27, // [27:27] is the sub-list for extension type_name
+	27, // [27:27] is the sub-list for extension extendee
+	0,  // [0:27] is the sub-list for field type_name
 }
 
 func init() { file_prairie_plugin_v1_request_router_proto_init() }
@@ -1841,7 +1898,7 @@ func file_prairie_plugin_v1_request_router_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_prairie_plugin_v1_request_router_proto_rawDesc), len(file_prairie_plugin_v1_request_router_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   26,
+			NumMessages:   27,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
