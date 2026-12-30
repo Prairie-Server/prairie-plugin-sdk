@@ -1733,7 +1733,7 @@ var File_prairie_plugin_v1_request_fulfillment_proto protoreflect.FileDescriptor
 
 const file_prairie_plugin_v1_request_fulfillment_proto_rawDesc = "" +
 	"\n" +
-	"(prairie/plugin/v1/request_fulfillment.proto\x12\x0eprairie.plugin.v1\x1a\x1cgoogle/protobuf/struct.proto\x1a\x1bprairie/plugin/v1/common.proto\x1a#prairie/plugin/v1/request_router.proto\"\xa9\x01\n" +
+	"+prairie/plugin/v1/request_fulfillment.proto\x12\x11prairie.plugin.v1\x1a\x1cgoogle/protobuf/struct.proto\x1a\x1eprairie/plugin/v1/common.proto\x1a&prairie/plugin/v1/request_router.proto\"\xa9\x01\n" +
 	"\x15FulfillmentDiagnostic\x12\x12\n" +
 	"\x04code\x18\x01 \x01(\tR\x04code\x12\x18\n" +
 	"\amessage\x18\x02 \x01(\tR\amessage\x12\x14\n" +
@@ -1741,64 +1741,64 @@ const file_prairie_plugin_v1_request_fulfillment_proto_rawDesc = "" +
 	"\tretryable\x18\x04 \x01(\bR\tretryable\x12.\n" +
 	"\x13retry_after_seconds\x18\x05 \x01(\rR\x11retryAfterSeconds\"-\n" +
 	"\x0fFulfillmentHost\x12\x1a\n" +
-	"\bevidence\x18\x01 \x03(\tR\bevidence\"\xca\x02\n" +
+	"\bevidence\x18\x01 \x03(\tR\bevidence\"\xcd\x02\n" +
 	"\x15FulfillmentAttributes\x12\x16\n" +
 	"\x06height\x18\x01 \x01(\x05R\x06height\x12%\n" +
 	"\x0eaudio_language\x18\x02 \x01(\tR\raudioLanguage\x12\x18\n" +
 	"\aedition\x18\x03 \x01(\tR\aedition\x12#\n" +
 	"\rdynamic_range\x18\x04 \x01(\tR\fdynamicRange\x12\x1d\n" +
 	"\n" +
-	"max_height\x18\x05 \x01(\x05R\tmaxHeight\x12U\n" +
+	"max_height\x18\x05 \x01(\x05R\tmaxHeight\x12X\n" +
 	"\n" +
-	"properties\x18\x06 \x03(\v25.prairie.plugin.v1.FulfillmentAttributes.PropertiesEntryR\n" +
+	"properties\x18\x06 \x03(\v28.prairie.plugin.v1.FulfillmentAttributes.PropertiesEntryR\n" +
 	"properties\x1a=\n" +
 	"\x0fPropertiesEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xf4\x01\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xf7\x01\n" +
 	"\x12FulfillmentVariant\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
-	"\x05label\x18\x02 \x01(\tR\x05label\x12E\n" +
+	"\x05label\x18\x02 \x01(\tR\x05label\x12H\n" +
 	"\n" +
-	"attributes\x18\x03 \x01(\v2%.prairie.plugin.v1.FulfillmentAttributesR\n" +
+	"attributes\x18\x03 \x01(\v2(.prairie.plugin.v1.FulfillmentAttributesR\n" +
 	"attributes\x12\x13\n" +
 	"\x05is_4k\x18\x04 \x01(\bR\x04is4k\x12\x1d\n" +
 	"\n" +
 	"is_default\x18\x05 \x01(\bR\tisDefault\x12\x1b\n" +
 	"\tresult_id\x18\x06 \x01(\tR\bresultId\x12 \n" +
-	"\vrequestable\x18\a \x01(\bR\vrequestable\"\xfc\x02\n" +
+	"\vrequestable\x18\a \x01(\bR\vrequestable\"\x88\x03\n" +
 	"\x19DescribeConnectionRequest\x12#\n" +
-	"\rcapability_id\x18\x01 \x01(\tR\fcapabilityId\x12@\n" +
+	"\rcapability_id\x18\x01 \x01(\tR\fcapabilityId\x12C\n" +
 	"\n" +
-	"connection\x18\x02 \x01(\v2 .prairie.plugin.v1.RouterConnectionR\n" +
+	"connection\x18\x02 \x01(\v2#.prairie.plugin.v1.RouterConnectionR\n" +
 	"connection\x12\x14\n" +
 	"\x05probe\x18\x03 \x01(\bR\x05probe\x12\x1d\n" +
 	"\n" +
-	"media_type\x18\x04 \x01(\tR\tmediaType\x129\n" +
-	"\x06action\x18\x05 \x01(\v2!.prairie.plugin.v1.FulfillmentActionR\x06action\x12;\n" +
-	"\arequest\x18\x06 \x01(\v2!.prairie.plugin.v1.RequestDescriptorR\arequest\x12\x16\n" +
-	"\x06source\x18\a \x01(\tR\x06source\x123\n" +
-	"\x04host\x18\b \x01(\v2\x1f.prairie.plugin.v1.FulfillmentHostR\x04host\"\xe6\x06\n" +
+	"media_type\x18\x04 \x01(\tR\tmediaType\x12<\n" +
+	"\x06action\x18\x05 \x01(\v2$.prairie.plugin.v1.FulfillmentActionR\x06action\x12>\n" +
+	"\arequest\x18\x06 \x01(\v2$.prairie.plugin.v1.RequestDescriptorR\arequest\x12\x16\n" +
+	"\x06source\x18\a \x01(\tR\x06source\x126\n" +
+	"\x04host\x18\b \x01(\v2\".prairie.plugin.v1.FulfillmentHostR\x04host\"\xf8\x06\n" +
 	"\x1aDescribeConnectionResponse\x12!\n" +
 	"\fdisplay_name\x18\x01 \x01(\tR\vdisplayName\x12\x1f\n" +
 	"\vmedia_types\x18\x02 \x03(\tR\n" +
-	"mediaTypes\x12>\n" +
-	"\bvariants\x18\x03 \x03(\v2\".prairie.plugin.v1.FulfillmentVariantR\bvariants\x12!\n" +
+	"mediaTypes\x12A\n" +
+	"\bvariants\x18\x03 \x03(\v2%.prairie.plugin.v1.FulfillmentVariantR\bvariants\x12!\n" +
 	"\frequired_ids\x18\x04 \x03(\tR\vrequiredIds\x12)\n" +
 	"\x10supports_seasons\x18\x05 \x01(\bR\x0fsupportsSeasons\x12/\n" +
-	"\x13supports_delegation\x18\x06 \x01(\bR\x12supportsDelegation\x12A\n" +
-	"\froute_fields\x18\a \x03(\v2\x1e.prairie.plugin.v1.AdminFormFieldR\vrouteFields\x12G\n" +
-	"\vdiagnostics\x18\b \x03(\v2%.prairie.plugin.v1.FulfillmentDiagnosticR\vdiagnostics\x12\x1a\n" +
+	"\x13supports_delegation\x18\x06 \x01(\bR\x12supportsDelegation\x12D\n" +
+	"\froute_fields\x18\a \x03(\v2!.prairie.plugin.v1.AdminFormFieldR\vrouteFields\x12J\n" +
+	"\vdiagnostics\x18\b \x03(\v2(.prairie.plugin.v1.FulfillmentDiagnosticR\vdiagnostics\x12\x1a\n" +
 	"\brevision\x18\t \x01(\tR\brevision\x12)\n" +
 	"\x10connection_types\x18\n" +
-	" \x03(\tR\x0fconnectionTypes\x12I\n" +
-	"\x10requester_fields\x18\v \x03(\v2\x1e.prairie.plugin.v1.AdminFormFieldR\x0frequesterFields\x12G\n" +
-	"\x0fapprover_fields\x18\f \x03(\v2\x1e.prairie.plugin.v1.AdminFormFieldR\x0eapproverFields\x12B\n" +
-	"\x10suggested_config\x18\r \x01(\v2\x17.google.protobuf.StructR\x0fsuggestedConfig\x12[\n" +
-	"\vfield_roles\x18\x0e \x03(\v2:.prairie.plugin.v1.DescribeConnectionResponse.FieldRolesEntryR\n" +
+	" \x03(\tR\x0fconnectionTypes\x12L\n" +
+	"\x10requester_fields\x18\v \x03(\v2!.prairie.plugin.v1.AdminFormFieldR\x0frequesterFields\x12J\n" +
+	"\x0fapprover_fields\x18\f \x03(\v2!.prairie.plugin.v1.AdminFormFieldR\x0eapproverFields\x12B\n" +
+	"\x10suggested_config\x18\r \x01(\v2\x17.google.protobuf.StructR\x0fsuggestedConfig\x12^\n" +
+	"\vfield_roles\x18\x0e \x03(\v2=.prairie.plugin.v1.DescribeConnectionResponse.FieldRolesEntryR\n" +
 	"fieldRoles\x1a=\n" +
 	"\x0fFieldRolesEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\x84\x03\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\x87\x03\n" +
 	"\x11FulfillmentAction\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12#\n" +
 	"\rconnection_id\x18\x02 \x01(\tR\fconnectionId\x12\x1d\n" +
@@ -1808,121 +1808,121 @@ const file_prairie_plugin_v1_request_fulfillment_proto_rawDesc = "" +
 	"\toverrides\x18\x05 \x01(\v2\x17.google.protobuf.StructR\toverrides\x121\n" +
 	"\achoices\x18\x06 \x01(\v2\x17.google.protobuf.StructR\achoices\x121\n" +
 	"\x14description_revision\x18\a \x01(\tR\x13descriptionRevision\x12\x1b\n" +
-	"\tresult_id\x18\b \x01(\tR\bresultId\x12E\n" +
+	"\tresult_id\x18\b \x01(\tR\bresultId\x12H\n" +
 	"\n" +
-	"attributes\x18\t \x01(\v2%.prairie.plugin.v1.FulfillmentAttributesR\n" +
-	"attributes\"\x92\x02\n" +
+	"attributes\x18\t \x01(\v2(.prairie.plugin.v1.FulfillmentAttributesR\n" +
+	"attributes\"\x9b\x02\n" +
 	"\x1aValidateDestinationRequest\x12#\n" +
-	"\rcapability_id\x18\x01 \x01(\tR\fcapabilityId\x12@\n" +
+	"\rcapability_id\x18\x01 \x01(\tR\fcapabilityId\x12C\n" +
 	"\n" +
-	"connection\x18\x02 \x01(\v2 .prairie.plugin.v1.RouterConnectionR\n" +
-	"connection\x129\n" +
-	"\x06action\x18\x03 \x01(\v2!.prairie.plugin.v1.FulfillmentActionR\x06action\x12\x1d\n" +
+	"connection\x18\x02 \x01(\v2#.prairie.plugin.v1.RouterConnectionR\n" +
+	"connection\x12<\n" +
+	"\x06action\x18\x03 \x01(\v2$.prairie.plugin.v1.FulfillmentActionR\x06action\x12\x1d\n" +
 	"\n" +
-	"media_type\x18\x04 \x01(\tR\tmediaType\x123\n" +
-	"\x04host\x18\x05 \x01(\v2\x1f.prairie.plugin.v1.FulfillmentHostR\x04host\"\xf7\x02\n" +
-	"\x1bValidateDestinationResponse\x12_\n" +
-	"\ffield_errors\x18\x01 \x03(\v2<.prairie.plugin.v1.ValidateDestinationResponse.FieldErrorsEntryR\vfieldErrors\x12G\n" +
-	"\vdiagnostics\x18\x02 \x03(\v2%.prairie.plugin.v1.FulfillmentDiagnosticR\vdiagnostics\x123\n" +
+	"media_type\x18\x04 \x01(\tR\tmediaType\x126\n" +
+	"\x04host\x18\x05 \x01(\v2\".prairie.plugin.v1.FulfillmentHostR\x04host\"\xfd\x02\n" +
+	"\x1bValidateDestinationResponse\x12b\n" +
+	"\ffield_errors\x18\x01 \x03(\v2?.prairie.plugin.v1.ValidateDestinationResponse.FieldErrorsEntryR\vfieldErrors\x12J\n" +
+	"\vdiagnostics\x18\x02 \x03(\v2(.prairie.plugin.v1.FulfillmentDiagnosticR\vdiagnostics\x123\n" +
 	"\bsettings\x18\x03 \x01(\v2\x17.google.protobuf.StructR\bsettings\x129\n" +
 	"\vsuggestions\x18\x04 \x01(\v2\x17.google.protobuf.StructR\vsuggestions\x1a>\n" +
 	"\x10FieldErrorsEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xd2\x03\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xe1\x03\n" +
 	"\vPlanRequest\x12#\n" +
-	"\rcapability_id\x18\x01 \x01(\tR\fcapabilityId\x12;\n" +
-	"\arequest\x18\x02 \x01(\v2!.prairie.plugin.v1.RequestDescriptorR\arequest\x12B\n" +
-	"\vconnections\x18\x03 \x03(\v2 .prairie.plugin.v1.RouterConnectionR\vconnections\x12;\n" +
-	"\aactions\x18\x04 \x03(\v2!.prairie.plugin.v1.FulfillmentActionR\aactions\x12\x1d\n" +
+	"\rcapability_id\x18\x01 \x01(\tR\fcapabilityId\x12>\n" +
+	"\arequest\x18\x02 \x01(\v2$.prairie.plugin.v1.RequestDescriptorR\arequest\x12E\n" +
+	"\vconnections\x18\x03 \x03(\v2#.prairie.plugin.v1.RouterConnectionR\vconnections\x12>\n" +
+	"\aactions\x18\x04 \x03(\v2$.prairie.plugin.v1.FulfillmentActionR\aactions\x12\x1d\n" +
 	"\n" +
-	"request_id\x18\x05 \x01(\tR\trequestId\x12O\n" +
-	"\x10prior_operations\x18\x06 \x03(\v2$.prairie.plugin.v1.FulfillmentOperationR\x0fpriorOperations\x12\x16\n" +
+	"request_id\x18\x05 \x01(\tR\trequestId\x12R\n" +
+	"\x10prior_operations\x18\x06 \x03(\v2'.prairie.plugin.v1.FulfillmentOperationR\x0fpriorOperations\x12\x16\n" +
 	"\x06source\x18\a \x01(\tR\x06source\x12#\n" +
-	"\rexact_seasons\x18\b \x01(\bR\fexactSeasons\x123\n" +
-	"\x04host\x18\t \x01(\v2\x1f.prairie.plugin.v1.FulfillmentHostR\x04host\"[\n" +
+	"\rexact_seasons\x18\b \x01(\bR\fexactSeasons\x126\n" +
+	"\x04host\x18\t \x01(\v2\".prairie.plugin.v1.FulfillmentHostR\x04host\"[\n" +
 	"\x13FulfillmentRecovery\x12#\n" +
 	"\rowner_binding\x18\x01 \x01(\fR\fownerBinding\x12\x1f\n" +
 	"\vreplay_safe\x18\x02 \x01(\bR\n" +
-	"replaySafe\"\xf5\x02\n" +
+	"replaySafe\"\xfb\x02\n" +
 	"\x0eFulfillmentJob\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12#\n" +
 	"\rconnection_id\x18\x02 \x01(\tR\fconnectionId\x12\x1d\n" +
 	"\n" +
 	"variant_id\x18\x03 \x01(\tR\tvariantId\x12\x1d\n" +
 	"\n" +
-	"action_ids\x18\x04 \x03(\tR\tactionIds\x12E\n" +
+	"action_ids\x18\x04 \x03(\tR\tactionIds\x12H\n" +
 	"\n" +
-	"attributes\x18\x05 \x01(\v2%.prairie.plugin.v1.FulfillmentAttributesR\n" +
+	"attributes\x18\x05 \x01(\v2(.prairie.plugin.v1.FulfillmentAttributesR\n" +
 	"attributes\x123\n" +
 	"\bsettings\x18\x06 \x01(\v2\x17.google.protobuf.StructR\bsettings\x12\x14\n" +
 	"\x05label\x18\a \x01(\tR\x05label\x12\x1b\n" +
-	"\tresult_id\x18\b \x01(\tR\bresultId\x12?\n" +
-	"\brecovery\x18\t \x01(\v2#.prairie.plugin.v1.FulfillmentRecoveryR\brecovery\"q\n" +
+	"\tresult_id\x18\b \x01(\tR\bresultId\x12B\n" +
+	"\brecovery\x18\t \x01(\v2&.prairie.plugin.v1.FulfillmentRecoveryR\brecovery\"t\n" +
 	"\x13FulfillmentOmission\x12\x1b\n" +
-	"\taction_id\x18\x01 \x01(\tR\bactionId\x12=\n" +
-	"\x06reason\x18\x02 \x01(\v2%.prairie.plugin.v1.FulfillmentDiagnosticR\x06reason\"\x85\x01\n" +
-	"\fPlanResponse\x122\n" +
-	"\x04jobs\x18\x01 \x03(\v2\x1e.prairie.plugin.v1.FulfillmentJobR\x04jobs\x12A\n" +
-	"\tomissions\x18\x02 \x03(\v2#.prairie.plugin.v1.FulfillmentOmissionR\tomissions\"\xab\x01\n" +
+	"\taction_id\x18\x01 \x01(\tR\bactionId\x12@\n" +
+	"\x06reason\x18\x02 \x01(\v2(.prairie.plugin.v1.FulfillmentDiagnosticR\x06reason\"\x8b\x01\n" +
+	"\fPlanResponse\x125\n" +
+	"\x04jobs\x18\x01 \x03(\v2!.prairie.plugin.v1.FulfillmentJobR\x04jobs\x12D\n" +
+	"\tomissions\x18\x02 \x03(\v2&.prairie.plugin.v1.FulfillmentOmissionR\tomissions\"\xae\x01\n" +
 	"\x14FulfillmentOperation\x12\x1b\n" +
 	"\ttarget_id\x18\x01 \x01(\tR\btargetId\x12#\n" +
-	"\roperation_key\x18\x02 \x01(\tR\foperationKey\x120\n" +
-	"\x03job\x18\x03 \x01(\v2\x1e.prairie.plugin.v1.FulfillmentJobR\x03job\x12\x1f\n" +
+	"\roperation_key\x18\x02 \x01(\tR\foperationKey\x123\n" +
+	"\x03job\x18\x03 \x01(\v2!.prairie.plugin.v1.FulfillmentJobR\x03job\x12\x1f\n" +
 	"\vexternal_id\x18\x04 \x01(\tR\n" +
-	"externalId\"\x9e\x03\n" +
+	"externalId\"\xaa\x03\n" +
 	"\rSubmitRequest\x12#\n" +
-	"\rcapability_id\x18\x01 \x01(\tR\fcapabilityId\x12;\n" +
-	"\arequest\x18\x02 \x01(\v2!.prairie.plugin.v1.RequestDescriptorR\arequest\x12B\n" +
-	"\vconnections\x18\x03 \x03(\v2 .prairie.plugin.v1.RouterConnectionR\vconnections\x12D\n" +
+	"\rcapability_id\x18\x01 \x01(\tR\fcapabilityId\x12>\n" +
+	"\arequest\x18\x02 \x01(\v2$.prairie.plugin.v1.RequestDescriptorR\arequest\x12E\n" +
+	"\vconnections\x18\x03 \x03(\v2#.prairie.plugin.v1.RouterConnectionR\vconnections\x12G\n" +
 	"\n" +
-	"operations\x18\x04 \x03(\v2$.prairie.plugin.v1.FulfillmentOperationR\n" +
+	"operations\x18\x04 \x03(\v2'.prairie.plugin.v1.FulfillmentOperationR\n" +
 	"operations\x12\x1d\n" +
 	"\n" +
 	"request_id\x18\x05 \x01(\tR\trequestId\x12#\n" +
-	"\rplan_revision\x18\x06 \x01(\x03R\fplanRevision\x123\n" +
-	"\x04host\x18\a \x01(\v2\x1f.prairie.plugin.v1.FulfillmentHostR\x04host\x12(\n" +
-	"\x10accepts_no_write\x18\b \x01(\bR\x0eacceptsNoWrite\"\xda\x03\n" +
+	"\rplan_revision\x18\x06 \x01(\x03R\fplanRevision\x126\n" +
+	"\x04host\x18\a \x01(\v2\".prairie.plugin.v1.FulfillmentHostR\x04host\x12(\n" +
+	"\x10accepts_no_write\x18\b \x01(\bR\x0eacceptsNoWrite\"\xe6\x03\n" +
 	"\x11FulfillmentResult\x12\x1b\n" +
-	"\ttarget_id\x18\x01 \x01(\tR\btargetId\x12<\n" +
-	"\aoutcome\x18\x02 \x01(\x0e2\".prairie.plugin.v1.FulfillmentOutcomeR\aoutcome\x12\x1f\n" +
+	"\ttarget_id\x18\x01 \x01(\tR\btargetId\x12?\n" +
+	"\aoutcome\x18\x02 \x01(\x0e2%.prairie.plugin.v1.FulfillmentOutcomeR\aoutcome\x12\x1f\n" +
 	"\vexternal_id\x18\x03 \x01(\tR\n" +
 	"externalId\x12\x16\n" +
-	"\x06status\x18\x04 \x01(\tR\x06status\x12E\n" +
+	"\x06status\x18\x04 \x01(\tR\x06status\x12H\n" +
 	"\n" +
-	"diagnostic\x18\x05 \x01(\v2%.prairie.plugin.v1.FulfillmentDiagnosticR\n" +
-	"diagnostic\x12<\n" +
-	"\bprogress\x18\x06 \x01(\v2 .prairie.plugin.v1.DownloadProgressR\bprogress\x12>\n" +
-	"\awording\x18\a \x01(\v2$.prairie.plugin.v1.RequestStatusWordingR\awording\x12,\n" +
+	"diagnostic\x18\x05 \x01(\v2(.prairie.plugin.v1.FulfillmentDiagnosticR\n" +
+	"diagnostic\x12?\n" +
+	"\bprogress\x18\x06 \x01(\v2#.prairie.plugin.v1.DownloadProgressR\bprogress\x12A\n" +
+	"\awording\x18\a \x01(\v2'.prairie.plugin.v1.RequestStatusWordingR\awording\x12,\n" +
 	"\x12poll_after_seconds\x18\b \x01(\rR\x10pollAfterSeconds\x12#\n" +
 	"\rowner_binding\x18\t \x01(\fR\fownerBinding\x12\x19\n" +
 	"\bno_write\x18\n" +
-	" \x01(\bR\anoWrite\"M\n" +
-	"\x0eSubmitResponse\x12;\n" +
-	"\aresults\x18\x01 \x03(\v2!.prairie.plugin.v1.FulfillmentResultR\aresults\"\x9d\x02\n" +
+	" \x01(\bR\anoWrite\"P\n" +
+	"\x0eSubmitResponse\x12>\n" +
+	"\aresults\x18\x01 \x03(\v2$.prairie.plugin.v1.FulfillmentResultR\aresults\"\xa6\x02\n" +
 	"\x10GetStatusRequest\x12#\n" +
-	"\rcapability_id\x18\x01 \x01(\tR\fcapabilityId\x12;\n" +
-	"\arequest\x18\x02 \x01(\v2!.prairie.plugin.v1.RequestDescriptorR\arequest\x12B\n" +
-	"\vconnections\x18\x03 \x03(\v2 .prairie.plugin.v1.RouterConnectionR\vconnections\x12D\n" +
+	"\rcapability_id\x18\x01 \x01(\tR\fcapabilityId\x12>\n" +
+	"\arequest\x18\x02 \x01(\v2$.prairie.plugin.v1.RequestDescriptorR\arequest\x12E\n" +
+	"\vconnections\x18\x03 \x03(\v2#.prairie.plugin.v1.RouterConnectionR\vconnections\x12G\n" +
 	"\n" +
-	"operations\x18\x04 \x03(\v2$.prairie.plugin.v1.FulfillmentOperationR\n" +
+	"operations\x18\x04 \x03(\v2'.prairie.plugin.v1.FulfillmentOperationR\n" +
 	"operations\x12\x1d\n" +
 	"\n" +
-	"request_id\x18\x05 \x01(\tR\trequestId\"P\n" +
-	"\x11GetStatusResponse\x12;\n" +
-	"\aresults\x18\x01 \x03(\v2!.prairie.plugin.v1.FulfillmentResultR\aresults*\xec\x01\n" +
+	"request_id\x18\x05 \x01(\tR\trequestId\"S\n" +
+	"\x11GetStatusResponse\x12>\n" +
+	"\aresults\x18\x01 \x03(\v2$.prairie.plugin.v1.FulfillmentResultR\aresults*\xec\x01\n" +
 	"\x12FulfillmentOutcome\x12#\n" +
 	"\x1fFULFILLMENT_OUTCOME_UNSPECIFIED\x10\x00\x12 \n" +
 	"\x1cFULFILLMENT_OUTCOME_ACCEPTED\x10\x01\x12'\n" +
 	"#FULFILLMENT_OUTCOME_ALREADY_PRESENT\x10\x02\x12 \n" +
 	"\x1cFULFILLMENT_OUTCOME_REJECTED\x10\x03\x12!\n" +
 	"\x1dFULFILLMENT_OUTCOME_RETRYABLE\x10\x04\x12!\n" +
-	"\x1dFULFILLMENT_OUTCOME_UNCERTAIN\x10\x052\xcf\x03\n" +
-	"\x12RequestFulfillment\x12k\n" +
-	"\x12DescribeConnection\x12).prairie.plugin.v1.DescribeConnectionRequest\x1a*.prairie.plugin.v1.DescribeConnectionResponse\x12n\n" +
-	"\x13ValidateDestination\x12*.prairie.plugin.v1.ValidateDestinationRequest\x1a+.prairie.plugin.v1.ValidateDestinationResponse\x12A\n" +
-	"\x04Plan\x12\x1b.prairie.plugin.v1.PlanRequest\x1a\x1c.prairie.plugin.v1.PlanResponse\x12G\n" +
-	"\x06Submit\x12\x1d.prairie.plugin.v1.SubmitRequest\x1a\x1e.prairie.plugin.v1.SubmitResponse\x12P\n" +
-	"\tGetStatus\x12 .prairie.plugin.v1.GetStatusRequest\x1a!.prairie.plugin.v1.GetStatusResponseBPZNgithub.com/prairie-server/prairie-plugin-sdk/pkg/pluginproto/prairie/plugin/v1;pluginv1b\x06proto3"
+	"\x1dFULFILLMENT_OUTCOME_UNCERTAIN\x10\x052\xed\x03\n" +
+	"\x12RequestFulfillment\x12q\n" +
+	"\x12DescribeConnection\x12,.prairie.plugin.v1.DescribeConnectionRequest\x1a-.prairie.plugin.v1.DescribeConnectionResponse\x12t\n" +
+	"\x13ValidateDestination\x12-.prairie.plugin.v1.ValidateDestinationRequest\x1a..prairie.plugin.v1.ValidateDestinationResponse\x12G\n" +
+	"\x04Plan\x12\x1e.prairie.plugin.v1.PlanRequest\x1a\x1f.prairie.plugin.v1.PlanResponse\x12M\n" +
+	"\x06Submit\x12 .prairie.plugin.v1.SubmitRequest\x1a!.prairie.plugin.v1.SubmitResponse\x12V\n" +
+	"\tGetStatus\x12#.prairie.plugin.v1.GetStatusRequest\x1a$.prairie.plugin.v1.GetStatusResponseBYZWgithub.com/prairie-server/prairie-plugin-sdk/pkg/pluginproto/prairie/plugin/v1;pluginv1b\x06proto3"
 
 var (
 	file_prairie_plugin_v1_request_fulfillment_proto_rawDescOnce sync.Once

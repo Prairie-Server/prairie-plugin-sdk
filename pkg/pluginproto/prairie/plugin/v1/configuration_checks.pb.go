@@ -171,26 +171,26 @@ var File_prairie_plugin_v1_configuration_checks_proto protoreflect.FileDescripto
 
 const file_prairie_plugin_v1_configuration_checks_proto_rawDesc = "" +
 	"\n" +
-	")prairie/plugin/v1/configuration_checks.proto\x12\x0eprairie.plugin.v1\x1a\x1bprairie/plugin/v1/common.proto\x1a#prairie/plugin/v1/request_router.proto\"\x8f\x01\n" +
-	"\x18TestConfigurationRequest\x123\n" +
-	"\x06config\x18\x01 \x03(\v2\x1b.prairie.plugin.v1.ConfigEntryR\x06config\x12\x1d\n" +
+	",prairie/plugin/v1/configuration_checks.proto\x12\x11prairie.plugin.v1\x1a\x1eprairie/plugin/v1/common.proto\x1a&prairie/plugin/v1/request_router.proto\"\x92\x01\n" +
+	"\x18TestConfigurationRequest\x126\n" +
+	"\x06config\x18\x01 \x03(\v2\x1e.prairie.plugin.v1.ConfigEntryR\x06config\x12\x1d\n" +
 	"\n" +
 	"edited_key\x18\x02 \x01(\tR\teditedKey\x12\x1f\n" +
 	"\vbefore_save\x18\x03 \x01(\bR\n" +
-	"beforeSave\"\xb2\x03\n" +
+	"beforeSave\"\xbb\x03\n" +
 	"\x19TestConfigurationResponse\x12\x0e\n" +
 	"\x02ok\x18\x01 \x01(\bR\x02ok\x12\x18\n" +
-	"\amessage\x18\x02 \x01(\tR\amessage\x12g\n" +
-	"\x10options_by_field\x18\x03 \x03(\v2=.prairie.plugin.v1.TestConfigurationResponse.OptionsByFieldEntryR\x0eoptionsByField\x12]\n" +
-	"\ffield_errors\x18\x04 \x03(\v2:.prairie.plugin.v1.TestConfigurationResponse.FieldErrorsEntryR\vfieldErrors\x1ac\n" +
+	"\amessage\x18\x02 \x01(\tR\amessage\x12j\n" +
+	"\x10options_by_field\x18\x03 \x03(\v2@.prairie.plugin.v1.TestConfigurationResponse.OptionsByFieldEntryR\x0eoptionsByField\x12`\n" +
+	"\ffield_errors\x18\x04 \x03(\v2=.prairie.plugin.v1.TestConfigurationResponse.FieldErrorsEntryR\vfieldErrors\x1af\n" +
 	"\x13OptionsByFieldEntry\x12\x10\n" +
-	"\x03key\x18\x01 \x01(\tR\x03key\x126\n" +
-	"\x05value\x18\x02 \x01(\v2 .prairie.plugin.v1.ConfigOptionListR\x05value:\x028\x01\x1a>\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x129\n" +
+	"\x05value\x18\x02 \x01(\v2#.prairie.plugin.v1.ConfigOptionListR\x05value:\x028\x01\x1a>\n" +
 	"\x10FieldErrorsEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x012\x7f\n" +
-	"\x13ConfigurationChecks\x12h\n" +
-	"\x11TestConfiguration\x12(.prairie.plugin.v1.TestConfigurationRequest\x1a).prairie.plugin.v1.TestConfigurationResponseBPZNgithub.com/prairie-server/prairie-plugin-sdk/pkg/pluginproto/prairie/plugin/v1;pluginv1b\x06proto3"
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x012\x85\x01\n" +
+	"\x13ConfigurationChecks\x12n\n" +
+	"\x11TestConfiguration\x12+.prairie.plugin.v1.TestConfigurationRequest\x1a,.prairie.plugin.v1.TestConfigurationResponseBYZWgithub.com/prairie-server/prairie-plugin-sdk/pkg/pluginproto/prairie/plugin/v1;pluginv1b\x06proto3"
 
 var (
 	file_prairie_plugin_v1_configuration_checks_proto_rawDescOnce sync.Once

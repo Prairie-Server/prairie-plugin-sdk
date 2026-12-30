@@ -692,22 +692,20 @@ func (x *CreateTrackerIssueRequest) GetIssue() *TrackerIssue {
 type CreateTrackerIssueResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// outcome is one of:
-	//
-	//	"created"            filed now.
-	//	"found"              an issue filed for this filing_ref already
-	//	                     exists; external_id names it.
-	//	"unsupported_target" this tracker cannot take this title (for example,
-	//	                     Seerr has no media row for it) and filed nothing.
-	//	                     The host keeps the issue in Prairie and may ask again
-	//	                     later, with a new filing_ref.
-	//	"retry"              a temporary failure; the host tries again later.
-	//	"held"               the tracker can't take it now and the host must
-	//	                     not send it again on its own, such as a create
-	//	                     that may have filed already, or one the tracker
-	//	                     refuses while another of its issues on the title
-	//	                     is open. The host fails the issue at once, with
-	//	                     the message, for an administrator's Retry.
-	//
+	//   "created"            filed now.
+	//   "found"              an issue filed for this filing_ref already
+	//                        exists; external_id names it.
+	//   "unsupported_target" this tracker cannot take this title (for example,
+	//                        Seerr has no media row for it) and filed nothing.
+	//                        The host keeps the issue in Prairie and may ask again
+	//                        later, with a new filing_ref.
+	//   "retry"              a temporary failure; the host tries again later.
+	//   "held"               the tracker can't take it now and the host must
+	//                        not send it again on its own, such as a create
+	//                        that may have filed already, or one the tracker
+	//                        refuses while another of its issues on the title
+	//                        is open. The host fails the issue at once, with
+	//                        the message, for an administrator's Retry.
 	// An error returned from the RPC counts as "retry".
 	Outcome string `protobuf:"bytes,1,opt,name=outcome,proto3" json:"outcome,omitempty"`
 	// external_id is the tracker's id for the issue, set for "created" and
@@ -884,17 +882,15 @@ func (x *FindTrackerIssueRequest) GetIssue() *TrackerIssue {
 type FindTrackerIssueResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// outcome is one of:
-	//
-	//	"found"      external_id names the issue filed for this
-	//	             filing_ref.
-	//	"not_found"  the tracker holds no such issue, including when it can't
-	//	             take this title at all, and no earlier CreateIssue for
-	//	             this filing_ref can still file one (settle a create
-	//	             you are still working on first). Answer this only on
-	//	             positive evidence, never because a lookup failed: the
-	//	             host then forgets the earlier create.
-	//	"retry"      a temporary failure; the host tries again later.
-	//
+	//   "found"      external_id names the issue filed for this
+	//                filing_ref.
+	//   "not_found"  the tracker holds no such issue, including when it can't
+	//                take this title at all, and no earlier CreateIssue for
+	//                this filing_ref can still file one (settle a create
+	//                you are still working on first). Answer this only on
+	//                positive evidence, never because a lookup failed: the
+	//                host then forgets the earlier create.
+	//   "retry"      a temporary failure; the host tries again later.
 	// An error returned from the RPC counts as "retry".
 	Outcome string `protobuf:"bytes,1,opt,name=outcome,proto3" json:"outcome,omitempty"`
 	// external_id, external_url and status are as CreateIssue answers them,
@@ -1049,12 +1045,11 @@ type TrackerIssueState struct {
 	state      protoimpl.MessageState `protogen:"open.v1"`
 	ExternalId string                 `protobuf:"bytes,1,opt,name=external_id,json=externalId,proto3" json:"external_id,omitempty"`
 	// outcome is one of:
-	//
-	//	"found"    the tracker answered; status is set.
-	//	"missing"  the plugin has confirmed the issue no longer exists in the
-	//	           tracker. Answer this only on positive evidence, never because
-	//	           a lookup failed: the host stops mirroring a missing issue.
-	//	"error"    the plugin could not tell; the host asks again later.
+	//   "found"    the tracker answered; status is set.
+	//   "missing"  the plugin has confirmed the issue no longer exists in the
+	//              tracker. Answer this only on positive evidence, never because
+	//              a lookup failed: the host stops mirroring a missing issue.
+	//   "error"    the plugin could not tell; the host asks again later.
 	Outcome string `protobuf:"bytes,2,opt,name=outcome,proto3" json:"outcome,omitempty"`
 	// status is "open" or "resolved" when outcome is "found".
 	Status string `protobuf:"bytes,3,opt,name=status,proto3" json:"status,omitempty"`
@@ -1297,14 +1292,12 @@ func (x *SetTrackerIssueStatusRequest) GetOperationId() string {
 type SetTrackerIssueStatusResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// outcome is one of:
-	//
-	//	"done"     the tracker now has the requested status, or has already
-	//	           moved past this generation.
-	//	"missing"  the plugin has confirmed the issue no longer exists (the
-	//	           same evidence rule as TrackerIssueState.outcome).
-	//	"retry"    a temporary refusal, such as a rate limit; the host tries
-	//	           again after retry_after_seconds when set.
-	//
+	//   "done"     the tracker now has the requested status, or has already
+	//              moved past this generation.
+	//   "missing"  the plugin has confirmed the issue no longer exists (the
+	//              same evidence rule as TrackerIssueState.outcome).
+	//   "retry"    a temporary refusal, such as a rate limit; the host tries
+	//              again after retry_after_seconds when set.
 	// An error returned from the RPC counts as "retry".
 	Outcome string `protobuf:"bytes,1,opt,name=outcome,proto3" json:"outcome,omitempty"`
 	// message explains "retry" to an administrator. Plain text, one sentence,
@@ -1546,15 +1539,13 @@ func (x *PostTrackerMessageRequest) GetMessage() *TrackerMessage {
 type PostTrackerMessageResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// outcome is one of:
-	//
-	//	"posted"    added now.
-	//	"found"     a message with this prairie_message_id was already posted.
-	//	"missing"   the plugin has confirmed the issue no longer exists (the
-	//	            same evidence rule as TrackerIssueState.outcome).
-	//	"rejected"  the tracker refuses this message for good, such as for its
-	//	            length; the host stops sending it.
-	//	"retry"     a temporary failure; the host tries again later.
-	//
+	//   "posted"    added now.
+	//   "found"     a message with this prairie_message_id was already posted.
+	//   "missing"   the plugin has confirmed the issue no longer exists (the
+	//               same evidence rule as TrackerIssueState.outcome).
+	//   "rejected"  the tracker refuses this message for good, such as for its
+	//               length; the host stops sending it.
+	//   "retry"     a temporary failure; the host tries again later.
 	// An error returned from the RPC counts as "retry".
 	Outcome string `protobuf:"bytes,1,opt,name=outcome,proto3" json:"outcome,omitempty"`
 	// external_message_id is the tracker's id for the message, for "posted"
@@ -1803,13 +1794,11 @@ func (x *TrackerInboundMessage) GetPrairieMessageId() string {
 type GetTrackerMessagesResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// outcome is one of:
-	//
-	//	"ok"              messages holds the next page, oldest first.
-	//	"missing"         the plugin has confirmed the issue no longer exists.
-	//	"cursor_expired"  the tracker no longer has messages that far back;
-	//	                  read again from resume_cursor.
-	//	"retry"           a temporary failure; the host tries again later.
-	//
+	//   "ok"              messages holds the next page, oldest first.
+	//   "missing"         the plugin has confirmed the issue no longer exists.
+	//   "cursor_expired"  the tracker no longer has messages that far back;
+	//                     read again from resume_cursor.
+	//   "retry"           a temporary failure; the host tries again later.
 	// An error returned from the RPC counts as "retry".
 	Outcome  string                   `protobuf:"bytes,1,opt,name=outcome,proto3" json:"outcome,omitempty"`
 	Messages []*TrackerInboundMessage `protobuf:"bytes,2,rep,name=messages,proto3" json:"messages,omitempty"`

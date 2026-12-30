@@ -3872,23 +3872,23 @@ var File_prairie_plugin_v1_request_system_proto protoreflect.FileDescriptor
 
 const file_prairie_plugin_v1_request_system_proto_rawDesc = "" +
 	"\n" +
-	"#prairie/plugin/v1/request_system.proto\x12\x0eprairie.plugin.v1\x1a\x1cgoogle/protobuf/struct.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"g\n" +
+	"&prairie/plugin/v1/request_system.proto\x12\x11prairie.plugin.v1\x1a\x1cgoogle/protobuf/struct.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"g\n" +
 	"\x17RequestSystemDescriptor\x12\x1a\n" +
 	"\brevision\x18\x01 \x01(\rR\brevision\x120\n" +
-	"\x14uses_requester_email\x18\x02 \x01(\bR\x12usesRequesterEmail\"\xc2\x01\n" +
+	"\x14uses_requester_email\x18\x02 \x01(\bR\x12usesRequesterEmail\"\xc5\x01\n" +
 	"\x11RequestPermission\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12 \n" +
 	"\vdescription\x18\x03 \x01(\tR\vdescription\x12\x1f\n" +
 	"\vmedia_types\x18\x04 \x03(\tR\n" +
-	"mediaTypes\x12D\n" +
-	"\tsuggested\x18\x05 \x01(\x0e2&.prairie.plugin.v1.RequestPermissionLevelR\tsuggested\"\x8f\x01\n" +
+	"mediaTypes\x12G\n" +
+	"\tsuggested\x18\x05 \x01(\x0e2).prairie.plugin.v1.RequestPermissionLevelR\tsuggested\"\x92\x01\n" +
 	"\fRequestGrant\x12\x10\n" +
-	"\x03key\x18\x01 \x01(\tR\x03key\x12<\n" +
-	"\x05level\x18\x02 \x01(\x0e2&.prairie.plugin.v1.RequestPermissionLevelR\x05level\x12!\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12?\n" +
+	"\x05level\x18\x02 \x01(\x0e2).prairie.plugin.v1.RequestPermissionLevelR\x05level\x12!\n" +
 	"\tremaining\x18\x03 \x01(\x05H\x00R\tremaining\x88\x01\x01B\f\n" +
 	"\n" +
-	"_remaining\"\xd0\x02\n" +
+	"_remaining\"\xd3\x02\n" +
 	"\rRequestViewer\x12\x1d\n" +
 	"\n" +
 	"account_id\x18\x01 \x01(\tR\taccountId\x12\x1d\n" +
@@ -3898,17 +3898,17 @@ const file_prairie_plugin_v1_request_system_proto_rawDesc = "" +
 	"\x05email\x18\x04 \x01(\tR\x05email\x12\x14\n" +
 	"\x05admin\x18\x05 \x01(\bR\x05admin\x12'\n" +
 	"\x0fprimary_profile\x18\x06 \x01(\bR\x0eprimaryProfile\x12\x1b\n" +
-	"\tgroup_ids\x18\a \x03(\tR\bgroupIds\x124\n" +
-	"\x06grants\x18\b \x03(\v2\x1c.prairie.plugin.v1.RequestGrantR\x06grants\x12\x16\n" +
+	"\tgroup_ids\x18\a \x03(\tR\bgroupIds\x127\n" +
+	"\x06grants\x18\b \x03(\v2\x1f.prairie.plugin.v1.RequestGrantR\x06grants\x12\x16\n" +
 	"\x06locale\x18\t \x01(\tR\x06locale\x12\x1e\n" +
 	"\n" +
 	"vocabulary\x18\n" +
 	" \x01(\rR\n" +
-	"vocabulary\"\x81\x02\n" +
+	"vocabulary\"\x84\x02\n" +
 	"\fRequestTitle\x12\x1d\n" +
 	"\n" +
-	"media_type\x18\x01 \x01(\tR\tmediaType\x12P\n" +
-	"\fexternal_ids\x18\x02 \x03(\v2-.prairie.plugin.v1.RequestTitle.ExternalIdsEntryR\vexternalIds\x12\x12\n" +
+	"media_type\x18\x01 \x01(\tR\tmediaType\x12S\n" +
+	"\fexternal_ids\x18\x02 \x03(\v20.prairie.plugin.v1.RequestTitle.ExternalIdsEntryR\vexternalIds\x12\x12\n" +
 	"\x04name\x18\x03 \x01(\tR\x04name\x12\x12\n" +
 	"\x04year\x18\x04 \x01(\x05R\x04year\x12\x18\n" +
 	"\acreator\x18\x05 \x01(\tR\acreator\x1a>\n" +
@@ -3933,38 +3933,38 @@ const file_prairie_plugin_v1_request_system_proto_rawDesc = "" +
 	"companyIds\x12%\n" +
 	"\x0econtent_rating\x18\b \x01(\tR\rcontentRating\"C\n" +
 	"\x1cDescribeRequestSystemRequest\x12#\n" +
-	"\rcapability_id\x18\x01 \x01(\tR\fcapabilityId\"\xe5\x02\n" +
+	"\rcapability_id\x18\x01 \x01(\tR\fcapabilityId\"\xeb\x02\n" +
 	"\x1dDescribeRequestSystemResponse\x12\x1f\n" +
 	"\vmedia_types\x18\x01 \x03(\tR\n" +
-	"mediaTypes\x12C\n" +
-	"\vpermissions\x18\x02 \x03(\v2!.prairie.plugin.v1.RequestPermissionR\vpermissions\x12\x14\n" +
+	"mediaTypes\x12F\n" +
+	"\vpermissions\x18\x02 \x03(\v2$.prairie.plugin.v1.RequestPermissionR\vpermissions\x12\x14\n" +
 	"\x05ready\x18\x03 \x01(\bR\x05ready\x12\x18\n" +
-	"\aproblem\x18\x04 \x01(\tR\aproblem\x12k\n" +
-	"\x10media_type_names\x18\x05 \x03(\v2A.prairie.plugin.v1.DescribeRequestSystemResponse.MediaTypeNamesEntryR\x0emediaTypeNames\x1aA\n" +
+	"\aproblem\x18\x04 \x01(\tR\aproblem\x12n\n" +
+	"\x10media_type_names\x18\x05 \x03(\v2D.prairie.plugin.v1.DescribeRequestSystemResponse.MediaTypeNamesEntryR\x0emediaTypeNames\x1aA\n" +
 	"\x13MediaTypeNamesEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xe9\x01\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xec\x01\n" +
 	"\x18FindRequestTitlesRequest\x12#\n" +
 	"\rcapability_id\x18\x01 \x01(\tR\fcapabilityId\x12\x1d\n" +
 	"\n" +
 	"media_type\x18\x02 \x01(\tR\tmediaType\x12\x16\n" +
-	"\x05query\x18\x03 \x01(\tH\x00R\x05query\x124\n" +
-	"\x05title\x18\x04 \x01(\v2\x1c.prairie.plugin.v1.RequestTitleH\x00R\x05title\x12\x16\n" +
+	"\x05query\x18\x03 \x01(\tH\x00R\x05query\x127\n" +
+	"\x05title\x18\x04 \x01(\v2\x1f.prairie.plugin.v1.RequestTitleH\x00R\x05title\x12\x16\n" +
 	"\x06locale\x18\x05 \x01(\tR\x06locale\x12\x1d\n" +
 	"\n" +
 	"page_token\x18\x06 \x01(\tR\tpageTokenB\x04\n" +
-	"\x02by\"~\n" +
-	"\x19FindRequestTitlesResponse\x129\n" +
-	"\x06titles\x18\x01 \x03(\v2!.prairie.plugin.v1.RequestTitleMatchR\x06titles\x12&\n" +
-	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\"\xad\x01\n" +
-	"\x11RequestTitleMatch\x122\n" +
-	"\x05title\x18\x01 \x01(\v2\x1c.prairie.plugin.v1.RequestTitleR\x05title\x12 \n" +
+	"\x02by\"\x81\x01\n" +
+	"\x19FindRequestTitlesResponse\x12<\n" +
+	"\x06titles\x18\x01 \x03(\v2$.prairie.plugin.v1.RequestTitleMatchR\x06titles\x12&\n" +
+	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\"\xb0\x01\n" +
+	"\x11RequestTitleMatch\x125\n" +
+	"\x05title\x18\x01 \x01(\v2\x1f.prairie.plugin.v1.RequestTitleR\x05title\x12 \n" +
 	"\vdescription\x18\x02 \x01(\tR\vdescription\x12\x1b\n" +
 	"\timage_url\x18\x03 \x01(\tR\bimageUrl\x12%\n" +
-	"\x0econtent_rating\x18\x04 \x01(\tR\rcontentRating\"\xe6\x01\n" +
+	"\x0econtent_rating\x18\x04 \x01(\tR\rcontentRating\"\xe9\x01\n" +
 	"\rRequestAction\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x125\n" +
-	"\x04kind\x18\x02 \x01(\x0e2!.prairie.plugin.v1.RequestActionKindR\x04kind\x12\x14\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x128\n" +
+	"\x04kind\x18\x02 \x01(\x0e2$.prairie.plugin.v1.RequestActionKindR\x04kind\x12\x14\n" +
 	"\x05label\x18\x03 \x01(\tR\x05label\x12\x1e\n" +
 	"\n" +
 	"permission\x18\x04 \x01(\tR\n" +
@@ -3972,13 +3972,13 @@ const file_prairie_plugin_v1_request_system_proto_rawDesc = "" +
 	"\x05style\x18\x05 \x01(\tR\x05style\x12!\n" +
 	"\fconfirm_text\x18\x06 \x01(\tR\vconfirmText\x12\x1f\n" +
 	"\vneeds_input\x18\a \x01(\bR\n" +
-	"needsInput\"\xb2\x05\n" +
+	"needsInput\"\xc1\x05\n" +
 	"\x14RequestActionRequest\x12#\n" +
-	"\rcapability_id\x18\x01 \x01(\tR\fcapabilityId\x125\n" +
-	"\x06viewer\x18\x02 \x01(\v2\x1d.prairie.plugin.v1.RequestViewerR\x06viewer\x12\x1b\n" +
-	"\taction_id\x18\x03 \x01(\tR\bactionId\x125\n" +
-	"\x04kind\x18\x04 \x01(\x0e2!.prairie.plugin.v1.RequestActionKindR\x04kind\x122\n" +
-	"\x05title\x18\x05 \x01(\v2\x1c.prairie.plugin.v1.RequestTitleR\x05title\x12\x18\n" +
+	"\rcapability_id\x18\x01 \x01(\tR\fcapabilityId\x128\n" +
+	"\x06viewer\x18\x02 \x01(\v2 .prairie.plugin.v1.RequestViewerR\x06viewer\x12\x1b\n" +
+	"\taction_id\x18\x03 \x01(\tR\bactionId\x128\n" +
+	"\x04kind\x18\x04 \x01(\x0e2$.prairie.plugin.v1.RequestActionKindR\x04kind\x125\n" +
+	"\x05title\x18\x05 \x01(\v2\x1f.prairie.plugin.v1.RequestTitleR\x05title\x12\x18\n" +
 	"\aseasons\x18\x06 \x03(\x05R\aseasons\x12\x1b\n" +
 	"\trecord_id\x18\a \x01(\tR\brecordId\x12'\n" +
 	"\x0frecord_revision\x18\b \x01(\x03R\x0erecordRevision\x12/\n" +
@@ -3988,23 +3988,23 @@ const file_prairie_plugin_v1_request_system_proto_rawDesc = "" +
 	"\vinteractive\x18\v \x01(\bR\vinteractive\x12\x16\n" +
 	"\x06origin\x18\f \x01(\tR\x06origin\x12\x18\n" +
 	"\apreview\x18\r \x01(\bR\apreview\x12\x1b\n" +
-	"\tact_token\x18\x0e \x01(\tR\bactToken\x12G\n" +
-	"\rtitle_seasons\x18\x0f \x03(\v2\".prairie.plugin.v1.RequestTitleSeasonR\ftitleSeasons\x12B\n" +
-	"\vtitle_facts\x18\x10 \x01(\v2!.prairie.plugin.v1.RequestTitleFactsR\n" +
-	"titleFacts\"\xb5\x02\n" +
-	"\x15RequestActionResponse\x121\n" +
-	"\x04form\x18\x01 \x01(\v2\x1b.prairie.plugin.v1.RequestFormH\x00R\x04form\x121\n" +
-	"\x04done\x18\x02 \x01(\v2\x1b.prairie.plugin.v1.RequestDoneH\x00R\x04done\x12:\n" +
-	"\ainvalid\x18\x03 \x01(\v2\x1e.prairie.plugin.v1.RequestInvalidH\x00R\ainvalid\x12:\n" +
-	"\arefused\x18\x04 \x01(\v2\x1e.prairie.plugin.v1.RequestRefusedH\x00R\arefused\x124\n" +
-	"\x05stale\x18\x05 \x01(\v2\x1c.prairie.plugin.v1.RequestStaleH\x00R\x05staleB\b\n" +
+	"\tact_token\x18\x0e \x01(\tR\bactToken\x12J\n" +
+	"\rtitle_seasons\x18\x0f \x03(\v2%.prairie.plugin.v1.RequestTitleSeasonR\ftitleSeasons\x12E\n" +
+	"\vtitle_facts\x18\x10 \x01(\v2$.prairie.plugin.v1.RequestTitleFactsR\n" +
+	"titleFacts\"\xc4\x02\n" +
+	"\x15RequestActionResponse\x124\n" +
+	"\x04form\x18\x01 \x01(\v2\x1e.prairie.plugin.v1.RequestFormH\x00R\x04form\x124\n" +
+	"\x04done\x18\x02 \x01(\v2\x1e.prairie.plugin.v1.RequestDoneH\x00R\x04done\x12=\n" +
+	"\ainvalid\x18\x03 \x01(\v2!.prairie.plugin.v1.RequestInvalidH\x00R\ainvalid\x12=\n" +
+	"\arefused\x18\x04 \x01(\v2!.prairie.plugin.v1.RequestRefusedH\x00R\arefused\x127\n" +
+	"\x05stale\x18\x05 \x01(\v2\x1f.prairie.plugin.v1.RequestStaleH\x00R\x05staleB\b\n" +
 	"\x06result\"F\n" +
 	"\vRequestDone\x12\x1d\n" +
 	"\n" +
 	"record_ids\x18\x01 \x03(\tR\trecordIds\x12\x18\n" +
-	"\amessage\x18\x02 \x01(\tR\amessage\"\xa4\x01\n" +
-	"\x0eRequestInvalid\x12R\n" +
-	"\ffield_errors\x18\x01 \x03(\v2/.prairie.plugin.v1.RequestInvalid.FieldErrorsEntryR\vfieldErrors\x1a>\n" +
+	"\amessage\x18\x02 \x01(\tR\amessage\"\xa7\x01\n" +
+	"\x0eRequestInvalid\x12U\n" +
+	"\ffield_errors\x18\x01 \x03(\v22.prairie.plugin.v1.RequestInvalid.FieldErrorsEntryR\vfieldErrors\x1a>\n" +
 	"\x10FieldErrorsEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\">\n" +
@@ -4012,19 +4012,19 @@ const file_prairie_plugin_v1_request_system_proto_rawDesc = "" +
 	"\x04code\x18\x01 \x01(\tR\x04code\x12\x18\n" +
 	"\amessage\x18\x02 \x01(\tR\amessage\"+\n" +
 	"\fRequestStale\x12\x1b\n" +
-	"\trecord_id\x18\x01 \x01(\tR\brecordId\"|\n" +
+	"\trecord_id\x18\x01 \x01(\tR\brecordId\"\x7f\n" +
 	"\vRequestForm\x12\x14\n" +
 	"\x05title\x18\x01 \x01(\tR\x05title\x12!\n" +
-	"\fsubmit_label\x18\x02 \x01(\tR\vsubmitLabel\x124\n" +
-	"\x06fields\x18\x03 \x03(\v2\x1c.prairie.plugin.v1.RequestFieldR\x06fields\"\x8d\x02\n" +
+	"\fsubmit_label\x18\x02 \x01(\tR\vsubmitLabel\x127\n" +
+	"\x06fields\x18\x03 \x03(\v2\x1f.prairie.plugin.v1.RequestFieldR\x06fields\"\x90\x02\n" +
 	"\fRequestField\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04type\x18\x02 \x01(\tR\x04type\x12\x14\n" +
 	"\x05label\x18\x03 \x01(\tR\x05label\x12\x12\n" +
 	"\x04help\x18\x04 \x01(\tR\x04help\x12\x1a\n" +
 	"\brequired\x18\x05 \x01(\bR\brequired\x12;\n" +
-	"\rdefault_value\x18\x06 \x01(\v2\x16.google.protobuf.ValueR\fdefaultValue\x12<\n" +
-	"\aoptions\x18\a \x03(\v2\".prairie.plugin.v1.RequestFieldOptionR\aoptions\x12\x18\n" +
+	"\rdefault_value\x18\x06 \x01(\v2\x16.google.protobuf.ValueR\fdefaultValue\x12?\n" +
+	"\aoptions\x18\a \x03(\v2%.prairie.plugin.v1.RequestFieldOptionR\aoptions\x12\x18\n" +
 	"\areloads\x18\b \x01(\bR\areloads\"\x89\x01\n" +
 	"\x12RequestFieldOption\x12\x14\n" +
 	"\x05value\x18\x01 \x01(\tR\x05value\x12\x14\n" +
@@ -4032,104 +4032,104 @@ const file_prairie_plugin_v1_request_system_proto_rawDesc = "" +
 	"\n" +
 	"permission\x18\x03 \x01(\tR\n" +
 	"permission\x12'\n" +
-	"\x0fdisabled_reason\x18\x04 \x01(\tR\x0edisabledReason\"\x99\x01\n" +
+	"\x0fdisabled_reason\x18\x04 \x01(\tR\x0edisabledReason\"\x9c\x01\n" +
 	"\vRequestPart\x12\x14\n" +
-	"\x05label\x18\x01 \x01(\tR\x05label\x122\n" +
-	"\x05phase\x18\x02 \x01(\x0e2\x1c.prairie.plugin.v1.RequestPhaseR\x05phase\x12\x16\n" +
+	"\x05label\x18\x01 \x01(\tR\x05label\x125\n" +
+	"\x05phase\x18\x02 \x01(\x0e2\x1f.prairie.plugin.v1.RequestPhaseR\x05phase\x12\x16\n" +
 	"\x06detail\x18\x03 \x01(\tR\x06detail\x12\x12\n" +
 	"\x04done\x18\x04 \x01(\x03R\x04done\x12\x14\n" +
-	"\x05total\x18\x05 \x01(\x03R\x05total\"\xea\x05\n" +
+	"\x05total\x18\x05 \x01(\x03R\x05total\"\xf9\x05\n" +
 	"\rRequestRecord\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1a\n" +
 	"\brevision\x18\x02 \x01(\x03R\brevision\x12\x1d\n" +
 	"\n" +
 	"account_id\x18\x03 \x01(\tR\taccountId\x12\x1d\n" +
 	"\n" +
-	"profile_id\x18\x04 \x01(\tR\tprofileId\x12;\n" +
-	"\bapproval\x18\x05 \x01(\x0e2\x1f.prairie.plugin.v1.RequestApprovalR\bapproval\x129\n" +
+	"profile_id\x18\x04 \x01(\tR\tprofileId\x12>\n" +
+	"\bapproval\x18\x05 \x01(\x0e2\".prairie.plugin.v1.RequestApprovalR\bapproval\x129\n" +
 	"\n" +
 	"created_at\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x129\n" +
 	"\n" +
-	"updated_at\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\x122\n" +
-	"\x05title\x18\b \x01(\v2\x1c.prairie.plugin.v1.RequestTitleR\x05title\x12\x18\n" +
+	"updated_at\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\x125\n" +
+	"\x05title\x18\b \x01(\v2\x1f.prairie.plugin.v1.RequestTitleR\x05title\x12\x18\n" +
 	"\aseasons\x18\t \x03(\x05R\aseasons\x12 \n" +
 	"\vpermissions\x18\n" +
-	" \x03(\tR\vpermissions\x122\n" +
-	"\x05phase\x18\v \x01(\x0e2\x1c.prairie.plugin.v1.RequestPhaseR\x05phase\x12\x14\n" +
+	" \x03(\tR\vpermissions\x125\n" +
+	"\x05phase\x18\v \x01(\x0e2\x1f.prairie.plugin.v1.RequestPhaseR\x05phase\x12\x14\n" +
 	"\x05label\x18\f \x01(\tR\x05label\x12\x16\n" +
 	"\x06detail\x18\r \x01(\tR\x06detail\x12\x16\n" +
-	"\x06reason\x18\x0e \x01(\tR\x06reason\x121\n" +
-	"\x05parts\x18\x0f \x03(\v2\x1b.prairie.plugin.v1.RequestPartR\x05parts\x127\n" +
-	"\aactions\x18\x10 \x03(\v2\x1d.prairie.plugin.v1.RequestActionR\aactions\x12\x1f\n" +
+	"\x06reason\x18\x0e \x01(\tR\x06reason\x124\n" +
+	"\x05parts\x18\x0f \x03(\v2\x1e.prairie.plugin.v1.RequestPartR\x05parts\x12:\n" +
+	"\aactions\x18\x10 \x03(\v2 .prairie.plugin.v1.RequestActionR\aactions\x12\x1f\n" +
 	"\vunique_keys\x18\x11 \x03(\tR\n" +
 	"uniqueKeys\x121\n" +
 	"\x06due_at\x18\x12 \x01(\v2\x1a.google.protobuf.TimestampR\x05dueAt\x12\x12\n" +
 	"\x04data\x18\x13 \x01(\fR\x04data\",\n" +
 	"\x18GetRequestRecordsRequest\x12\x10\n" +
-	"\x03ids\x18\x01 \x03(\tR\x03ids\"T\n" +
-	"\x19GetRequestRecordsResponse\x127\n" +
-	"\arecords\x18\x01 \x03(\v2\x1d.prairie.plugin.v1.RequestRecordR\arecords\"\xb4\x01\n" +
-	"\x19FindRequestRecordsRequest\x124\n" +
-	"\x05title\x18\x01 \x01(\v2\x1c.prairie.plugin.v1.RequestTitleH\x00R\x05title\x12\x1f\n" +
+	"\x03ids\x18\x01 \x03(\tR\x03ids\"W\n" +
+	"\x19GetRequestRecordsResponse\x12:\n" +
+	"\arecords\x18\x01 \x03(\v2 .prairie.plugin.v1.RequestRecordR\arecords\"\xb7\x01\n" +
+	"\x19FindRequestRecordsRequest\x127\n" +
+	"\x05title\x18\x01 \x01(\v2\x1f.prairie.plugin.v1.RequestTitleH\x00R\x05title\x12\x1f\n" +
 	"\n" +
 	"unique_key\x18\x02 \x01(\tH\x00R\tuniqueKey\x12\x1b\n" +
 	"\topen_only\x18\x03 \x01(\bR\bopenOnly\x12\x1d\n" +
 	"\n" +
 	"page_token\x18\x04 \x01(\tR\tpageTokenB\x04\n" +
-	"\x02by\"}\n" +
-	"\x1aFindRequestRecordsResponse\x127\n" +
-	"\arecords\x18\x01 \x03(\v2\x1d.prairie.plugin.v1.RequestRecordR\arecords\x12&\n" +
+	"\x02by\"\x80\x01\n" +
+	"\x1aFindRequestRecordsResponse\x12:\n" +
+	"\arecords\x18\x01 \x03(\v2 .prairie.plugin.v1.RequestRecordR\arecords\x12&\n" +
 	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\"W\n" +
 	"\x19ListRequestRecordsRequest\x12\x1b\n" +
 	"\topen_only\x18\x01 \x01(\bR\bopenOnly\x12\x1d\n" +
 	"\n" +
-	"page_token\x18\x02 \x01(\tR\tpageToken\"}\n" +
-	"\x1aListRequestRecordsResponse\x127\n" +
-	"\arecords\x18\x01 \x03(\v2\x1d.prairie.plugin.v1.RequestRecordR\arecords\x12&\n" +
-	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\"\xcb\x01\n" +
-	"\x12RequestRecordWrite\x127\n" +
-	"\x06create\x18\x01 \x01(\v2\x1d.prairie.plugin.v1.RequestRecordH\x00R\x06create\x127\n" +
-	"\x06update\x18\x02 \x01(\v2\x1d.prairie.plugin.v1.RequestRecordH\x00R\x06update\x12:\n" +
-	"\x06delete\x18\x03 \x01(\v2 .prairie.plugin.v1.RequestRecordRefH\x00R\x06deleteB\a\n" +
+	"page_token\x18\x02 \x01(\tR\tpageToken\"\x80\x01\n" +
+	"\x1aListRequestRecordsResponse\x12:\n" +
+	"\arecords\x18\x01 \x03(\v2 .prairie.plugin.v1.RequestRecordR\arecords\x12&\n" +
+	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\"\xd4\x01\n" +
+	"\x12RequestRecordWrite\x12:\n" +
+	"\x06create\x18\x01 \x01(\v2 .prairie.plugin.v1.RequestRecordH\x00R\x06create\x12:\n" +
+	"\x06update\x18\x02 \x01(\v2 .prairie.plugin.v1.RequestRecordH\x00R\x06update\x12=\n" +
+	"\x06delete\x18\x03 \x01(\v2#.prairie.plugin.v1.RequestRecordRefH\x00R\x06deleteB\a\n" +
 	"\x05write\">\n" +
 	"\x10RequestRecordRef\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1a\n" +
-	"\brevision\x18\x02 \x01(\x03R\brevision\"v\n" +
-	"\x1bCommitRequestRecordsRequest\x12:\n" +
-	"\x06writes\x18\x01 \x03(\v2\".prairie.plugin.v1.RequestRecordWriteR\x06writes\x12\x1b\n" +
-	"\tact_token\x18\x02 \x01(\tR\bactToken\"\x97\x01\n" +
-	"\x1cCommitRequestRecordsResponse\x127\n" +
-	"\arecords\x18\x01 \x03(\v2\x1d.prairie.plugin.v1.RequestRecordR\arecords\x12>\n" +
-	"\aproblem\x18\x02 \x01(\v2$.prairie.plugin.v1.RequestCommitProblemR\aproblem\"\xb2\x01\n" +
-	"\x14RequestCommitProblem\x12<\n" +
-	"\x04code\x18\x01 \x01(\x0e2(.prairie.plugin.v1.RequestCommitProblemCodeR\x04code\x12\x1f\n" +
+	"\brevision\x18\x02 \x01(\x03R\brevision\"y\n" +
+	"\x1bCommitRequestRecordsRequest\x12=\n" +
+	"\x06writes\x18\x01 \x03(\v2%.prairie.plugin.v1.RequestRecordWriteR\x06writes\x12\x1b\n" +
+	"\tact_token\x18\x02 \x01(\tR\bactToken\"\x9d\x01\n" +
+	"\x1cCommitRequestRecordsResponse\x12:\n" +
+	"\arecords\x18\x01 \x03(\v2 .prairie.plugin.v1.RequestRecordR\arecords\x12A\n" +
+	"\aproblem\x18\x02 \x01(\v2'.prairie.plugin.v1.RequestCommitProblemR\aproblem\"\xb5\x01\n" +
+	"\x14RequestCommitProblem\x12?\n" +
+	"\x04code\x18\x01 \x01(\x0e2+.prairie.plugin.v1.RequestCommitProblemCodeR\x04code\x12\x1f\n" +
 	"\vwrite_index\x18\x02 \x01(\x05R\n" +
 	"writeIndex\x12\x1e\n" +
 	"\n" +
 	"permission\x18\x03 \x01(\tR\n" +
 	"permission\x12\x1b\n" +
-	"\trecord_id\x18\x04 \x01(\tR\brecordId\"\x8c\x01\n" +
-	"\x16GetLibraryFactsRequest\x124\n" +
-	"\x06titles\x18\x01 \x03(\v2\x1c.prairie.plugin.v1.RequestTitleR\x06titles\x12\x1d\n" +
+	"\trecord_id\x18\x04 \x01(\tR\brecordId\"\x8f\x01\n" +
+	"\x16GetLibraryFactsRequest\x127\n" +
+	"\x06titles\x18\x01 \x03(\v2\x1f.prairie.plugin.v1.RequestTitleR\x06titles\x12\x1d\n" +
 	"\n" +
 	"account_id\x18\x02 \x01(\tR\taccountId\x12\x1d\n" +
 	"\n" +
-	"profile_id\x18\x03 \x01(\tR\tprofileId\"T\n" +
-	"\x17GetLibraryFactsResponse\x129\n" +
-	"\x06titles\x18\x01 \x03(\v2!.prairie.plugin.v1.LibraryTitleFactsR\x06titles\"\xdd\x01\n" +
+	"profile_id\x18\x03 \x01(\tR\tprofileId\"W\n" +
+	"\x17GetLibraryFactsResponse\x12<\n" +
+	"\x06titles\x18\x01 \x03(\v2$.prairie.plugin.v1.LibraryTitleFactsR\x06titles\"\xe3\x01\n" +
 	"\x11LibraryTitleFacts\x12\x18\n" +
-	"\apresent\x18\x01 \x01(\bR\apresent\x126\n" +
-	"\x05files\x18\x02 \x03(\v2 .prairie.plugin.v1.LibraryFileFactsR\x05files\x12<\n" +
-	"\aseasons\x18\x03 \x03(\v2\".prairie.plugin.v1.LibrarySeasonFactsR\aseasons\x12\x1a\n" +
+	"\apresent\x18\x01 \x01(\bR\apresent\x129\n" +
+	"\x05files\x18\x02 \x03(\v2#.prairie.plugin.v1.LibraryFileFactsR\x05files\x12?\n" +
+	"\aseasons\x18\x03 \x03(\v2%.prairie.plugin.v1.LibrarySeasonFactsR\aseasons\x12\x1a\n" +
 	"\bsettling\x18\x04 \x01(\bR\bsettling\x12\x1c\n" +
-	"\tuntracked\x18\x05 \x01(\bR\tuntracked\"m\n" +
+	"\tuntracked\x18\x05 \x01(\bR\tuntracked\"p\n" +
 	"\x12LibrarySeasonFacts\x12\x16\n" +
-	"\x06number\x18\x01 \x01(\x05R\x06number\x12?\n" +
-	"\bepisodes\x18\x02 \x03(\v2#.prairie.plugin.v1.LibraryEpisodeFactsR\bepisodes\"\x80\x01\n" +
+	"\x06number\x18\x01 \x01(\x05R\x06number\x12B\n" +
+	"\bepisodes\x18\x02 \x03(\v2&.prairie.plugin.v1.LibraryEpisodeFactsR\bepisodes\"\x83\x01\n" +
 	"\x13LibraryEpisodeFacts\x12\x16\n" +
 	"\x06number\x18\x01 \x01(\x05R\x06number\x12\x19\n" +
-	"\bair_date\x18\x02 \x01(\tR\aairDate\x126\n" +
-	"\x05files\x18\x03 \x03(\v2 .prairie.plugin.v1.LibraryFileFactsR\x05files\"S\n" +
+	"\bair_date\x18\x02 \x01(\tR\aairDate\x129\n" +
+	"\x05files\x18\x03 \x03(\v2#.prairie.plugin.v1.LibraryFileFactsR\x05files\"S\n" +
 	"\x10LibraryFileFacts\x12\x16\n" +
 	"\x06height\x18\x01 \x01(\x05R\x06height\x12'\n" +
 	"\x0faudio_languages\x18\x02 \x03(\tR\x0eaudioLanguages\"\x96\x01\n" +
@@ -4140,29 +4140,29 @@ const file_prairie_plugin_v1_request_system_proto_rawDesc = "" +
 	"\x04text\x18\x04 \x01(\tR\x04text\x12\x1d\n" +
 	"\n" +
 	"dedupe_key\x18\x05 \x01(\tR\tdedupeKey\"\x17\n" +
-	"\x15NotifyRequestResponse\"\xda\x02\n" +
+	"\x15NotifyRequestResponse\"\xe6\x02\n" +
 	"\fRequestEvent\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12G\n" +
-	"\x0flibrary_changed\x18\x02 \x01(\v2\x1c.prairie.plugin.v1.RequestTitleH\x00R\x0elibraryChanged\x12A\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12J\n" +
+	"\x0flibrary_changed\x18\x02 \x01(\v2\x1f.prairie.plugin.v1.RequestTitleH\x00R\x0elibraryChanged\x12D\n" +
 	"\n" +
-	"record_due\x18\x03 \x01(\v2 .prairie.plugin.v1.RequestRecordRefH\x00R\trecordDue\x12M\n" +
-	"\x0eperson_removed\x18\x04 \x01(\v2$.prairie.plugin.v1.RequestPersonRemovedH\x00R\rpersonRemoved\x12V\n" +
-	"\x11watchlist_removed\x18\x05 \x01(\v2'.prairie.plugin.v1.RequestWatchlistRemovedH\x00R\x10watchlistRemovedB\a\n" +
+	"record_due\x18\x03 \x01(\v2#.prairie.plugin.v1.RequestRecordRefH\x00R\trecordDue\x12P\n" +
+	"\x0eperson_removed\x18\x04 \x01(\v2'.prairie.plugin.v1.RequestPersonRemovedH\x00R\rpersonRemoved\x12Y\n" +
+	"\x11watchlist_removed\x18\x05 \x01(\v2*.prairie.plugin.v1.RequestWatchlistRemovedH\x00R\x10watchlistRemovedB\a\n" +
 	"\x05event\"T\n" +
 	"\x14RequestPersonRemoved\x12\x1d\n" +
 	"\n" +
 	"account_id\x18\x01 \x01(\tR\taccountId\x12\x1d\n" +
 	"\n" +
-	"profile_id\x18\x02 \x01(\tR\tprofileId\"\x8b\x01\n" +
+	"profile_id\x18\x02 \x01(\tR\tprofileId\"\x8e\x01\n" +
 	"\x17RequestWatchlistRemoved\x12\x1d\n" +
 	"\n" +
 	"account_id\x18\x01 \x01(\tR\taccountId\x12\x1d\n" +
 	"\n" +
-	"profile_id\x18\x02 \x01(\tR\tprofileId\x122\n" +
-	"\x05title\x18\x03 \x01(\v2\x1c.prairie.plugin.v1.RequestTitleR\x05title\"w\n" +
+	"profile_id\x18\x02 \x01(\tR\tprofileId\x125\n" +
+	"\x05title\x18\x03 \x01(\v2\x1f.prairie.plugin.v1.RequestTitleR\x05title\"z\n" +
 	"\x1aHandleRequestEventsRequest\x12#\n" +
-	"\rcapability_id\x18\x01 \x01(\tR\fcapabilityId\x124\n" +
-	"\x06events\x18\x02 \x03(\v2\x1c.prairie.plugin.v1.RequestEventR\x06events\">\n" +
+	"\rcapability_id\x18\x01 \x01(\tR\fcapabilityId\x127\n" +
+	"\x06events\x18\x02 \x03(\v2\x1f.prairie.plugin.v1.RequestEventR\x06events\">\n" +
 	"\x1bHandleRequestEventsResponse\x12\x1f\n" +
 	"\vhandled_ids\x18\x01 \x03(\tR\n" +
 	"handledIds*\xb1\x01\n" +
@@ -4199,20 +4199,20 @@ const file_prairie_plugin_v1_request_system_proto_rawDesc = "" +
 	"%REQUEST_COMMIT_PROBLEM_CODE_DUPLICATE\x10\x02\x12*\n" +
 	"&REQUEST_COMMIT_PROBLEM_CODE_PERMISSION\x10\x03\x12%\n" +
 	"!REQUEST_COMMIT_PROBLEM_CODE_LIMIT\x10\x04\x12(\n" +
-	"$REQUEST_COMMIT_PROBLEM_CODE_APPROVAL\x10\x052\x92\x03\n" +
-	"\rRequestSystem\x12g\n" +
-	"\bDescribe\x12,.prairie.plugin.v1.DescribeRequestSystemRequest\x1a-.prairie.plugin.v1.DescribeRequestSystemResponse\x12R\n" +
-	"\x03Act\x12$.prairie.plugin.v1.RequestActionRequest\x1a%.prairie.plugin.v1.RequestActionResponse\x12a\n" +
-	"\x06Handle\x12*.prairie.plugin.v1.HandleRequestEventsRequest\x1a+.prairie.plugin.v1.HandleRequestEventsResponse\x12a\n" +
+	"$REQUEST_COMMIT_PROBLEM_CODE_APPROVAL\x10\x052\xaa\x03\n" +
+	"\rRequestSystem\x12m\n" +
+	"\bDescribe\x12/.prairie.plugin.v1.DescribeRequestSystemRequest\x1a0.prairie.plugin.v1.DescribeRequestSystemResponse\x12X\n" +
+	"\x03Act\x12'.prairie.plugin.v1.RequestActionRequest\x1a(.prairie.plugin.v1.RequestActionResponse\x12g\n" +
+	"\x06Handle\x12-.prairie.plugin.v1.HandleRequestEventsRequest\x1a..prairie.plugin.v1.HandleRequestEventsResponse\x12g\n" +
 	"\n" +
-	"FindTitles\x12(.prairie.plugin.v1.FindRequestTitlesRequest\x1a).prairie.plugin.v1.FindRequestTitlesResponse2\x8c\x05\n" +
-	"\x11RequestSystemHost\x12h\n" +
-	"\x11GetRequestRecords\x12(.prairie.plugin.v1.GetRequestRecordsRequest\x1a).prairie.plugin.v1.GetRequestRecordsResponse\x12k\n" +
-	"\x12FindRequestRecords\x12).prairie.plugin.v1.FindRequestRecordsRequest\x1a*.prairie.plugin.v1.FindRequestRecordsResponse\x12k\n" +
-	"\x12ListRequestRecords\x12).prairie.plugin.v1.ListRequestRecordsRequest\x1a*.prairie.plugin.v1.ListRequestRecordsResponse\x12q\n" +
-	"\x14CommitRequestRecords\x12+.prairie.plugin.v1.CommitRequestRecordsRequest\x1a,.prairie.plugin.v1.CommitRequestRecordsResponse\x12b\n" +
-	"\x0fGetLibraryFacts\x12&.prairie.plugin.v1.GetLibraryFactsRequest\x1a'.prairie.plugin.v1.GetLibraryFactsResponse\x12\\\n" +
-	"\rNotifyRequest\x12$.prairie.plugin.v1.NotifyRequestRequest\x1a%.prairie.plugin.v1.NotifyRequestResponseBPZNgithub.com/prairie-server/prairie-plugin-sdk/pkg/pluginproto/prairie/plugin/v1;pluginv1b\x06proto3"
+	"FindTitles\x12+.prairie.plugin.v1.FindRequestTitlesRequest\x1a,.prairie.plugin.v1.FindRequestTitlesResponse2\xb0\x05\n" +
+	"\x11RequestSystemHost\x12n\n" +
+	"\x11GetRequestRecords\x12+.prairie.plugin.v1.GetRequestRecordsRequest\x1a,.prairie.plugin.v1.GetRequestRecordsResponse\x12q\n" +
+	"\x12FindRequestRecords\x12,.prairie.plugin.v1.FindRequestRecordsRequest\x1a-.prairie.plugin.v1.FindRequestRecordsResponse\x12q\n" +
+	"\x12ListRequestRecords\x12,.prairie.plugin.v1.ListRequestRecordsRequest\x1a-.prairie.plugin.v1.ListRequestRecordsResponse\x12w\n" +
+	"\x14CommitRequestRecords\x12..prairie.plugin.v1.CommitRequestRecordsRequest\x1a/.prairie.plugin.v1.CommitRequestRecordsResponse\x12h\n" +
+	"\x0fGetLibraryFacts\x12).prairie.plugin.v1.GetLibraryFactsRequest\x1a*.prairie.plugin.v1.GetLibraryFactsResponse\x12b\n" +
+	"\rNotifyRequest\x12'.prairie.plugin.v1.NotifyRequestRequest\x1a(.prairie.plugin.v1.NotifyRequestResponseBYZWgithub.com/prairie-server/prairie-plugin-sdk/pkg/pluginproto/prairie/plugin/v1;pluginv1b\x06proto3"
 
 var (
 	file_prairie_plugin_v1_request_system_proto_rawDescOnce sync.Once
